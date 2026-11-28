@@ -394,6 +394,13 @@ h3::after{content:"";flex:1;height:1px;background:var(--line)}
 .res-tab .h{color:var(--mut);font-size:12px}
 .res-tab .n{text-align:center;font-variant-numeric:tabular-nums}
 
+/* ---------- promotion picker ---------- */
+.promo{position:absolute;inset:0;z-index:6;background:rgba(20,14,6,.45);animation:promoIn .15s ease-out}
+.promo-pc{position:absolute;width:12.5%;height:12.5%;padding:0;border:0;border-radius:50%;background:radial-gradient(circle,#fffdf7 55%,#e8dcc2);box-shadow:0 2px 8px rgba(0,0,0,.45);cursor:pointer;transition:transform .12s,border-radius .12s}
+.promo-pc:hover,.promo-pc:focus-visible{transform:scale(1.06);border-radius:16%;outline:none}
+.promo-pc .pc{position:absolute;inset:6%;width:auto;height:auto;transform:none;transition:none}
+@keyframes promoIn{from{opacity:0}}
+
 /* ---------- performance ---------- */
 /* phones: the info card and footer below the board are laid out only when scrolled near */
 @media(max-width:819px){.info,.foot{content-visibility:auto;contain-intrinsic-size:auto 900px}}
