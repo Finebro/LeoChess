@@ -149,6 +149,26 @@ function renderPieces(pos){
   pieces = next;
 }
 
+/* ---------- choosing the piece for a pawn promotion ----------
+   Four pieces over the promotion square, stacked towards the middle of the board (as on Lichess).
+   Resolves to 'q' | 'r' | 'b' | 'n', or null when the player taps elsewhere or presses Escape. */
+let promoDone = null;
+function askPromotion(sq, color){
+  if (promoDone) promoDone(null);
+  return new Promise(resolve => {
+    const [x, y] = sqXY(sq), dir = y === 0 ? 1 : -1, box = document.createElement('div');
+    box.className = 'promo'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Вибери фігуру');
+    box.innerHTML = [['q', 'Ферзь'], ['n', 'Кінь'], ['r', 'Тура'], ['b', 'Слон']].map(([p, t], k) =>
+      `<button class="promo-pc" data-p="${p}" title="${t}" aria-label="${t}" style="left:${x * 12.5}%;top:${(y + dir * k) * 12.5}%"><i class="pc ${color}${p}"></i></button>`).join('');
+    const done = p => { promoDone = null; document.removeEventListener('keydown', esc, true); box.remove(); resolve(p); };
+    const esc = e => { if (e.key === 'Escape'){ e.stopPropagation(); done(null); } };
+    box.addEventListener('click', e => { e.stopPropagation(); const b = e.target.closest('.promo-pc'); done(b ? b.dataset.p : null); });
+    document.addEventListener('keydown', esc, true);
+    promoDone = done; $('board').appendChild(box);
+  });
+}
+const isPromo = m => m && m.flags && m.flags.includes('p');
+
 /* style settings */
 let prefs = (() => { try { return JSON.parse(localStorage.getItem('openingTrainerStyle') || '{}') } catch(e){ return {} } })();
 const savePrefs = () => { try{ localStorage.setItem('openingTrainerStyle', JSON.stringify(prefs)) }catch(_){} };
@@ -375,7 +395,11 @@ function anMsg(){
 function anTap(sq){
   const n = anNode(), g = new Chess(n.fen);
   if (S.sel && S.dests && S.dests[sq]){
-    const mv = S.dests[sq]; const uci = mv.from + mv.to + (mv.promotion ? 'q' : '');
+    const mv = S.dests[sq];
+    if (isPromo(mv) && !S.promo){ S.promo = true; askPromotion(sq, mv.color).then(p => { S.promo = false;
+      if (!p || S.mode !== 'an' || anNode() !== n){ S.sel = null; S.dests = null; renderBoard(); return; }
+      const id = anPlay(n.id, mv.from + mv.to + p, false); if (id === null) return; anSave(); anGo(id, true); }); return; }
+    const uci = mv.from + mv.to;
     const was = n.ch.find(c => S.an.nodes[c] && S.an.nodes[c].uci === uci);
     const id = anPlay(n.id, uci, false); if (id === null) return;
     if (was === undefined) anSave();
@@ -625,7 +649,7 @@ function startTrain(){
 }
 
 /* pending opponent moves / middlegame steps must never leak into another line or mode */
-function stopTimers(){ clearTimeout(S.mgT); clearTimeout(S.oppT); clearTimeout(S.flashT); S.flash = null; S.busy = false; }
+function stopTimers(){ if (promoDone) promoDone(null); clearTimeout(S.mgT); clearTimeout(S.oppT); clearTimeout(S.flashT); S.flash = null; S.busy = false; }
 function oppMove(){
   S.busy = true;
   clearTimeout(S.oppT); S.oppT = setTimeout(() => { S.ply++; S.busy = false; afterMove(false); }, 900);
@@ -892,7 +916,11 @@ function moveLabel(i){ const P = S.pl, f = P.fen0.split(' '), a = (+f[5] - 1) * 
 
 function playTap(sq){
   const P = S.pl; if (!P || P.over || P.thinking || P.g.turn() !== P.side) return;
-  if (S.sel && S.dests && S.dests[sq]){ const m = S.dests[sq]; playMove({ from: m.from, to: m.to, promotion: 'q' }, true); flash(sq, 'good'); return; }
+  if (S.sel && S.dests && S.dests[sq]){ const m = S.dests[sq];
+    if (isPromo(m)){ if (S.promo) return; S.promo = true; askPromotion(sq, P.side).then(p => { S.promo = false;
+      if (!p || S.pl !== P || S.mode !== 'play'){ S.sel = null; S.dests = null; renderBoard(); return; }
+      playMove({ from: m.from, to: m.to, promotion: p }, true); flash(sq, 'good'); }); return; }
+    playMove({ from: m.from, to: m.to }, true); flash(sq, 'good'); return; }
   const pc = P.g.get(sq);
   if (pc && pc.color === P.side && S.sel !== sq){ S.sel = sq; S.dests = {}; P.g.moves({ square: sq, verbose: true }).forEach(m => { S.dests[m.to] = m; }); }
   else { S.sel = null; S.dests = null; }
@@ -1090,17 +1118,20 @@ function startPuz(d, daily){
 }
 function puzTap(sq){
   const P = S.pz; if (!P || !P.sol.length || P.done || P.busy || P.g.turn() !== P.side) return;
-  if (S.sel && S.dests && S.dests[sq]){ const m = S.dests[sq]; puzMove(m.from, m.to, sq); return; }
+  if (S.sel && S.dests && S.dests[sq]){ const m = S.dests[sq];
+    if (isPromo(m)){ if (S.promo) return; S.promo = true; askPromotion(sq, P.side).then(p => { S.promo = false;
+      if (!p || S.pz !== P){ S.sel = null; S.dests = null; renderBoard(); return; } puzMove(m.from, m.to, sq, p); }); return; }
+    puzMove(m.from, m.to, sq); return; }
   const pc = P.g.get(sq);
   if (pc && pc.color === P.side && S.sel !== sq){ S.sel = sq; S.dests = {}; P.g.moves({ square: sq, verbose: true }).forEach(m => { S.dests[m.to] = m; }); }
   else { S.sel = null; S.dests = null; }
   renderBoard();
 }
-function puzMove(from, to, sq){
+function puzMove(from, to, sq, promo){
   const P = S.pz, exp = P.sol[P.i], g = P.g;
-  const m = g.move({ from, to, promotion: exp && exp.slice(0,4) === from + to && exp[4] ? exp[4] : 'q' }); if (!m) return;
+  const m = g.move({ from, to, promotion: promo || 'q' }); if (!m) return;
   S.sel = null; S.dests = null;
-  if ((m.from + m.to) !== exp.slice(0,4) && !g.in_checkmate()){
+  if ((m.from + m.to + (m.promotion || '')) !== exp.slice(0, promo ? 5 : 4) && !g.in_checkmate()){
     g.undo(); P.failed = true; flash(sq, 'bad');
     setMsg('Не той хід. Подумай ще: які шахи, взяття й загрози є в позиції? Або натисни «Підказка».', true); return;
   }
