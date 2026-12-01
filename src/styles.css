@@ -1,8 +1,11 @@
 /* ---------- tokens ---------- */
 :root{--bg:#f7f3ea;--card:#fffdf8;--ink:#2a241d;--mut:#756b5e;--line:#e7dfcf;--acc:#2f6f4e;--acc-ink:#fff;--acc2:#e7f0e8;--gold:#dd8f22;--gold-ink:#8a5200;--gold2:#fbecd2;--bad:#c0392b;
   --sh:0 1px 2px rgba(70,45,10,.05),0 6px 18px -8px rgba(70,45,10,.18);--light:#f0d9b5;--dark:#b58863}
-@media (prefers-color-scheme:dark){:root{--bg:#191714;--card:#24211d;--ink:#eee8dc;--mut:#a99f8f;--line:#38332c;--acc:#74c49a;--acc-ink:#0f2419;--acc2:#233429;--gold:#f0b04a;--gold-ink:#f6c66e;--gold2:#3a2f1c;--bad:#ef6f5e;
-  --sh:0 1px 2px rgba(0,0,0,.3),0 8px 20px -10px rgba(0,0,0,.6)}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#191714;--card:#24211d;--ink:#eee8dc;--mut:#a99f8f;--line:#38332c;--acc:#74c49a;--acc-ink:#0f2419;--acc2:#233429;--gold:#f0b04a;--gold-ink:#f6c66e;--gold2:#3a2f1c;--bad:#ef6f5e;
+  --sh:0 1px 2px rgba(0,0,0,.3),0 8px 20px -10px rgba(0,0,0,.6);color-scheme:dark}}
+:root[data-theme=dark]{--bg:#191714;--card:#24211d;--ink:#eee8dc;--mut:#a99f8f;--line:#38332c;--acc:#74c49a;--acc-ink:#0f2419;--acc2:#233429;--gold:#f0b04a;--gold-ink:#f6c66e;--gold2:#3a2f1c;--bad:#ef6f5e;
+  --sh:0 1px 2px rgba(0,0,0,.3),0 8px 20px -10px rgba(0,0,0,.6);color-scheme:dark}
+:root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -17,9 +20,10 @@ button:focus-visible,.opt:focus-visible{outline:2px solid var(--acc);outline-off
 .top-in{max-width:1360px;margin:0 auto;padding:12px 12px 6px;display:flex;align-items:center;gap:10px}
 .brand{display:flex;align-items:center;gap:10px;margin-right:auto;min-width:0}
 .logo{position:relative;flex:0 0 40px;width:40px;height:40px;border-radius:12px;background:linear-gradient(150deg,#f6bd57,#d9822b);box-shadow:0 3px 10px -3px rgba(217,130,43,.7),inset 0 1px 0 rgba(255,255,255,.4)}
-.logo .pc{left:4px;top:4px;width:32px;height:32px;transform:none;transition:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+.logo svg{display:block;width:100%;height:100%}
 .brand-t{display:flex;flex-direction:column;line-height:1.15;min-width:0}
 .brand-t b{font-size:19px;letter-spacing:-.01em}
+.brand-t b span{color:var(--gold)}
 .brand-t small{font-size:12px;color:var(--mut);white-space:nowrap}
 .prog-pill{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:700;padding:6px 10px;border-radius:999px;background:var(--gold2);color:var(--gold-ink);white-space:nowrap}
 .prog-pill .ic{width:16px;height:16px;color:var(--gold)}
@@ -85,7 +89,8 @@ button:focus-visible,.opt:focus-visible{outline:2px solid var(--acc);outline-off
 .ch-meta{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--mut)}
 .disc{display:inline-block;width:11px;height:11px;border-radius:50%;border:1.5px solid #6b6357;flex:0 0 auto}
 .disc.w{background:#fff}.disc.b{background:#2a2520;border-color:#2a2520}
-@media (prefers-color-scheme:dark){.disc.b{border-color:#8d8476}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .disc.b{border-color:#8d8476}}
+[data-theme=dark] .disc.b{border-color:#8d8476}
 .badges{display:flex;gap:5px;flex-wrap:wrap}
 .bdg{display:inline-flex;align-items:center;gap:3px;font-size:11.5px;font-weight:750;padding:2px 8px 2px 6px;border-radius:99px;background:var(--bg);color:var(--mut);border:1px solid var(--line);line-height:1.4}
 .bdg .ic{width:12px;height:12px}
@@ -396,7 +401,8 @@ h3::after{content:"";flex:1;height:1px;background:var(--line)}
 
 /* ---------- figurine notation ---------- */
 .fig.pc{position:relative;left:auto;top:auto;display:inline-block;width:1.25em;height:1.25em;vertical-align:-.27em;margin-right:.03em;transform:none;transition:none;will-change:auto;background-size:contain;background-repeat:no-repeat}
-@media (prefers-color-scheme:dark){.fig.pc.fb{filter:drop-shadow(0 0 1px rgba(255,255,255,.75))}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .fig.pc.fb{filter:drop-shadow(0 0 1px rgba(255,255,255,.75))}}
+[data-theme=dark] .fig.pc.fb{filter:drop-shadow(0 0 1px rgba(255,255,255,.75))}
 .mv.cur .fig.pc.fb{filter:drop-shadow(0 0 1px rgba(255,255,255,.85))}
 
 /* ---------- dragging pieces ---------- */

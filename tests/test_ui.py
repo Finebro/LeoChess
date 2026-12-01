@@ -37,6 +37,16 @@ with sync_playwright() as p:
     pg.click('#bSettings'); pg.wait_for_timeout(350); pg.click('[data-pieces="fox"]')
     pg.keyboard.press('Escape'); pg.reload()
     assert 'pt-fox' in pg.get_attribute('#board', 'class') and pg.is_hidden('#coach'), 'settings not saved / leopard should be hidden'
+    # brand + dark theme: the choice is applied at once and survives a reload
+    assert pg.title().startswith('SevenChess'), pg.title()
+    pg.click('#bSettings'); pg.wait_for_timeout(350); pg.click('[data-theme-opt="dark"]')
+    assert pg.evaluate("document.documentElement.dataset.theme") == 'dark'
+    pg.keyboard.press('Escape'); pg.reload()
+    assert pg.evaluate("document.documentElement.dataset.theme") == 'dark', 'dark theme not saved'
+    assert pg.evaluate("getComputedStyle(document.body).backgroundColor") == 'rgb(25, 23, 20)', 'dark colours not applied'
+    pg.click('#bSettings'); pg.wait_for_timeout(350); pg.click('[data-theme-opt="auto"]')
+    assert pg.evaluate("document.documentElement.dataset.theme") is None
+    pg.keyboard.press('Escape'); pg.wait_for_timeout(350)
     # fancy pieces are turned into bitmaps (vector «Самоцвіти» made the page stutter)
     pg.wait_for_function("getComputedStyle(document.querySelector('#layer .pc.wq')).backgroundImage.includes('image/png')", timeout=10000)
     # the compressed Stockfish 19 must really start (not fall back to Stockfish 10 silently)

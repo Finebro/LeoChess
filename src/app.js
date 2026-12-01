@@ -282,14 +282,25 @@ const Raster = (() => {
 })();
 function applyStyle(){
   const pcs = prefs.pieces || 'classic', th = prefs.board || 'wood';
-  ['board', 'lib', 'logo', 'moves', 'msg'].forEach(id => { const el = $(id);
+  ['board', 'lib', 'moves', 'msg'].forEach(id => { const el = $(id);
     el.className = el.className.split(' ').filter(c => c && !/^(th|pt)-/.test(c)).join(' ');
     el.classList.add('th-' + th); if (pcs !== 'classic') el.classList.add('pt-' + pcs); });
   document.querySelectorAll('[data-pieces]').forEach(b => b.classList.toggle('on', b.dataset.pieces === pcs));
   document.querySelectorAll('[data-board]').forEach(b => b.classList.toggle('on', b.dataset.board === th));
   $('coach').hidden = !COACH_ON || prefs.coach === 'off'; $('optSound').checked = prefs.sound !== 'off';
+  applyTheme();
   Raster.make(pcs);
 }
+// Оформлення: 'light' | 'dark' | 'auto' (як у системі). Ранній скрипт у <head> ставить тему до першого кадру.
+function applyTheme(){
+  const t = prefs.theme === 'light' || prefs.theme === 'dark' ? prefs.theme : 'auto', root = document.documentElement;
+  if (t === 'auto') delete root.dataset.theme; else root.dataset.theme = t;
+  document.querySelectorAll('[data-theme-opt]').forEach(b => b.classList.toggle('on', b.dataset.themeOpt === t));
+  document.querySelectorAll('meta[name=theme-color]').forEach(m => {
+    if (!m.dataset.c) m.dataset.c = m.content;
+    m.content = t === 'auto' ? m.dataset.c : t === 'dark' ? '#191714' : '#f7f3ea'; });
+}
+document.querySelectorAll('[data-theme-opt]').forEach(b => b.onclick = () => { prefs.theme = b.dataset.themeOpt; savePrefs(); applyTheme(); });
 $('settings').addEventListener('click', e => { const b = e.target.closest('.opt'); if (!b) return;
   if (b.dataset.pieces){ prefs.pieces = b.dataset.pieces; prefs.board = BOARD_FOR[prefs.pieces]; } else prefs.board = b.dataset.board;
   savePrefs(); applyStyle(); });
