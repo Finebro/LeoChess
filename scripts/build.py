@@ -3,7 +3,7 @@
     python3 scripts/build.py            # data + pieces + page
     python3 scripts/build.py --page     # only re-inline src/* (fast, after editing HTML/CSS/JS)
 """
-import base64, gzip, os, subprocess, sys
+import base64, gzip, json, os, subprocess, sys, wave
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = lambda *a: os.path.join(ROOT, *a)
@@ -42,6 +42,18 @@ def icons():
         f'<link rel="apple-touch-icon" href="{uri("image/png", "assets", "apple-touch-icon.png")}">'])
 
 
+def sounds():
+    """Move sounds: short CC0 recordings of wooden pieces (assets/sounds, see its README), embedded as base64
+    16-bit PCM with the sample rate; Sound in app.js turns them into AudioBuffers without decodeAudioData."""
+    out = {}
+    for f in sorted(os.listdir(P('assets', 'sounds'))):
+        if not f.endswith('.wav'): continue
+        with wave.open(P('assets', 'sounds', f)) as w:
+            if w.getnchannels() != 1 or w.getsampwidth() != 2: raise SystemExit(f'assets/sounds/{f}: need mono 16-bit PCM')
+            out[f[:-4]] = {'sr': w.getframerate(), 'pcm': base64.b64encode(w.readframes(w.getnframes())).decode()}
+    return json.dumps(out, separators=(',', ':'))
+
+
 def main():
     if '--page' not in sys.argv:
         subprocess.run([sys.executable, P('scripts', 'build_data.py')], check=True)
@@ -63,6 +75,9 @@ def main():
         html = html.replace(k, v)
     # data and pieces go in last: they are inserted into app.js / the trailing <style>
     html = html.replace('/* @@DATA@@ */', read('build', 'data.json'), 1)
+    # src/app.js has `/* @@SOUNDS@@ */null` so the source also runs unbuilt (no samples -> synthesized knock)
+    if html.count('/* @@SOUNDS@@ */null') != 1: raise SystemExit('placeholder /* @@SOUNDS@@ */null must appear exactly once (src/app.js)')
+    html = html.replace('/* @@SOUNDS@@ */null', sounds(), 1)
     html = html.replace('/* @@PIECES@@ */', read('build', 'pieces.css'), 1)
     # themed piece sets: raw SVG as JSON, turned into CSS only for the set in use (see PieceSets in app.js)
     sets = read('build', 'pieces.json').replace('</', '<\\/')

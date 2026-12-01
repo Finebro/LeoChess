@@ -169,37 +169,69 @@ const mvText = (lb, san) => `${lb} ${fig(san, labCol(lb))}`;
 /* ---------- sounds, made in the browser (Web Audio), nothing to download ----------
    A wooden knock for a move (filtered noise + a short low body), two knocks for a capture or castling,
    a soft low tone for a wrong move, a little rising chime for a win. Off with «Звук» in «Вигляд». */
+const SOUND_SAMPLES = /* @@SOUNDS@@ */null;   // записи дерев'яних фігур (assets/sounds), вбудовує build.py
 const Sound = (() => {
-  let ctx = null, noiseBuf = null, last = '', count = 0;
+  let ctx = null, last = '', count = 0, bufs = null;
   const on = () => prefs.sound !== 'off';
   function ac(){
     if (!ctx){ const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; try { ctx = new C(); } catch(e){ return null; } }
     if (ctx.state === 'suspended') ctx.resume().catch(() => {});
     return ctx;
   }
-  function noise(c){
-    if (!noiseBuf){ noiseBuf = c.createBuffer(1, Math.floor(c.sampleRate * .2), c.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
-    return noiseBuf;
+  /* Стук дерев'яної фігури об дерев'яну дошку (модальний синтез): мить контакту — дуже короткий клацаючий шум,
+     далі кілька власних частот дерева (негармонійні, як у дерев'яного бруска) і низьке «тук» дошки; усе гасне
+     за 40–90 мс. Кожен удар трохи інший (висота ±4 %, фази), щоб повтори не звучали механічно. */
+  const WOOD = [[0.47, .5, .022], [1, 1, .026], [2.32, .55, .015], [3.94, .35, .009], [5.6, .2, .006]];   // частка f0, гучність, згасання (с)
+  function woodData(sr, f0, bright, len){
+    const n = Math.floor(sr * (len || .12)), d = new Float32Array(n), ph = WOOD.map(() => Math.random() * 6.283);
+    let peak = 0, lp = 0;
+    for (let i = 0; i < n; i++){
+      const t = i / sr; let v = 0;
+      WOOD.forEach(([r, a, k], j) => { v += a * Math.exp(-t / k) * Math.sin(6.2832 * f0 * r * t + ph[j]); });
+      v *= 1 - Math.exp(-t / .0006);                                   // м'який фронт: удар, а не цифровий клац
+      lp += .35 * ((Math.random() * 2 - 1) - lp);                       // шум контакту, трохи приглушений
+      v += bright * lp * Math.exp(-t / .004);
+      d[i] = v; peak = Math.max(peak, Math.abs(v));
+    }
+    for (let i = 0; i < n; i++) d[i] /= peak || 1;
+    return d;
   }
-  function knock(c, t, f, gain, decay){
-    const src = c.createBufferSource(), bp = c.createBiquadFilter(), g = c.createGain();
-    src.buffer = noise(c); bp.type = 'bandpass'; bp.frequency.value = f; bp.Q.value = 1.3;
-    g.gain.setValueAtTime(gain, t); g.gain.exponentialRampToValueAtTime(.001, t + decay);
-    src.connect(bp).connect(g).connect(c.destination); src.start(t); src.stop(t + decay + .02);
-    const o = c.createOscillator(), g2 = c.createGain(); o.type = 'sine';
-    o.frequency.setValueAtTime(f / 8, t); o.frequency.exponentialRampToValueAtTime(f / 14, t + decay);
-    g2.gain.setValueAtTime(gain * .9, t); g2.gain.exponentialRampToValueAtTime(.001, t + decay * 1.3);
-    o.connect(g2).connect(c.destination); o.start(t); o.stop(t + decay * 1.3 + .02);
+  function wood(c, t, f0, gain, bright){
+    const f = f0 * (1 + (Math.random() - .5) * .08), data = woodData(c.sampleRate, f, bright);
+    const b = c.createBuffer(1, data.length, c.sampleRate); b.getChannelData(0).set(data);
+    const src = c.createBufferSource(), lp = c.createBiquadFilter(), g = c.createGain();
+    src.buffer = b; lp.type = 'lowpass'; lp.frequency.value = 6500; g.gain.value = gain;
+    src.connect(lp).connect(g).connect(c.destination); src.start(t);
   }
   function tone(c, t, f, dur, gain, type){
     const o = c.createOscillator(), g = c.createGain(); o.type = type || 'sine'; o.frequency.value = f;
     g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(gain, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
     o.connect(g).connect(c.destination); o.start(t); o.stop(t + dur + .02);
   }
+  // справжні записи: PCM → AudioBuffer один раз (без decodeAudioData — працює однаково в усіх браузерах)
+  function samples(c){
+    if (bufs || !SOUND_SAMPLES) return bufs;
+    bufs = {};
+    for (const [k, v] of Object.entries(SOUND_SAMPLES)){
+      const s = atob(v.pcm), n = s.length >> 1, b = c.createBuffer(1, n, v.sr), d = b.getChannelData(0);
+      for (let i = 0; i < n; i++){ let x = s.charCodeAt(2 * i) | (s.charCodeAt(2 * i + 1) << 8); if (x > 32767) x -= 65536; d[i] = x / 32768; }
+      bufs[k] = b;
+    }
+    return bufs;
+  }
+  function clip(c, t, name, gain, rate){
+    const b = samples(c); if (!b || !b[name]) return false;
+    const src = c.createBufferSource(), g = c.createGain();
+    src.buffer = b[name]; src.playbackRate.value = rate || (1 + (Math.random() - .5) * .05); g.gain.value = gain;
+    src.connect(g).connect(c.destination); src.start(t); return true;
+  }
+  const anyMove = () => 'move-' + (1 + Math.floor(Math.random() * 3));
   const KINDS = {
-    move:    (c, t) => knock(c, t, 1700, .5, .07),
-    capture: (c, t) => { knock(c, t, 1250, .7, .09); knock(c, t + .045, 2300, .35, .06); },
-    castle:  (c, t) => { knock(c, t, 1700, .45, .06); knock(c, t + .1, 1550, .45, .06); },
+    move:    (c, t) => clip(c, t, anyMove(), .8) || wood(c, t, 540, .55, .9),
+    capture: (c, t) => (clip(c, t, 'capture-1', .75) && clip(c, t + .018, 'capture-2', .6))   // дзвінкий «клац» фігури об фігуру
+                        || (wood(c, t, 980, .35, 1.4), wood(c, t + .03, 500, .65, 1)),
+    castle:  (c, t) => (clip(c, t, 'move-1', .75) && clip(c, t + .13, 'move-2', .7))         // король, потім тура
+                        || (wood(c, t, 560, .5, .9), wood(c, t + .12, 500, .5, .9)),
     error:   (c, t) => { tone(c, t, 233, .18, .16, 'triangle'); tone(c, t + .11, 175, .22, .14, 'triangle'); },
     win:     (c, t) => [523, 659, 784, 1047].forEach((f, i) => tone(c, t + i * .09, f, .28, .11)),
     end:     (c, t) => { tone(c, t, 392, .3, .11); tone(c, t + .16, 311, .42, .11); },
@@ -212,7 +244,7 @@ const Sound = (() => {
   // browsers allow sound only after the first touch or key press
   const unlock = () => { if (on()) ac(); };
   document.addEventListener('pointerdown', unlock, { capture: true }); document.addEventListener('keydown', unlock, { capture: true });
-  return { play, last: () => last, count: () => count };
+  return { play, last: () => last, count: () => count, woodData, src: () => bufs ? 'rec' : 'synth' };
 })();
 
 /* ---------- choosing the piece for a pawn promotion ----------
@@ -282,7 +314,7 @@ const Raster = (() => {
 })();
 function applyStyle(){
   const pcs = prefs.pieces || 'classic', th = prefs.board || 'wood';
-  ['board', 'lib', 'moves', 'msg'].forEach(id => { const el = $(id);
+  ['board', 'lib', 'moves', 'msg', 'clkTop', 'clkBot'].forEach(id => { const el = $(id);
     el.className = el.className.split(' ').filter(c => c && !/^(th|pt)-/.test(c)).join(' ');
     el.classList.add('th-' + th); if (pcs !== 'classic') el.classList.add('pt-' + pcs); });
   document.querySelectorAll('[data-pieces]').forEach(b => b.classList.toggle('on', b.dataset.pieces === pcs));
@@ -1081,15 +1113,37 @@ function flag(c){
 const fmtClock = ms => { ms = Math.max(0, ms); if (ms < 10000) return (ms / 1000).toFixed(1).replace('.', ',');
   const t = Math.ceil(ms / 1000), h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), sec = String(t % 60).padStart(2, '0');
   return h ? `${h}:${String(m).padStart(2, '0')}:${sec}` : `${m}:${sec}`; };
+/* Побиті фігури: що кожна сторона забрала в суперника (з поточної позиції: бракує проти початкового набору;
+   зайві фігури від перетворення зменшують «побитих» пішаків) і перевага в матеріалі (п 1, к/с 3, т 5, ф 9). */
+const PV = { p: 1, n: 3, b: 3, r: 5, q: 9 }, PSTART = { p: 8, n: 2, b: 2, r: 2, q: 1 };
+function captured(g){
+  const cnt = { w: { p: 0, n: 0, b: 0, r: 0, q: 0 }, b: { p: 0, n: 0, b: 0, r: 0, q: 0 } };
+  g.board().forEach(r => r.forEach(x => { if (x && x.type !== 'k') cnt[x.color][x.type]++; }));
+  const lost = c => { const k = cnt[c], prom = 'nbrq'.split('').reduce((s, t) => s + Math.max(0, k[t] - PSTART[t]), 0), out = [];
+    for (const t of 'pnbrq') for (let n = PSTART[t] - k[t] - (t === 'p' ? prom : 0); n > 0; n--) out.push(t);
+    return out; };
+  const mat = c => Object.keys(PV).reduce((s, t) => s + cnt[c][t] * PV[t], 0);
+  return { w: lost('b'), b: lost('w'), d: mat('w') - mat('b') };
+}
+function captHtml(list, color, adv){
+  const groups = 'pnbrq'.split('').map(t => list.filter(x => x === t)).filter(g => g.length);
+  return groups.map(g => `<span class="cg">${g.map(t => `<i class="fig pc ${color}${t}"></i>`).join('')}</span>`).join('')
+    + (adv > 0 ? `<span class="adv">+${adv}</span>` : '');
+}
+/* Рядки гравців над і під дошкою: хто грає, побиті ним фігури, перевага й годинник (якщо партія на час). */
 function renderClocks(){
   const P = S.mode === 'play' && S.pl, on = !!(P && P.clock);
-  $('clkTop').hidden = $('clkBot').hidden = !on; if (!on) return;
-  const top = S.flip ? 'w' : 'b';
+  $('clkTop').hidden = $('clkBot').hidden = !P; if (!P) return;
+  const top = S.flip ? 'w' : 'b', cap = captured(P.g);
   [['clkTop', top], ['clkBot', top === 'w' ? 'b' : 'w']].forEach(([id, c]) => {
-    const el = $(id), left = clockLeft(P, c), run = !P.over && P.g.turn() === c;
+    const el = $(id), o = c === 'w' ? 'b' : 'w', run = on && !P.over && P.g.turn() === c;
     el.querySelector('.who').textContent = (c === P.side ? 'Ти' : 'Комп\'ютер') + ' · ' + sideName(c);
-    el.querySelector('.t').textContent = fmtClock(left);
-    el.classList.toggle('on', run); el.classList.toggle('low', left < Math.min(20000, P.tc * 60000 * .1 + 1));
+    const ch = captHtml(cap[c], o, c === 'w' ? cap.d : -cap.d), box = el.querySelector('.capt');
+    if (box.dataset.k !== ch){ box.dataset.k = ch; box.innerHTML = ch; }
+    el.classList.toggle('notime', !on); el.querySelector('.t').hidden = !on;
+    if (on){ const left = clockLeft(P, c); el.querySelector('.t').textContent = fmtClock(left);
+      el.classList.toggle('low', left < Math.min(20000, P.tc * 60000 * .1 + 1)); } else el.classList.remove('low');
+    el.classList.toggle('on', run);
   });
 }
 

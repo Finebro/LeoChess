@@ -42,7 +42,18 @@ with sync_playwright() as p:
     assert pg.evaluate('S.pl.over') == 'win:час', pg.evaluate('S.pl.over'); pg.wait_for_timeout(2500)
     assert pg.evaluate('S.pl.ucis.length') == 1, 'the computer moved after its flag fell'
     # 6. no clock at all
-    start(pg, 1, 0); assert pg.is_hidden('#clkTop') and pg.is_hidden('#clkBot') and 'без годинника' in pg.inner_text('#fTitle')
+    start(pg, 1, 0); assert pg.is_hidden('#clkTop .t') and pg.is_hidden('#clkBot .t') and 'без годинника' in pg.inner_text('#fTitle')
+    # 6a. captured pieces beside each player, with the material lead (no clock: the player bars stay)
+    assert pg.is_visible('#clkTop') and pg.is_visible('#clkBot')
+    pg.evaluate("""() => { Bot.cancel(); const P = S.pl;
+      for (const m of 'e4 d5 exd5 Qxd5 Nc3 Qxg2 Bxg2'.split(' ')){ const r = P.g.move(m); P.sans.push(r.san); P.ucis.push(r.from + r.to); }
+      render(); }""")
+    me = pg.evaluate("[...document.querySelectorAll('#clkBot .capt .fig')].map(e => e.classList[2])")
+    cpu = pg.evaluate("[...document.querySelectorAll('#clkTop .capt .fig')].map(e => e.classList[2])")
+    assert me == ['bp', 'bq'] and cpu == ['wp', 'wp'], (me, cpu)       # White took d5-pawn and the queen; Black took e-, g-pawns
+    assert pg.inner_text('#clkBot .adv') == '+8' and not pg.query_selector('#clkTop .adv'), pg.inner_text('#clkBot')
+    # a promoted pawn is not «captured»: White has 7 pawns and two queens, so Black has taken nothing
+    assert pg.evaluate("captured(new Chess('rnbqkbnr/pppppppp/8/8/8/7Q/PPPPPPP1/RNBQKBNR b - - 0 1')).b") == [], 'promotion: the extra queen is not a captured piece'
     # 7. exit back to the trainer
     pg.click('#fExit'); assert pg.evaluate('S.mode') == 'view' and pg.is_visible('.top') and not pg.evaluate("document.body.classList.contains('focus')")
     assert pg.evaluate('document.documentElement.scrollWidth') <= 390
