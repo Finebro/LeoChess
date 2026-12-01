@@ -14,3 +14,4 @@ python3 test_promotion.py
 python3 test_drag.py
 python3 test_sound_fig.py
 python3 test_game_mode.py
+python3 test_moves.py
