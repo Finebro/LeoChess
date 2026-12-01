@@ -1,4 +1,4 @@
-"""Move sounds (move, capture, castling, wrong move, mute switch) and figurine notation (piece pictures
+"""Move sounds (recorded wooden pieces: move, capture, castling; wrong move, mute switch) and figurine notation (piece pictures
 instead of K Q R B N) in the move list and in messages."""
 from playwright.sync_api import sync_playwright
 from conftest_helpers import DATA, open_page, pick
@@ -13,6 +13,7 @@ with sync_playwright() as p:
     tap(pg, 'e2', 'e4'); assert pg.evaluate('Sound.last()') == 'move'
     tap(pg, 'd7', 'd5'); tap(pg, 'e4', 'd5'); assert pg.evaluate('Sound.last()') == 'capture'
     played = pg.evaluate('Sound.count()'); assert played >= 3, played          # really played after the first click
+    assert pg.evaluate('Sound.src()') == 'rec', 'the recorded wooden knocks must be used, not the synthesized fallback'
     # castling in the closed Ruy Lopez (5.O-O), stepping through the line
     pg.click('#mode button[data-m="view"]'); pick(pg, 0, 0)
     L = DATA[0]['lines'][0]; k = L['san'].index('O-O')

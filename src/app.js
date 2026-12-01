@@ -169,8 +169,9 @@ const mvText = (lb, san) => `${lb} ${fig(san, labCol(lb))}`;
 /* ---------- sounds, made in the browser (Web Audio), nothing to download ----------
    A wooden knock for a move (filtered noise + a short low body), two knocks for a capture or castling,
    a soft low tone for a wrong move, a little rising chime for a win. Off with «Звук» in «Вигляд». */
+const SOUND_SAMPLES = /* @@SOUNDS@@ */null;   // записи дерев'яних фігур (assets/sounds), вбудовує build.py
 const Sound = (() => {
-  let ctx = null, last = '', count = 0;
+  let ctx = null, last = '', count = 0, bufs = null;
   const on = () => prefs.sound !== 'off';
   function ac(){
     if (!ctx){ const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; try { ctx = new C(); } catch(e){ return null; } }
@@ -207,10 +208,30 @@ const Sound = (() => {
     g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(gain, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
     o.connect(g).connect(c.destination); o.start(t); o.stop(t + dur + .02);
   }
+  // справжні записи: PCM → AudioBuffer один раз (без decodeAudioData — працює однаково в усіх браузерах)
+  function samples(c){
+    if (bufs || !SOUND_SAMPLES) return bufs;
+    bufs = {};
+    for (const [k, v] of Object.entries(SOUND_SAMPLES)){
+      const s = atob(v.pcm), n = s.length >> 1, b = c.createBuffer(1, n, v.sr), d = b.getChannelData(0);
+      for (let i = 0; i < n; i++){ let x = s.charCodeAt(2 * i) | (s.charCodeAt(2 * i + 1) << 8); if (x > 32767) x -= 65536; d[i] = x / 32768; }
+      bufs[k] = b;
+    }
+    return bufs;
+  }
+  function clip(c, t, name, gain, rate){
+    const b = samples(c); if (!b || !b[name]) return false;
+    const src = c.createBufferSource(), g = c.createGain();
+    src.buffer = b[name]; src.playbackRate.value = rate || (1 + (Math.random() - .5) * .05); g.gain.value = gain;
+    src.connect(g).connect(c.destination); src.start(t); return true;
+  }
+  const anyMove = () => 'move-' + (1 + Math.floor(Math.random() * 3));
   const KINDS = {
-    move:    (c, t) => wood(c, t, 540, .55, .9),
-    capture: (c, t) => { wood(c, t, 980, .35, 1.4); wood(c, t + .03, 500, .65, 1); },    // фігура об фігуру, потім об дошку
-    castle:  (c, t) => { wood(c, t, 560, .5, .9); wood(c, t + .12, 500, .5, .9); },        // король, потім тура
+    move:    (c, t) => clip(c, t, anyMove(), .8) || wood(c, t, 540, .55, .9),
+    capture: (c, t) => (clip(c, t, 'capture-1', .75) && clip(c, t + .018, 'capture-2', .6))   // дзвінкий «клац» фігури об фігуру
+                        || (wood(c, t, 980, .35, 1.4), wood(c, t + .03, 500, .65, 1)),
+    castle:  (c, t) => (clip(c, t, 'move-1', .75) && clip(c, t + .13, 'move-2', .7))         // король, потім тура
+                        || (wood(c, t, 560, .5, .9), wood(c, t + .12, 500, .5, .9)),
     error:   (c, t) => { tone(c, t, 233, .18, .16, 'triangle'); tone(c, t + .11, 175, .22, .14, 'triangle'); },
     win:     (c, t) => [523, 659, 784, 1047].forEach((f, i) => tone(c, t + i * .09, f, .28, .11)),
     end:     (c, t) => { tone(c, t, 392, .3, .11); tone(c, t + .16, 311, .42, .11); },
@@ -223,7 +244,7 @@ const Sound = (() => {
   // browsers allow sound only after the first touch or key press
   const unlock = () => { if (on()) ac(); };
   document.addEventListener('pointerdown', unlock, { capture: true }); document.addEventListener('keydown', unlock, { capture: true });
-  return { play, last: () => last, count: () => count, woodData };
+  return { play, last: () => last, count: () => count, woodData, src: () => bufs ? 'rec' : 'synth' };
 })();
 
 /* ---------- choosing the piece for a pawn promotion ----------

@@ -53,7 +53,7 @@ with sync_playwright() as p:
     assert me == ['bp', 'bq'] and cpu == ['wp', 'wp'], (me, cpu)       # White took d5-pawn and the queen; Black took e-, g-pawns
     assert pg.inner_text('#clkBot .adv') == '+8' and not pg.query_selector('#clkTop .adv'), pg.inner_text('#clkBot')
     # a promoted pawn is not «captured»: White has 7 pawns and two queens, so Black has taken nothing
-    assert pg.evaluate("captured(new Chess('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPP1/RNBQKBQR b - - 0 1')).b") == [], 'promotion: the extra queen is not a captured piece'
+    assert pg.evaluate("captured(new Chess('rnbqkbnr/pppppppp/8/8/8/7Q/PPPPPPP1/RNBQKBNR b - - 0 1')).b") == [], 'promotion: the extra queen is not a captured piece'
     # 7. exit back to the trainer
     pg.click('#fExit'); assert pg.evaluate('S.mode') == 'view' and pg.is_visible('.top') and not pg.evaluate("document.body.classList.contains('focus')")
     assert pg.evaluate('document.documentElement.scrollWidth') <= 390
