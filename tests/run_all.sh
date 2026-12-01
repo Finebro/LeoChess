@@ -11,3 +11,4 @@ python3 test_ui.py
 python3 test_play.py
 python3 test_puzzles.py
 python3 test_promotion.py
+python3 test_drag.py

@@ -122,7 +122,8 @@ function renderBoard(){
 /* pieces live in their own layer and slide between squares */
 let pieces = {};
 function sqXY(n){ const f = 'abcdefgh'.indexOf(n[0]), r = +n[1] - 1; return S.flip ? [7 - f, r] : [f, 7 - r]; }
-function place(el, n){ const [x, y] = sqXY(n); el.style.transform = `translate(${x*100}%,${y*100}%)`; }
+function place(el, n){ if (el.classList.contains('drag')) return;            // a piece in the player's hand stays there
+  const [x, y] = sqXY(n); el.style.transform = `translate(${x*100}%,${y*100}%)`; }
 function renderPieces(pos){
   const layer = $('layer'), next = {}, removed = [];
   for (const sq in pieces){ if (pos[sq] === pieces[sq].code) next[sq] = pieces[sq]; else removed.push({ sq, ...pieces[sq] }); }
@@ -133,7 +134,7 @@ function renderPieces(pos){
     if (bi >= 0){
       const r = removed[bi]; r.used = true; r.el.classList.add('up');
       const [x1, y1] = sqXY(r.sq), [x2, y2] = sqXY(sq), d = Math.hypot(x2 - x1, y2 - y1);
-      const dur = Math.min(.75, .38 + .07 * d);          // longer hops glide a little longer
+      const dur = r.el === Drag.snapEl() ? .14 : Math.min(.75, .38 + .07 * d);   // a dropped piece just settles; longer hops glide longer
       r.el.style.setProperty('--dur', dur.toFixed(2) + 's');
       clearTimeout(r.el._t); r.el._t = setTimeout(() => r.el.classList.remove('up'), dur * 1000 + 30);
       next[sq] = { el: r.el, code };
@@ -1217,7 +1218,70 @@ $('mode').addEventListener('click', e => { const b = e.target.closest('button');
   if (S.mode === 'train') { S.side = line().side; startTrain(); }
   else if (S.mode === 'mg') startMg();
   else { S.side = line().side; S.sel = null; S.hint = 0; S.done = false; S.busy = false; go(Math.min(S.ply, line().san.length)); } });
-$('board').addEventListener('click', e => { const s = e.target.closest('.sq'); if (s) tap(s.dataset.sq); });
+
+/* ---------- dragging pieces with the mouse or a finger ----------
+   Pointer events on the board. A press on a piece that can move starts nothing yet: after a few pixels
+   of movement the piece is lifted (bigger, with a shadow) and follows the pointer; a ring marks the square
+   under it (green when the move is legal). On release the move goes through the same tap() as two clicks,
+   so every mode keeps its own rules; the piece settles on the square in ~0.14 s or glides back. A press
+   without movement stays an ordinary click. */
+const Drag = (() => {
+  let d = null, snap = null, skipClick = false, ring = null;
+  const board = () => $('board');
+  function sqAt(x, y){
+    const r = board().getBoundingClientRect(), c = Math.floor((x - r.left) / (r.width / 8)), w = Math.floor((y - r.top) / (r.height / 8));
+    if (c < 0 || c > 7 || w < 0 || w > 7) return null;
+    return S.flip ? sqName(7 - c, w) : sqName(c, 7 - w);
+  }
+  function follow(){
+    if (!d || !d.lifted) return; d.raf = 0;
+    const r = board().getBoundingClientRect(), size = r.width / 8;
+    d.el.style.transform = `translate(${d.x - r.left - size / 2}px,${d.y - r.top - size / 2}px) scale(1.14)`;
+    const sq = sqAt(d.x, d.y);
+    if (sq !== d.over){ d.over = sq;
+      if (!ring){ ring = document.createElement('div'); ring.className = 'drag-ring'; $('layer').appendChild(ring); }
+      ring.hidden = !sq || sq === d.from;
+      if (sq){ const [cx, cy] = sqXY(sq); ring.style.transform = `translate(${cx * 100}%,${cy * 100}%)`;
+        ring.classList.toggle('legal', !!(S.dests ? S.dests[sq] : true)); }
+    }
+  }
+  function lift(){
+    if (S.sel !== d.from) tap(d.from);                     // the same selection a click makes (shows the legal squares)
+    const P = pieces[d.from];
+    if (S.sel !== d.from || !P){ d = null; return; }       // not a piece that may move now
+    d.el = P.el; d.lifted = true; d.el.classList.add('drag'); board().classList.add('dragging');
+    try { board().setPointerCapture(d.id); } catch(e){}
+    follow();
+  }
+  function end(drop){
+    const x = d; d = null; if (x.raf) cancelAnimationFrame(x.raf);
+    if (ring) ring.hidden = true;
+    board().classList.remove('dragging');
+    if (!x.lifted) return;
+    skipClick = true; setTimeout(() => { skipClick = false; }, 0);
+    x.el.classList.remove('drag'); x.el.style.setProperty('--dur', '.14s');
+    const to = drop ? sqAt(x.x, x.y) : null;
+    snap = x.el; setTimeout(() => { if (snap === x.el) snap = null; }, 1500);
+    if (to && to !== x.from) tap(to);
+    if (S.promo && to) place(x.el, to);                     // the piece waits on the promotion square for the choice
+    else if (pieces[x.from] && pieces[x.from].el === x.el){ x.el.style.setProperty('--dur', '.22s'); place(x.el, x.from); }   // not moved: glide back
+  }
+  board().addEventListener('pointerdown', e => {
+    if (e.button !== 0 || S.mode === 'view' || d || e.target.closest('.promo')) return;
+    const sq = sqAt(e.clientX, e.clientY); if (!sq || !pieces[sq]) return;
+    d = { id: e.pointerId, from: sq, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, lifted: false, over: null, raf: 0 };
+  });
+  board().addEventListener('pointermove', e => {
+    if (!d || e.pointerId !== d.id) return;
+    d.x = e.clientX; d.y = e.clientY;
+    if (!d.lifted){ if (Math.hypot(d.x - d.x0, d.y - d.y0) < 5) return; lift(); if (!d) return; }
+    e.preventDefault(); if (!d.raf) d.raf = requestAnimationFrame(follow);
+  });
+  board().addEventListener('pointerup', e => { if (d && e.pointerId === d.id) end(true); });
+  board().addEventListener('pointercancel', e => { if (d && e.pointerId === d.id) end(false); });
+  return { snapEl: () => snap, eatClick: () => skipClick, active: () => !!(d && d.lifted) };
+})();
+$('board').addEventListener('click', e => { if (Drag.eatClick()) return; const s = e.target.closest('.sq'); if (s) tap(s.dataset.sq); });
 $('moves').addEventListener('click', e => { const m = e.target.closest('.mv'); if (S.mode === 'play' || S.mode === 'puz') return;
   if (m && S.mode === 'an') { anGo(+m.dataset.n); return; }
   if (!m || (S.mode!=='view' && !S.done)) return;

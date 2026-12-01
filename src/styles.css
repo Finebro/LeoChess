@@ -394,6 +394,14 @@ h3::after{content:"";flex:1;height:1px;background:var(--line)}
 .res-tab .h{color:var(--mut);font-size:12px}
 .res-tab .n{text-align:center;font-variant-numeric:tabular-nums}
 
+/* ---------- dragging pieces ---------- */
+.board.train{touch-action:none}                 /* a finger on the board moves pieces instead of scrolling the page */
+.board.dragging,.board.dragging .sq{cursor:grabbing}
+.pc.drag{z-index:10;transition:none;filter:drop-shadow(0 10px 12px rgba(0,0,0,.38));will-change:transform}
+.drag-ring{position:absolute;left:0;top:0;width:12.5%;height:12.5%;z-index:1;pointer-events:none;border-radius:6%;box-shadow:inset 0 0 0 3px rgba(255,255,255,.55);background:rgba(255,255,255,.12)}
+.drag-ring.legal{box-shadow:inset 0 0 0 4px rgba(47,160,90,.85);background:rgba(47,160,90,.22)}
+.drag-ring[hidden]{display:none}
+
 /* ---------- promotion picker ---------- */
 .promo{position:absolute;inset:0;z-index:6;background:rgba(20,14,6,.45);animation:promoIn .15s ease-out}
 .promo-pc{position:absolute;width:12.5%;height:12.5%;padding:0;border:0;border-radius:50%;background:radial-gradient(circle,#fffdf7 55%,#e8dcc2);box-shadow:0 2px 8px rgba(0,0,0,.45);cursor:pointer;transition:transform .12s,border-radius .12s}
