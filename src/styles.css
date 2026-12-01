@@ -19,12 +19,10 @@ button:focus-visible,.opt:focus-visible{outline:2px solid var(--acc);outline-off
 /* ---------- header ---------- */
 .top-in{max-width:1360px;margin:0 auto;padding:12px 12px 6px;display:flex;align-items:center;gap:10px}
 .brand{display:flex;align-items:center;gap:10px;margin-right:auto;min-width:0}
-.logo{position:relative;flex:0 0 40px;width:40px;height:40px;border-radius:12px;background:linear-gradient(150deg,#f6bd57,#d9822b);box-shadow:0 3px 10px -3px rgba(217,130,43,.7),inset 0 1px 0 rgba(255,255,255,.4)}
-.logo svg{display:block;width:100%;height:100%}
-.brand-t{display:flex;flex-direction:column;line-height:1.15;min-width:0}
-.brand-t b{font-size:19px;letter-spacing:-.01em}
+.brand-t{display:flex;flex-direction:column;line-height:1.08;min-width:0}
+.brand-t b{font-size:28px;font-weight:850;letter-spacing:-.03em;white-space:nowrap}
 .brand-t b span{color:var(--gold)}
-.brand-t small{font-size:12px;color:var(--mut);white-space:nowrap}
+.brand-t small{font-size:12.5px;color:var(--mut);white-space:nowrap}
 .prog-pill{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:700;padding:6px 10px;border-radius:999px;background:var(--gold2);color:var(--gold-ink);white-space:nowrap}
 .prog-pill .ic{width:16px;height:16px;color:var(--gold)}
 .prog-pill small{font-weight:600;opacity:.8}
@@ -225,7 +223,17 @@ input:focus-visible+.tog{outline:2px solid var(--acc);outline-offset:2px}
 /* ---------- info card: moves, plan ---------- */
 .info .title{font-weight:800;font-size:19px;line-height:1.25;margin:2px 0 4px;letter-spacing:-.01em}
 .sub{color:var(--mut);font-size:13px;margin-bottom:12px}
-.moves{display:flex;flex-wrap:wrap;gap:2px 3px;font-size:14px;line-height:1.95;background:var(--bg);border-radius:14px;padding:8px 10px;min-height:44px}
+.moves{display:block;font-size:14px;line-height:1.95;background:var(--bg);border-radius:14px;padding:6px 8px;min-height:44px;min-width:0}
+.mv-ph{display:block;color:var(--mut);padding:2px 4px}
+/* запис ходів стовпчиком; коли стовпчик заповнено — наступний поруч (висоту ставить mvCols) */
+.mtab{min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
+.mtab.cols{column-width:140px;column-gap:14px;column-fill:auto;column-rule:1px solid var(--line)}
+.mr{display:grid;grid-template-columns:2.1em minmax(0,1fr) minmax(0,1fr);align-items:center;break-inside:avoid;border-radius:8px}
+.mr.o{background:color-mix(in srgb,var(--line) 35%,transparent)}
+.mn{color:var(--mut);font-size:.88em;text-align:right;padding-right:5px;font-variant-numeric:tabular-nums}
+.mtab .mv{display:block;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
+.mv-e{color:var(--mut);padding:0 4px}
+.mr.vr{display:block;break-inside:avoid;background:none}
 .mv{padding:0 5px;border-radius:7px;cursor:pointer;white-space:nowrap;transition:background .12s}
 .mv:hover{background:color-mix(in srgb,var(--acc) 12%,transparent)}
 .mv.cur{background:var(--acc);color:var(--acc-ink)}
@@ -237,7 +245,7 @@ input:focus-visible+.tog{outline:2px solid var(--acc);outline-offset:2px}
 .mv.alt.cur{color:var(--acc-ink);font-style:normal}
 .var{color:var(--mut);font-size:13px}
 .anmv{display:block;line-height:1.9;overflow-wrap:anywhere;min-width:0;width:100%}
-.anmv .mv{display:inline-block;margin-right:3px}
+.anmv .var .mv{display:inline-block;margin-right:3px}
 .anmv .v1{display:block;margin:2px 0 4px 4px;padding:2px 0 2px 8px;border-left:2px solid var(--line);line-height:1.8}
 .anmv .v2{display:inline}
 .var-tag{display:inline-block;background:#e8a33d;color:#fff;font-size:11px;font-weight:700;padding:0 6px;border-radius:6px;text-transform:uppercase;letter-spacing:.03em}
@@ -360,8 +368,9 @@ h3::after{content:"";flex:1;height:1px;background:var(--line)}
 .playbtn .ic{width:17px;height:17px}
 .playbtn:hover{filter:brightness(1.07)}
 .playbtn.alt{background:var(--gold2);color:var(--gold-ink);box-shadow:none}
-@media(max-width:479px){.brand-t{display:none}}
-@media(max-width:419px){.prog-pill{display:none}}
+@media(max-width:479px){.brand-t b{font-size:23px}#bPuz span{display:none}#bPuz{padding:0 12px}}
+@media(max-width:374px){.brand-t b{font-size:20px}.top-in .playbtn span{display:none}.top-in .playbtn{padding:0 12px}}
+@media(max-width:599px){.prog-pill{display:none}}
 #ctrlPuz{display:grid;grid-template-columns:1fr 1fr 46px}
 #zFlip{grid-column:3;grid-row:1/3;height:auto}
 .lvls.five{grid-template-columns:repeat(3,1fr)}
@@ -442,7 +451,7 @@ h3::after{content:"";flex:1;height:1px;background:var(--line)}
 .evalv.flip .evalv-n{bottom:auto;top:4px}
 .evalv.bwin .evalv-n{bottom:auto;top:4px;color:#f4f1ea}
 .evalv.flip.bwin .evalv-n{top:auto;bottom:4px}
-.mstrip{display:flex;gap:2px 3px;overflow-x:auto;white-space:nowrap;font-size:14px;line-height:1.9;padding:4px 8px;border-radius:12px;background:var(--bg);scrollbar-width:thin}
+.mstrip{display:block;min-width:0;font-size:14px;line-height:1.9;padding:4px 6px;border-radius:12px;background:var(--bg)}
 .mstrip[hidden]{display:none}
 .mstrip:empty{display:none}
 .mstrip .mv{cursor:default}
@@ -462,7 +471,6 @@ body.focus .msg{min-height:0}
   body.focus .card.play{width:fit-content;column-gap:18px;grid-template-columns:auto minmax(260px,320px);grid-template-rows:auto auto 1fr auto auto auto;
     grid-template-areas:"board fbar" "board clkTop" "board mstrip" "board talk" "board ctrl" "board clkBot";align-items:start}
   body.focus .board-frame{width:min(calc(100vh - 60px + 20px), calc(100vw - 420px));align-self:start}
-  body.focus .mstrip{flex-wrap:wrap;white-space:normal;overflow:auto;align-content:flex-start;align-self:stretch;max-height:100%}
   body.focus #ctrlPlay{grid-template-columns:1fr 1fr 46px}
 }
 

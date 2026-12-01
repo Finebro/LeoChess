@@ -382,7 +382,7 @@ function anGo(id, animateCoach){
 function anLabel(n, force){ const white = n.d % 2 === 1, num = Math.ceil(n.d / 2); return white ? `${num}.` : (force ? `${num}…` : ''); }
 function anMoves(){
   const N = S.an.nodes;
-  const mv = (id, force) => { const n = N[id]; const lb = anLabel(n, force);
+  const mv = (id, force, bare) => { const n = N[id]; const lb = bare ? '' : anLabel(n, force);
     const mk = engOn() ? moveMark(n) : '', e0 = engOn() && !n.main ? evOf(n) : null, e = okEv(e0) ? e0 : null;
     const q = mk ? `<span class="q ${mk === '??' ? 'q3' : mk === '?' ? 'q2' : 'q1'}">${mk}</span>` : '';
     return `<span class="mv${id === S.an.cur ? ' cur' : ''}${n.main ? '' : ' alt'}${n.com ? ' c' : ''}" data-n="${id}">${lb ? `<span class="n">${lb}</span>` : ''}${fig(n.san, n.d % 2 ? 'w' : 'b')}${q}${e ? `<span class="evc">${evText(e)}</span>` : ''}</span>`; };
@@ -395,7 +395,12 @@ function anMoves(){
         force = true; }
       x = m; }
     return out; };
-  return `<div class="anmv">${cont(0, true, 0)}</div>`;
+  const items = []; let x = 0;
+  while (true){ const ch = N[x].ch.filter(c => N[c]); if (!ch.length) break;
+    const [m, ...alts] = ch; items.push({ a: N[m].d - 1, cell: mv(m, false, true) });
+    for (const a of alts) items.push({ row: `<span class="var v1">${mv(a, true)} ${cont(a, false, 1)}</span>` });
+    x = m; }
+  return `<div class="anmv">${mvTable(items)}</div>`;
 }
 /* ---------- plain-language explanation built from the engine's lines ---------- */
 const PV_ = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
@@ -633,14 +638,59 @@ Eng.onUpdate((fen, final) => {
   if (S.mode === 'play'){ if (S.pl && fen === S.pl.g.fen()) showEval(); return; }
   if (S.mode !== 'an') return;
   if (anNode().fen === fen || final) engPanel();
-  if (final){ $('moves').innerHTML = anMoves(); if (S.showBest) renderBoard();
+  if (final){ $('moves').innerHTML = anMoves(); mvDirty = true; mvFit(); if (S.showBest) renderBoard();
     const n = anNode(); if (!n.main && (n.fen === fen || (n.p !== null && S.an.nodes[n.p].fen === fen))) anMsg(); }
 });
 
 let movesKey = '', infoKey = '';
+/* Запис ходів стовпчиком: рядок = номер, хід білих, хід чорних. items: {a: півхід від початку партії (0 = 1. білих),
+   cell: html клітинки .mv} або {row: html на всю ширину рядка (варіант в аналізі)}. */
+function mvTable(items){
+  let h = '', half = false, num = 0;
+  const close = () => { if (half) h += '<span class="mv-e"></span></div>'; half = false; };
+  for (const it of items){
+    if (it.row != null){ close(); h += `<div class="mr vr">${it.row}</div>`; continue; }
+    const white = it.a % 2 === 0; num = Math.floor(it.a / 2) + 1;
+    const row = `<div class="mr${num % 2 ? ' o' : ''}"><span class="mn">${num}</span>`;
+    if (white){ close(); h += row + it.cell; half = true; }
+    else { if (!half) h += row + '<span class="mv-e">…</span>'; h += it.cell + '</div>'; half = false; }
+  }
+  if (half) h += '</div>';
+  return h ? `<div class="mtab">${h}</div>` : '';
+}
+/* Стовпчики: коли місце в стовпчику закінчилось, ходи йдуть у сусідній праворуч (column-fill:auto з фіксованою висотою).
+   Висота: не менше minR рядків, а довгий запис спершу заповнює ширину, далі росте вниз до maxR рядків; що не вмістилось —
+   гортається вбік. Поточний хід завжди видно. */
+const MV_COL = 140, MV_GAP = 14;
+let mvDirty = true;
+function mvCols(t, minR, maxR){
+  t.classList.remove('cols'); t.style.height = '';
+  const first = t.querySelector('.mr:not(.vr)'); if (!first) return;
+  const rowH = first.offsetHeight || 26, total = t.scrollHeight, W = t.clientWidth;
+  if (total <= minR * rowH + 2) return;                              // вміщається в один стовпчик
+  const fit = Math.max(1, Math.floor((W + MV_GAP) / (MV_COL + MV_GAP)));
+  const H = Math.min(maxR * rowH, Math.max(minR * rowH, Math.ceil(total / fit) + rowH));
+  t.classList.add('cols'); t.style.height = H + 'px';
+}
+function mvShowCur(t){
+  const c = t.querySelector('.mv.cur') || (t.classList.contains('end') && t.querySelector('.mr:last-child'));
+  if (!c) return; const r = c.getBoundingClientRect(), b = t.getBoundingClientRect();
+  if (r.right > b.right) t.scrollLeft += r.right - b.right + 6; else if (r.left < b.left) t.scrollLeft -= b.left - r.left + 6;
+}
+function mvFit(){
+  const focusWide = matchMedia('(min-width:900px) and (orientation:landscape)').matches;
+  for (const [id, minR, maxR] of [['moves', 10, 16], ['mstrip', focusWide ? 14 : 5, focusWide ? 14 : 5]]){
+    const t = $(id).querySelector('.mtab'); if (!t) continue;
+    if (mvDirty) mvCols(t, minR, maxR);
+    mvShowCur(t);
+  }
+  mvDirty = false;
+}
+addEventListener('resize', () => { mvDirty = true; mvFit(); });
 function renderMoves(){
+  if (S.mode !== 'view' && S.mode !== 'train' && S.mode !== 'mg') mvDirty = true;
   if (S.mode === 'an'){ movesKey = ''; $('moves').innerHTML = anMoves(); return; }
-  if (S.mode === 'play'){ movesKey = ''; $('moves').innerHTML = playMoves(); const st = $('mstrip'); st.innerHTML = $('moves').innerHTML; st.scrollLeft = st.scrollWidth; st.scrollTop = st.scrollHeight; return; }
+  if (S.mode === 'play'){ movesKey = ''; $('moves').innerHTML = $('mstrip').innerHTML = playMoves(); return; }
   if (S.mode === 'puz'){ movesKey = ''; $('moves').innerHTML = puzMoves(); return; }
   const growing = (S.mode === 'train' || S.mode === 'mg') && !S.done;
   const key = [S.op, S.ln, S.mode, S.done, growing ? S.ply : ''].join('|');
@@ -649,15 +699,14 @@ function renderMoves(){
     if (o !== n){ if (o) o.classList.remove('cur'); if (n) n.classList.add('cur'); }
     return;
   }
-  movesKey = key;
-  const L = cur(); let h = '';
+  movesKey = key; mvDirty = true;
+  const L = cur(), items = [], base = S.mode === 'mg' ? (L.n0 - 1) * 2 + (L.t0 === 'b' ? 1 : 0) : 0;
   L.san.forEach((s, i) => {
-    const lb = label(i); const num = (lb.endsWith('.') || i === 0) ? `<span class="n">${lb}</span>` : '';
     if ((S.mode === 'train' || S.mode === 'mg') && !S.done && i >= S.ply) return;
     const c = (S.mode === 'mg' ? L.why[i] : L.com[i+1]) ? ' c' : '';
-    h += `<span class="mv${S.ply===i+1?' cur':''}${c}" data-p="${i+1}">${num}${fig(s, labCol(lb))}</span>`;
+    items.push({ a: base + i, cell: `<span class="mv${S.ply===i+1?' cur':''}${c}" data-p="${i+1}">${fig(s, (base + i) % 2 ? 'b' : 'w')}</span>` });
   });
-  $('moves').innerHTML = h || (S.mode!=='view' ? '<span style="color:var(--mut)">Ходи зʼявлятимуться в міру тренування.</span>' : '');
+  $('moves').innerHTML = mvTable(items) || (S.mode!=='view' ? '<span class="mv-ph">Ходи зʼявлятимуться в міру тренування.</span>' : '');
 }
 
 function renderInfo(){
@@ -700,7 +749,7 @@ function render(){ const mgB = document.querySelector('#mode button[data-m="mg"]
   $('fbar').hidden = $('mstrip').hidden = !F;
   if (F){ const P = S.pl; $('fTitle').textContent = `Рівень ${P.level} «${LEVELS[P.level].name}» · ${P.tc ? TIMES.find(t => t[0] === P.tc)[1] : 'без годинника'}`;
     $('fSound').innerHTML = icon(prefs.sound === 'off' ? 'mute' : 'sound'); $('fEval').classList.toggle('off', prefs.evalBar === 'off'); }
-  renderClocks(); showEval();
+  renderClocks(); showEval(); mvFit();
   if (S.mode === 'play') playButtons();
   if (S.mode === 'puz') puzButtons();
   if (S.mode === 'view') { $('bPrev').disabled = $('bStart').disabled = S.ply===0; $('bNext').disabled = $('bEnd').disabled = S.ply===line().san.length; }
@@ -1144,9 +1193,10 @@ function playButtons(){
   $('pHint').disabled = !mine; $('pResign').disabled = !!P.over || !P.ucis.length;
 }
 function playMoves(){
-  const P = S.pl; if (!P || !P.sans.length) return '<span style="color:var(--mut)">Ходи партії зʼявлятимуться тут.</span>';
-  return P.sans.map((s, i) => { const lb = moveLabel(i), num = lb.endsWith('.') || i === 0 ? `<span class="n">${lb}</span>` : '';
-    return `<span class="mv${i === P.sans.length - 1 ? ' cur' : ''}">${num}${fig(s, labCol(lb))}</span>`; }).join('');
+  const P = S.pl; if (!P || !P.sans.length) return '<span class="mv-ph">Ходи партії зʼявлятимуться тут.</span>';
+  const f = P.fen0.split(' '), a0 = (+f[5] - 1) * 2 + (f[1] === 'b' ? 1 : 0);
+  return mvTable(P.sans.map((s, i) => ({ a: a0 + i,
+    cell: `<span class="mv${i === P.sans.length - 1 ? ' cur' : ''}">${fig(s, (a0 + i) % 2 ? 'b' : 'w')}</span>` })));
 }
 function playInfo(){
   const P = S.pl, c = LEVELS[P.level], st = playSt.stats || {};
@@ -1260,6 +1310,7 @@ function startPuz(d, daily){
     ucis: [], sans: [], hint: null, hintLvl: 0, failed: false, hinted: false, done: false, busy: true, daily: !!daily,
     diff: puzSt.diff || 'easiest', theme: daily ? '' : (puzSt.theme || '') };
   const last = g.move(moves[moves.length - 1]); g.undo();                      // the opponent's move that sets the puzzle
+  { const f = g.fen().split(' '); P.a0 = (+f[5] - 1) * 2 + (f[1] === 'b' ? 1 : 0) + 1; }  // the pupil's first half-move
   P.side = last.color === 'w' ? 'b' : 'w'; S.flip = P.side === 'b'; S.sel = null; S.dests = null;
   puzSt.seen = (puzSt.seen || []).concat(P.id).slice(-300); puzSave();
   infoKey = ''; render(); setMsg('Дивись, як походив суперник…'); puzButtons();
@@ -1324,9 +1375,10 @@ function puzButtons(){
   $('zNext').classList.toggle('pri', !P || !P.sol.length || P.done); $('zNext').disabled = false;
 }
 function puzMoves(){
-  const P = S.pz; if (!P || !P.sans.length) return '<span style="color:var(--mut)">Твої ходи в задачі зʼявлятимуться тут.</span>';
-  const other = P.side === 'w' ? 'b' : 'w';
-  return P.sans.map((s, i) => `<span class="mv${i === P.sans.length - 1 ? ' cur' : ''}">${fig(s, i % 2 ? other : P.side)}</span>`).join('');
+  const P = S.pz; if (!P || !P.sans.length) return '<span class="mv-ph">Твої ходи в задачі зʼявлятимуться тут.</span>';
+  const a0 = P.a0 != null ? P.a0 : P.side === 'w' ? 0 : 1;
+  return mvTable(P.sans.map((s, i) => ({ a: a0 + i,
+    cell: `<span class="mv${i === P.sans.length - 1 ? ' cur' : ''}">${fig(s, (a0 + i) % 2 ? 'b' : 'w')}</span>` })));
 }
 function puzInfo(){
   const P = S.pz, key = ['puz', P.id, P.done, JSON.stringify(puzSt.solved || 0) + (puzSt.failed || 0) + (puzSt.streak || 0)].join('|');
