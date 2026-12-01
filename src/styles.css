@@ -431,7 +431,16 @@ h3::after{content:"";flex:1;height:1px;background:var(--line)}
 
 /* ---------- game mode: only the board, clocks and what the game needs ---------- */
 .clock{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-variant-numeric:tabular-nums;transition:background .2s,color .2s}
-.clock .who{font-size:13px;font-weight:700;color:var(--mut)}
+.clock .who{font-size:13px;font-weight:700;color:var(--mut);white-space:nowrap}
+.clock{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"who t" "capt t";row-gap:1px}
+.clock .who{grid-area:who;overflow:hidden;text-overflow:ellipsis}
+.clock .t{grid-area:t;align-self:center}
+.clock .capt{grid-area:capt;min-width:0;min-height:21px;display:flex;align-items:center;flex-wrap:wrap;gap:0 6px;font-size:17px;line-height:1.2}
+.capt .cg{display:inline-flex;white-space:nowrap}
+.capt .cg .fig.pc{margin-right:-.5em}
+.capt .cg .fig.pc:last-child{margin-right:0}
+.capt .adv{font-size:13px;font-weight:800;color:var(--mut);margin-left:2px}
+.clock.notime{padding:4px 12px}
 .clock .t{font-size:24px;letter-spacing:.01em}
 .clock.on{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
 .clock.on .who{color:inherit;opacity:.85}
