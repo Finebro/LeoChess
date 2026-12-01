@@ -12,3 +12,4 @@ python3 test_play.py
 python3 test_puzzles.py
 python3 test_promotion.py
 python3 test_drag.py
+python3 test_sound_fig.py

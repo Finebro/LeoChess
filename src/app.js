@@ -125,21 +125,21 @@ function sqXY(n){ const f = 'abcdefgh'.indexOf(n[0]), r = +n[1] - 1; return S.fl
 function place(el, n){ if (el.classList.contains('drag')) return;            // a piece in the player's hand stays there
   const [x, y] = sqXY(n); el.style.transform = `translate(${x*100}%,${y*100}%)`; }
 function renderPieces(pos){
-  const layer = $('layer'), next = {}, removed = [];
+  const layer = $('layer'), next = {}, removed = [], had = Object.keys(pieces).length; let moved = 0, born = 0;
   for (const sq in pieces){ if (pos[sq] === pieces[sq].code) next[sq] = pieces[sq]; else removed.push({ sq, ...pieces[sq] }); }
   const dist = (a, b) => Math.abs(a.charCodeAt(0) - b.charCodeAt(0)) + Math.abs(+a[1] - +b[1]);
   for (const sq of Object.keys(pos).filter(q => !next[q])){
     const code = pos[sq]; let bi = -1, bd = 99;
     removed.forEach((r, i) => { if (r.code === code && !r.used){ const d = dist(r.sq, sq); if (d < bd){ bd = d; bi = i; } } });
     if (bi >= 0){
-      const r = removed[bi]; r.used = true; r.el.classList.add('up');
+      const r = removed[bi]; r.used = true; moved++; r.el.classList.add('up');
       const [x1, y1] = sqXY(r.sq), [x2, y2] = sqXY(sq), d = Math.hypot(x2 - x1, y2 - y1);
       const dur = r.el === Drag.snapEl() ? .14 : Math.min(.75, .38 + .07 * d);   // a dropped piece just settles; longer hops glide longer
       r.el.style.setProperty('--dur', dur.toFixed(2) + 's');
       clearTimeout(r.el._t); r.el._t = setTimeout(() => r.el.classList.remove('up'), dur * 1000 + 30);
       next[sq] = { el: r.el, code };
     } else {
-      const el = document.createElement('div'); el.className = 'pc ' + code;
+      born++; const el = document.createElement('div'); el.className = 'pc ' + code;
       el.style.transition = 'none'; el.style.opacity = 0; place(el, sq); layer.appendChild(el);
       void el.offsetWidth; el.style.transition = ''; el.style.opacity = 1;
       next[sq] = { el, code };
@@ -148,7 +148,72 @@ function renderPieces(pos){
   removed.filter(r => !r.used).forEach(r => { r.el.style.opacity = 0; setTimeout(() => r.el.remove(), 280); });
   for (const sq in next) place(next[sq].el, sq);
   pieces = next;
+  // one move on the board (not a jump to another position): knock, capture or castling sound
+  const gone = removed.filter(r => !r.used).length;
+  if (had && moved + born <= 2 && moved + born > 0 && gone <= 2)
+    Sound.play(moved === 2 ? 'castle' : gone > born ? 'capture' : 'move');
 }
+
+/* ---------- figurine notation: piece pictures instead of the letters K Q R B N in moves ----------
+   fig('Nf3', 'w') -> knight picture + 'f3', in the chosen piece set; promotions '=Q' too. SAN is safe text. */
+const FIG = { K: 'k', Q: 'q', R: 'r', B: 'b', N: 'n' }, FIG_UA = { k: 'король', q: 'ферзь', r: 'тура', b: 'слон', n: 'кінь' };
+const figIcon = (c, p) => `<i class="fig pc ${c}${p}${c === 'b' ? ' fb' : ''}" role="img" aria-label="${FIG_UA[p]}"></i>`;
+function fig(san, color){
+  if (!san) return '';
+  return san.replace(/^([KQRBN])/, (m, p) => figIcon(color, FIG[p])).replace(/=([QRBN])/, (m, p) => '=' + figIcon(color, FIG[p]));
+}
+const labCol = lb => lb.endsWith('.') ? 'w' : 'b';
+/* move label + figurine move, e.g. «12… [knight]f6» */
+const mvText = (lb, san) => `${lb} ${fig(san, labCol(lb))}`;
+
+/* ---------- sounds, made in the browser (Web Audio), nothing to download ----------
+   A wooden knock for a move (filtered noise + a short low body), two knocks for a capture or castling,
+   a soft low tone for a wrong move, a little rising chime for a win. Off with «Звук» in «Вигляд». */
+const Sound = (() => {
+  let ctx = null, noiseBuf = null, last = '', count = 0;
+  const on = () => prefs.sound !== 'off';
+  function ac(){
+    if (!ctx){ const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; try { ctx = new C(); } catch(e){ return null; } }
+    if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+    return ctx;
+  }
+  function noise(c){
+    if (!noiseBuf){ noiseBuf = c.createBuffer(1, Math.floor(c.sampleRate * .2), c.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+    return noiseBuf;
+  }
+  function knock(c, t, f, gain, decay){
+    const src = c.createBufferSource(), bp = c.createBiquadFilter(), g = c.createGain();
+    src.buffer = noise(c); bp.type = 'bandpass'; bp.frequency.value = f; bp.Q.value = 1.3;
+    g.gain.setValueAtTime(gain, t); g.gain.exponentialRampToValueAtTime(.001, t + decay);
+    src.connect(bp).connect(g).connect(c.destination); src.start(t); src.stop(t + decay + .02);
+    const o = c.createOscillator(), g2 = c.createGain(); o.type = 'sine';
+    o.frequency.setValueAtTime(f / 8, t); o.frequency.exponentialRampToValueAtTime(f / 14, t + decay);
+    g2.gain.setValueAtTime(gain * .9, t); g2.gain.exponentialRampToValueAtTime(.001, t + decay * 1.3);
+    o.connect(g2).connect(c.destination); o.start(t); o.stop(t + decay * 1.3 + .02);
+  }
+  function tone(c, t, f, dur, gain, type){
+    const o = c.createOscillator(), g = c.createGain(); o.type = type || 'sine'; o.frequency.value = f;
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(gain, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(g).connect(c.destination); o.start(t); o.stop(t + dur + .02);
+  }
+  const KINDS = {
+    move:    (c, t) => knock(c, t, 1700, .5, .07),
+    capture: (c, t) => { knock(c, t, 1250, .7, .09); knock(c, t + .045, 2300, .35, .06); },
+    castle:  (c, t) => { knock(c, t, 1700, .45, .06); knock(c, t + .1, 1550, .45, .06); },
+    error:   (c, t) => { tone(c, t, 233, .18, .16, 'triangle'); tone(c, t + .11, 175, .22, .14, 'triangle'); },
+    win:     (c, t) => [523, 659, 784, 1047].forEach((f, i) => tone(c, t + i * .09, f, .28, .11)),
+    end:     (c, t) => { tone(c, t, 392, .3, .11); tone(c, t + .16, 311, .42, .11); },
+  };
+  function play(kind){
+    last = kind; if (!on() || document.hidden) return;
+    const c = ac(); if (!c || c.state !== 'running') return;
+    try { KINDS[kind](c, c.currentTime + .005); count++; } catch(e){}
+  }
+  // browsers allow sound only after the first touch or key press
+  const unlock = () => { if (on()) ac(); };
+  document.addEventListener('pointerdown', unlock, { capture: true }); document.addEventListener('keydown', unlock, { capture: true });
+  return { play, last: () => last, count: () => count };
+})();
 
 /* ---------- choosing the piece for a pawn promotion ----------
    Four pieces over the promotion square, stacked towards the middle of the board (as on Lichess).
@@ -217,17 +282,18 @@ const Raster = (() => {
 })();
 function applyStyle(){
   const pcs = prefs.pieces || 'classic', th = prefs.board || 'wood';
-  ['board', 'lib', 'logo'].forEach(id => { const el = $(id);
+  ['board', 'lib', 'logo', 'moves', 'msg'].forEach(id => { const el = $(id);
     el.className = el.className.split(' ').filter(c => c && !/^(th|pt)-/.test(c)).join(' ');
     el.classList.add('th-' + th); if (pcs !== 'classic') el.classList.add('pt-' + pcs); });
   document.querySelectorAll('[data-pieces]').forEach(b => b.classList.toggle('on', b.dataset.pieces === pcs));
   document.querySelectorAll('[data-board]').forEach(b => b.classList.toggle('on', b.dataset.board === th));
-  $('coach').hidden = !COACH_ON || prefs.coach === 'off';
+  $('coach').hidden = !COACH_ON || prefs.coach === 'off'; $('optSound').checked = prefs.sound !== 'off';
   Raster.make(pcs);
 }
 $('settings').addEventListener('click', e => { const b = e.target.closest('.opt'); if (!b) return;
   if (b.dataset.pieces){ prefs.pieces = b.dataset.pieces; prefs.board = BOARD_FOR[prefs.pieces]; } else prefs.board = b.dataset.board;
   savePrefs(); applyStyle(); });
+$('optSound').onchange = e => { prefs.sound = e.target.checked ? 'on' : 'off'; savePrefs(); if (e.target.checked) Sound.play('move'); };
 $('bSettings').onclick = () => { openSheet('settings'); setTimeout(Raster.all, 350); };   // swatches too, after the sheet slid in
 
 /* ---------- leopard coach: mime only ---------- */
@@ -308,7 +374,7 @@ function anMoves(){
   const mv = (id, force) => { const n = N[id]; const lb = anLabel(n, force);
     const mk = engOn() ? moveMark(n) : '', e0 = engOn() && !n.main ? evOf(n) : null, e = okEv(e0) ? e0 : null;
     const q = mk ? `<span class="q ${mk === '??' ? 'q3' : mk === '?' ? 'q2' : 'q1'}">${mk}</span>` : '';
-    return `<span class="mv${id === S.an.cur ? ' cur' : ''}${n.main ? '' : ' alt'}${n.com ? ' c' : ''}" data-n="${id}">${lb ? `<span class="n">${lb}</span>` : ''}${n.san}${q}${e ? `<span class="evc">${evText(e)}</span>` : ''}</span>`; };
+    return `<span class="mv${id === S.an.cur ? ' cur' : ''}${n.main ? '' : ' alt'}${n.com ? ' c' : ''}" data-n="${id}">${lb ? `<span class="n">${lb}</span>` : ''}${fig(n.san, n.d % 2 ? 'w' : 'b')}${q}${e ? `<span class="evc">${evText(e)}</span>` : ''}</span>`; };
   const cont = (id, force, lvl) => { let out = '', x = id;
     while (true){ const ch = N[x].ch.filter(c => N[c]); if (!ch.length) break;
       const [m, ...alts] = ch; out += mv(m, force) + ' '; force = false;
@@ -382,13 +448,13 @@ function anMsg(){
   const n = anNode(), g = new Chess(n.fen), N = S.an.nodes;
   const side = g.turn() === 'w' ? 'білих' : 'чорних';
   let st = g.in_checkmate() ? '<b>Мат.</b>' : g.in_stalemate() ? '<b>Пат — нічия.</b>' : g.in_draw() ? '<b>Нічия.</b>' : (g.in_check() ? `<b>Шах!</b> Хід ${side}.` : `Хід ${side}.`);
-  let head = n.id ? `<b>${anLabel(n, true)} ${n.san}</b>` : '<b>Початкова позиція.</b>';
+  let head = n.id ? `<b>${mvText(anLabel(n, true), n.san)}</b>` : '<b>Початкова позиція.</b>';
   let txt = '';
   if (n.main) txt = n.com ? ' — ' + n.com : '';
   else {
     let x = n; while (!N[x.p].main) x = N[x.p];
     const par = N[x.p], lineMv = par.ch.map(c => N[c]).find(c => c && c.main);
-    txt = ` — <span class="var-tag">варіант</span> ${lineMv ? `За лінією тут було <b>${anLabel(lineMv, true)} ${lineMv.san}</b>.` : 'Позиція вже за межами лінії.'}`;
+    txt = ` — <span class="var-tag">варіант</span> ${lineMv ? `За лінією тут було <b>${mvText(anLabel(lineMv, true), lineMv.san)}</b>.` : 'Позиція вже за межами лінії.'}`;
   }
   const why = explain(n);
   setMsg(`${head}${txt}${why ? '<br>' + why : ''}<br>${st} Ходи вільно за обидві сторони — кожен новий хід стає варіантом.`);
@@ -577,7 +643,7 @@ function renderMoves(){
     const lb = label(i); const num = (lb.endsWith('.') || i === 0) ? `<span class="n">${lb}</span>` : '';
     if ((S.mode === 'train' || S.mode === 'mg') && !S.done && i >= S.ply) return;
     const c = (S.mode === 'mg' ? L.why[i] : L.com[i+1]) ? ' c' : '';
-    h += `<span class="mv${S.ply===i+1?' cur':''}${c}" data-p="${i+1}">${num}${s}</span>`;
+    h += `<span class="mv${S.ply===i+1?' cur':''}${c}" data-p="${i+1}">${num}${fig(s, labCol(lb))}</span>`;
   });
   $('moves').innerHTML = h || (S.mode!=='view' ? '<span style="color:var(--mut)">Ходи зʼявлятимуться в міру тренування.</span>' : '');
 }
@@ -608,7 +674,7 @@ function viewMsg(){
   const L = line();
   if (S.ply === 0) { setMsg('Натисни ▶, щоб іти ходами. Коментарі зʼявлятимуться тут.'); return; }
   const i = S.ply - 1; const n = Math.floor(i/2)+1;
-  const head = `<b>${n}${i%2===0?'.':'…'} ${L.san[i]}</b>`;
+  const head = `<b>${n}${i%2===0?'.':'…'} ${fig(L.san[i], i % 2 ? 'b' : 'w')}</b>`;
   setMsg(L.com[S.ply] ? `${head} — ${L.com[S.ply]}` : head + (S.ply === L.san.length ? ' — кінець лінії. Подивись план праворуч.' : ''));
 }
 
@@ -658,7 +724,7 @@ function oppMove(){
 
 function afterMove(mine){
   const L = line(); S.sel = null; S.hint = 0; render();
-  const i = S.ply - 1; const n = Math.floor(i/2)+1; const mv = `${n}${i%2===0?'.':'…'} ${L.san[i]}`;
+  const i = S.ply - 1; const n = Math.floor(i/2)+1; const mv = `${n}${i%2===0?'.':'…'} ${fig(L.san[i], i % 2 ? 'b' : 'w')}`;
   const c = L.com[S.ply] ? ` — ${L.com[S.ply]}` : '';
   if (S.ply >= L.san.length) { finish(mine, mv + c); return; }
   if (mine) Coach.mine(L.san[i]); else Coach.opp(L.san[i]);
@@ -669,7 +735,7 @@ function afterMove(mine){
 function finish(mine, last){
   S.done = true; const L = line();
   const p = prog[L.id] || { runs:0, best:99 }; p.runs++; p.best = Math.min(p.best, S.mistakes); prog[L.id] = p; store.set(prog);
-  render(); Coach.finish(S.mistakes);
+  render(); Coach.finish(S.mistakes); Sound.play('win');
   const res = S.mistakes === 0 ? '🎉 Лінію пройдено без помилок!' : `Лінію пройдено. Помилок: ${S.mistakes}. Спробуй ще раз без них.`;
   setMsg(`<b>${last}</b><br><br>${res}<br>Тепер прочитай план у мітельшпілі — саме заради нього ці ходи.`);
 }
@@ -714,7 +780,7 @@ function mgNext(){
     if (S.mode !== 'mg') return;
     const i = S.ply; S.ply++; S.sel = null; S.hint = 0; render();
     const who = M.kind[i] === 'o' ? 'Суперник' : 'Ти (автоматично)';
-    mgLog(`${who}: <b>${label(i)} ${M.san[i]}</b>${M.why[i] ? ' — ' + M.why[i] : ''}`);
+    mgLog(`${who}: <b>${mvText(label(i), M.san[i])}</b>${M.why[i] ? ' — ' + M.why[i] : ''}`);
     if (M.kind[i] === 'o') Coach.opp(M.san[i]); else Coach.view(M.san[i]);
     S.mgT = setTimeout(mgNext, M.kind[S.ply] === 't' ? 500 : 900);
   }, 1000);
@@ -728,7 +794,7 @@ function mgTap(n){
   if (tryMv === main || alts.includes(tryMv)){
     const i = S.ply; const altNote = tryMv === main ? '' : ` Твій хід теж за планом 👍 — граємо основний варіант.`;
     S.ply++; S.sel = null; S.hint = 0; S.busy = true; render(); flash(main.slice(2,4), 'good');
-    mgLog(`✓ <b>${label(i)} ${M.san[i]}</b> — ${M.why[i]}${altNote}`); Coach.mine(M.san[i]);
+    mgLog(`✓ <b>${mvText(label(i), M.san[i])}</b> — ${M.why[i]}${altNote}`); Coach.mine(M.san[i]);
     S.mgT = setTimeout(mgNext, 2200);
   } else {
     S.mistakes++; S.sel = null; flash(n, 'bad'); Coach.wrong(S.mistakes);
@@ -738,11 +804,11 @@ function mgTap(n){
 function mgFinish(){
   const M = line().mg, L = line(); S.done = true; S.busy = false;
   const key = L.id + '#mg'; const p = prog[key] || { runs:0, best:99 }; p.runs++; p.best = Math.min(p.best, S.mistakes); prog[key] = p; store.set(prog);
-  render(); Coach.finish(S.mistakes);
+  render(); Coach.finish(S.mistakes); Sound.play('win');
   mgLog(`<br>${S.mistakes === 0 ? '🎉 План виконано без помилок!' : `План виконано. Помилок: ${S.mistakes}.`} Головна ідея: <b>${M.goal}</b>. Ходи можна переглянути в списку праворуч.`);
 }
 
-function flash(sq, cls){ clearTimeout(S.flashT); S.flash = { sq, cls }; renderBoard(); S.flashT = setTimeout(() => { S.flash = null; renderBoard(); }, 600); }
+function flash(sq, cls){ if (cls === 'bad') Sound.play('error'); clearTimeout(S.flashT); S.flash = { sq, cls }; renderBoard(); S.flashT = setTimeout(() => { S.flash = null; renderBoard(); }, 600); }
 
 /* ---------- play against the computer ----------
    Bot: its own Stockfish worker (analysis keeps its cache). Levels 1–8: a search to a limited depth over
@@ -934,7 +1000,7 @@ function playMove(mv, mine){
     const u = m.from + m.to;
     if (before.some(c => c.uci.slice(0,4) === u)) P.note = '✓ За теорією.';
     else { const opts = [...new Set(before.map(c => c.san.replace(/[!?]+$/, '')))];
-      P.note = `Ти зійшов(-ла) з теорії «${bookName(P.book)}»: тут у лініях грають ${opts.map(x => moveLabel(P.ucis.length) + ' ' + x).join(' або ')}. Партія продовжується.`; }
+      P.note = `Ти зійшов(-ла) з теорії «${bookName(P.book)}»: тут у лініях грають ${opts.map(x => mvText(moveLabel(P.ucis.length), x)).join(' або ')}. Партія продовжується.`; }
   }
   P.ucis.push(m.from + m.to + (m.promotion || '')); P.sans.push(m.san); P.hint = null; S.sel = null; S.dests = null;
   checkOver(); playStore(); render();
@@ -973,9 +1039,10 @@ function countResult(){
   const P = S.pl; if (P.counted) return; P.counted = true;
   const st = (playSt.stats = playSt.stats || {}), r = (st[P.level] = st[P.level] || { w: 0, d: 0, l: 0 });
   r[P.over[0] === 'w' ? 'w' : P.over[0] === 'd' ? 'd' : 'l']++; playSave();
+  setTimeout(() => Sound.play(P.over[0] === 'w' ? 'win' : 'end'), 300);
 }
 function playMsg(){
-  const P = S.pl, g = P.g, n = P.sans.length, last = n ? `<b>${moveLabel(n - 1)} ${P.sans[n - 1]}</b>` : '';
+  const P = S.pl, g = P.g, n = P.sans.length, last = n ? `<b>${mvText(moveLabel(n - 1), P.sans[n - 1])}</b>` : '';
   if (P.over){
     const [res, why] = P.over.split(':');
     const next = res === 'win' && P.level < 9 ? ` Спробуй рівень ${P.level + 1} «${LEVELS[P.level + 1].name}»!` : '';
@@ -998,7 +1065,7 @@ function playButtons(){
 function playMoves(){
   const P = S.pl; if (!P || !P.sans.length) return '<span style="color:var(--mut)">Ходи партії зʼявлятимуться тут.</span>';
   return P.sans.map((s, i) => { const lb = moveLabel(i), num = lb.endsWith('.') || i === 0 ? `<span class="n">${lb}</span>` : '';
-    return `<span class="mv${i === P.sans.length - 1 ? ' cur' : ''}">${num}${s}</span>`; }).join('');
+    return `<span class="mv${i === P.sans.length - 1 ? ' cur' : ''}">${num}${fig(s, labCol(lb))}</span>`; }).join('');
 }
 function playInfo(){
   const P = S.pl, c = LEVELS[P.level], st = playSt.stats || {};
@@ -1026,7 +1093,7 @@ $('pHint').onclick = () => {
   const P = S.pl; if (!P || P.over || P.thinking || P.g.turn() !== P.side) return;
   const token = P.token, theory = bookNext(P, P.ucis).filter(c => !badMark(c.san));
   if (theory.length){ P.hint = theory[0].uci; P.hints++; playStore(); renderBoard(); playButtons();
-    setMsg(`Підказка за теорією «${bookName(P.book)}»: ${[...new Set(theory.map(c => moveLabel(P.ucis.length) + ' ' + c.san.replace(/[!?]+$/, '')))].join(' або ')}.`); return; }
+    setMsg(`Підказка за теорією «${bookName(P.book)}»: ${[...new Set(theory.map(c => c.san.replace(/[!?]+$/, '')))].map(x => mvText(moveLabel(P.ucis.length), x)).join(' або ')}.`); return; }
   $('pHint').disabled = true; setMsg('Шукаю найкращий хід…');
   Bot.best(P.g.fen()).then(u => { if (S.pl !== P || token !== P.token || !u) return; P.hint = u; P.hints++; playStore(); renderBoard(); playButtons();
     setMsg('Підказка: підсвічено фігуру й поле для найкращого ходу.'); });
@@ -1115,7 +1182,7 @@ function startPuz(d, daily){
   clearTimeout(S.oppT);
   S.oppT = setTimeout(() => { if (S.pz !== P) return; const m = g.move(last.san);
     P.ucis.push(m.from + m.to + (m.promotion || '')); P.busy = false; render();
-    setMsg(`Суперник зіграв <b>${m.san}</b>. Знайди найкращий хід за ${sideName(P.side, true)}!`); puzButtons(); }, 700);
+    setMsg(`Суперник зіграв <b>${fig(m.san, m.color)}</b>. Знайди найкращий хід за ${sideName(P.side, true)}!`); puzButtons(); }, 700);
 }
 function puzTap(sq){
   const P = S.pz; if (!P || !P.sol.length || P.done || P.busy || P.g.turn() !== P.side) return;
@@ -1138,11 +1205,11 @@ function puzMove(from, to, sq, promo){
   }
   P.ucis.push(m.from + m.to + (m.promotion || '')); P.sans.push(m.san); P.i++; P.hint = null; P.hintLvl = 0;
   if (g.in_checkmate() || P.i >= P.sol.length){ render(); flash(sq, 'good'); return puzSolved(); }
-  P.busy = true; render(); flash(sq, 'good'); setMsg(`✓ <b>${m.san}</b> — правильно! Суперник відповідає…`); puzButtons();
+  P.busy = true; render(); flash(sq, 'good'); setMsg(`✓ <b>${fig(m.san, m.color)}</b> — правильно! Суперник відповідає…`); puzButtons();
   clearTimeout(S.oppT);
   S.oppT = setTimeout(() => { if (S.pz !== P) return; const r = P.sol[P.i], o = g.move({ from: r.slice(0,2), to: r.slice(2,4), promotion: r[4] });
     P.ucis.push(r); P.sans.push(o.san); P.i++; P.busy = false; render();
-    setMsg(`Суперник: <b>${o.san}</b>. Продовжуй — знайди наступний хід.`); puzButtons(); }, 650);
+    setMsg(`Суперник: <b>${fig(o.san, o.color)}</b>. Продовжуй — знайди наступний хід.`); puzButtons(); }, 650);
 }
 function puzCount(clean){
   const P = S.pz; if (P.counted) return; P.counted = true;
@@ -1151,7 +1218,7 @@ function puzCount(clean){
   puzSave();
 }
 function puzSolved(){
-  const P = S.pz; P.done = true; const clean = !P.failed && !P.hinted; puzCount(clean);
+  const P = S.pz; P.done = true; const clean = !P.failed && !P.hinted; puzCount(clean); setTimeout(() => Sound.play(clean ? 'win' : 'end'), 250);
   infoKey = ''; render();
   setMsg(clean ? `🎉 <b>Розв'язано!</b> Рейтинг задачі ${P.rating}. Серія: ${puzSt.streak}. Натисни «Наступна».`
     : `<b>Розв'язано</b>, але ${P.hinted ? 'з підказкою' : 'не з першої спроби'} — у серію не йде. Рейтинг задачі ${P.rating}. Спробуй наступну!`);
@@ -1174,7 +1241,8 @@ function puzButtons(){
 }
 function puzMoves(){
   const P = S.pz; if (!P || !P.sans.length) return '<span style="color:var(--mut)">Твої ходи в задачі зʼявлятимуться тут.</span>';
-  return P.sans.map((s, i) => `<span class="mv${i === P.sans.length - 1 ? ' cur' : ''}">${s}</span>`).join('');
+  const other = P.side === 'w' ? 'b' : 'w';
+  return P.sans.map((s, i) => `<span class="mv${i === P.sans.length - 1 ? ' cur' : ''}">${fig(s, i % 2 ? other : P.side)}</span>`).join('');
 }
 function puzInfo(){
   const P = S.pz, key = ['puz', P.id, P.done, JSON.stringify(puzSt.solved || 0) + (puzSt.failed || 0) + (puzSt.streak || 0)].join('|');
@@ -1286,7 +1354,7 @@ $('moves').addEventListener('click', e => { const m = e.target.closest('.mv'); i
   if (m && S.mode === 'an') { anGo(+m.dataset.n); return; }
   if (!m || (S.mode!=='view' && !S.done)) return;
   if (S.mode === 'mg') { S.ply = +m.dataset.p; render(); const i = S.ply - 1; const M = line().mg;
-    setMsg(`<b>${label(i)} ${M.san[i]}</b>${M.why[i] ? ' — ' + M.why[i] : ''}`); return; }
+    setMsg(`<b>${mvText(label(i), M.san[i])}</b>${M.why[i] ? ' — ' + M.why[i] : ''}`); return; }
   if (S.mode === 'train') { S.mode = 'view'; S.done = false; } stopAuto(); go(+m.dataset.p); });
 $('bStart').onclick = () => { stopAuto(); go(0); };
 $('bPrev').onclick = () => { stopAuto(); go(S.ply-1); };

@@ -394,6 +394,11 @@ h3::after{content:"";flex:1;height:1px;background:var(--line)}
 .res-tab .h{color:var(--mut);font-size:12px}
 .res-tab .n{text-align:center;font-variant-numeric:tabular-nums}
 
+/* ---------- figurine notation ---------- */
+.fig.pc{position:relative;left:auto;top:auto;display:inline-block;width:1.25em;height:1.25em;vertical-align:-.27em;margin-right:.03em;transform:none;transition:none;will-change:auto;background-size:contain;background-repeat:no-repeat}
+@media (prefers-color-scheme:dark){.fig.pc.fb{filter:drop-shadow(0 0 1px rgba(255,255,255,.75))}}
+.mv.cur .fig.pc.fb{filter:drop-shadow(0 0 1px rgba(255,255,255,.85))}
+
 /* ---------- dragging pieces ---------- */
 .board.train{touch-action:none}                 /* a finger on the board moves pieces instead of scrolling the page */
 .board.dragging,.board.dragging .sq{cursor:grabbing}
