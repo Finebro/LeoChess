@@ -44,7 +44,7 @@ with sync_playwright() as p:
     # from the end of an opening line, as Black: the computer moves first; leaving must cancel its move
     pg.evaluate('selectLine(1, 0)'); start(pg, 9, 'b', 'line')
     assert pg.evaluate('S.pl.thinking') and pg.evaluate("S.pl.fen0.split(' ')[1]") == 'w'
-    pg.click('#mode button[data-m="view"]'); pg.wait_for_timeout(2500)
+    pg.click('#fExit'); pg.wait_for_timeout(2500)                   # in the game the mode tabs are hidden
     assert pg.evaluate('S.mode') == 'view' and pg.evaluate('S.pl.ucis.length') == 0, 'computer moved after leaving the game'
     # opening book: the computer (White) plays the Ruy Lopez; leaving the theory is explained
     pg.evaluate('selectLine(0, 0)'); start(pg, 1, 'b', 'start', book='ruy')
