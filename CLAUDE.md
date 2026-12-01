@@ -87,6 +87,11 @@ python3 scripts/build.py --page   # лише перезібрати сторін
   повертає `'q'|'n'|'r'|'b'` або `null` (тап повз фігури чи Escape — хід скасовано). Використовується в аналізі, грі з
   комп'ютером і задачах (у задачі вибрана фігура має збігтися з розв'язком; мат зараховується будь-який). У тренуванні
   й мітельшпілі хід перевіряється за лінією, тож вибору там немає. `stopTimers()` закриває відкрите віконце.
+- **Перетягування фігур** — `Drag` (pointer events на `#board`, миша й палець однаково): після ~5 px руху фігура
+  піднімається (клас `.drag`: більша, з тінню) і йде за вказівником, кільце `.drag-ring` показує поле під нею (зелене —
+  хід можливий). Відпускання викликає той самий `tap()`, що й два кліки, тож правила кожного режиму не дублюються;
+  фігура «сідає» за ~0,14 с (`Drag.snapEl()` у `renderPieces`) або плавно повертається. `place()` не чіпає піднятої фігури.
+  Короткий натиск лишається звичайним кліком. У режимах з ходами `.board.train` має `touch-action:none`.
 - localStorage (усе в try/catch): `openingTrainer` — прогрес, `openingTrainerStyle` — тема/дошка/тренер/рушій,
   `openingTrainerAn` — варіанти аналізу по лініях, `openingTrainerPlay` — гра з комп'ютером, `openingTrainerPuzzles` — статистика задач і вибрані налаштування. Ключі не перейменовуй — у користувачів збережений прогрес.
 
@@ -115,11 +120,13 @@ python3 scripts/build.py --page   # лише перезібрати сторін
 3. Історичні партії — звіряй ходи з базою (Lichess, chessgames) і вкажи джерело в коментарі коміту.
 4. `tests/run_all.sh` — тренування всіх ліній, мітельшпіль, аналіз, інтерфейс (`test_ui.py`), гра з комп'ютером (`test_play.py`),
    задачі (`test_puzzles.py` — Lichess підмінено збереженими задачами з `tests/fixtures/`, інтернет не потрібен),
-   перетворення пішака (`test_promotion.py`); після змін у `src/` — обов'язково.
+   перетворення пішака (`test_promotion.py`), перетягування фігур (`test_drag.py`); після змін у `src/` — обов'язково.
 
 ## Публікація
 
 - Сайт https://finebro.github.io/LeoChess/ збирається з гілки `main` (`.github/workflows`, GitHub Pages).
+- GitHub — через `gh api` (REST): PR — `gh api repos/Finebro/LeoChess/pulls -f title=… -f head=… -f base=main -f body=…`,
+  злиття — `gh api -X PUT repos/Finebro/LeoChess/pulls/N/merge -f sha=…`, збірка — `gh api repos/Finebro/LeoChess/actions/runs`.
 - Автор дозволив: після перевірок створюй pull request у `main` і **зливай його самостійно**
   («Merge pull request» → «Confirm merge»), не чекаючи на автора. Потім перевір, що збірка в Actions пройшла.
 
