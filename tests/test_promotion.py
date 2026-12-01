@@ -19,8 +19,8 @@ with sync_playwright() as p:
     tap(pg, 'b7b8'); pg.click('.promo-pc[data-p="n"]')
     assert pg.evaluate('S.pl.ucis[0]') == 'b7b8n' and pg.evaluate("S.pl.g.get('b8').type") == 'n'
     pg.wait_for_function('!S.pl.thinking', timeout=30000)
-    # 2. analysis: a rook promotion becomes a variation
-    pg.click('#mode button[data-m="an"]')
+    # 2. analysis: a rook promotion becomes a variation (leave the game first: its mode tabs are hidden)
+    pg.click('#fExit'); pg.click('#mode button[data-m="an"]')
     pg.evaluate("anNode().fen = '4k3/P7/8/8/8/8/8/4K3 w - - 0 1'; anNode().ch = []; renderBoard()")
     tap(pg, 'a7a8'); pg.wait_for_selector('.promo'); pg.click('.promo-pc[data-p="r"]')
     assert pg.evaluate('anNode().san').startswith('a8=R'), pg.evaluate('anNode().san')

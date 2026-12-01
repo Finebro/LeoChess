@@ -394,6 +394,11 @@ h3::after{content:"";flex:1;height:1px;background:var(--line)}
 .res-tab .h{color:var(--mut);font-size:12px}
 .res-tab .n{text-align:center;font-variant-numeric:tabular-nums}
 
+/* ---------- figurine notation ---------- */
+.fig.pc{position:relative;left:auto;top:auto;display:inline-block;width:1.25em;height:1.25em;vertical-align:-.27em;margin-right:.03em;transform:none;transition:none;will-change:auto;background-size:contain;background-repeat:no-repeat}
+@media (prefers-color-scheme:dark){.fig.pc.fb{filter:drop-shadow(0 0 1px rgba(255,255,255,.75))}}
+.mv.cur .fig.pc.fb{filter:drop-shadow(0 0 1px rgba(255,255,255,.85))}
+
 /* ---------- dragging pieces ---------- */
 .board.train{touch-action:none}                 /* a finger on the board moves pieces instead of scrolling the page */
 .board.dragging,.board.dragging .sq{cursor:grabbing}
@@ -408,6 +413,52 @@ h3::after{content:"";flex:1;height:1px;background:var(--line)}
 .promo-pc:hover,.promo-pc:focus-visible{transform:scale(1.06);border-radius:16%;outline:none}
 .promo-pc .pc{position:absolute;inset:6%;width:auto;height:auto;transform:none;transition:none}
 @keyframes promoIn{from{opacity:0}}
+
+/* ---------- game mode: only the board, clocks and what the game needs ---------- */
+.clock{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-variant-numeric:tabular-nums;transition:background .2s,color .2s}
+.clock .who{font-size:13px;font-weight:700;color:var(--mut)}
+.clock .t{font-size:24px;letter-spacing:.01em}
+.clock.on{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.clock.on .who{color:inherit;opacity:.85}
+.clock.low .t{color:var(--bad)}
+.clock.on.low{background:var(--bad);border-color:var(--bad);color:#fff}
+.clock.on.low .t{color:#fff}
+.fbar{display:flex;align-items:center;gap:8px}
+.fbar[hidden]{display:none}
+.ftitle{flex:1;min-width:0;font-weight:800;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.fbar .btn{flex:0 0 auto}
+.icbtn.off{opacity:.45}
+.evalv{position:relative;flex:0 0 14px;border-radius:7px;overflow:hidden;background:#3b3833;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.evalv[hidden]{display:none}
+.evalv-w{position:absolute;left:0;right:0;bottom:0;height:50%;background:#f4f1ea;transition:height .6s cubic-bezier(.3,.7,.3,1)}
+.evalv.flip .evalv-w{top:0;bottom:auto}
+.evalv-n{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);font-size:9px;font-weight:800;color:#3b3833;writing-mode:vertical-rl;white-space:nowrap}
+.evalv.flip .evalv-n{bottom:auto;top:4px}
+.evalv.bwin .evalv-n{bottom:auto;top:4px;color:#f4f1ea}
+.evalv.flip.bwin .evalv-n{top:auto;bottom:4px}
+.mstrip{display:flex;gap:2px 3px;overflow-x:auto;white-space:nowrap;font-size:14px;line-height:1.9;padding:4px 8px;border-radius:12px;background:var(--bg);scrollbar-width:thin}
+.mstrip[hidden]{display:none}
+.mstrip:empty{display:none}
+.mstrip .mv{cursor:default}
+body.focus .top,body.focus .linebar,body.focus #lib,body.focus .info,body.focus .foot,body.focus #mode{display:none!important}
+body.focus .wrap{max-width:none;padding-top:10px;padding-bottom:16px}
+body.focus .layout{display:block}
+body.focus .card.play{display:grid;gap:10px;margin:0 auto;max-width:100%;grid-template-columns:minmax(0,1fr);
+  grid-template-areas:"fbar" "clkTop" "board" "clkBot" "ctrl" "talk" "mstrip";
+  width:min(100%, calc(100vh - 330px + 40px), 980px);min-width:min(100%, 340px)}
+body.focus .fbar{grid-area:fbar} body.focus #clkTop{grid-area:clkTop} body.focus #clkBot{grid-area:clkBot}
+body.focus .board-frame{grid-area:board;display:flex;gap:6px} body.focus .board-frame .board{flex:1 1 auto;min-width:0}
+body.focus #ctrlPlay{grid-area:ctrl;margin-top:0} body.focus .talk{grid-area:talk;margin-top:0} body.focus .mstrip{grid-area:mstrip}
+body.focus .msg{min-height:0}
+@media(max-width:599px){body.focus .card.play{width:100%;padding:0;gap:8px;border:0;background:none;box-shadow:none}body.focus .wrap{padding-left:8px;padding-right:8px}body.focus .evalv{flex-basis:10px}}
+/* wide landscape screens: the board as tall as the window, everything else in a column beside it */
+@media(min-width:900px) and (orientation:landscape){
+  body.focus .card.play{width:fit-content;column-gap:18px;grid-template-columns:auto minmax(260px,320px);grid-template-rows:auto auto 1fr auto auto auto;
+    grid-template-areas:"board fbar" "board clkTop" "board mstrip" "board talk" "board ctrl" "board clkBot";align-items:start}
+  body.focus .board-frame{width:min(calc(100vh - 60px + 20px), calc(100vw - 420px));align-self:start}
+  body.focus .mstrip{flex-wrap:wrap;white-space:normal;overflow:auto;align-content:flex-start;align-self:stretch;max-height:100%}
+  body.focus #ctrlPlay{grid-template-columns:1fr 1fr 46px}
+}
 
 /* ---------- performance ---------- */
 /* phones: the info card and footer below the board are laid out only when scrolled near */
