@@ -11,7 +11,8 @@ def my_move(pg, rnd):                    # our moves are reproducible; the bot's
     mv = rnd.choice(sorted(pg.evaluate(LEGAL))); pg.click(f'.sq[data-sq="{mv[:2]}"]'); pg.click(f'.sq[data-sq="{mv[2:4]}"]')
 
 def start(pg, level, side, frm, book=''):
-    pg.click('#bPlay'); pg.wait_for_selector('#play.open .lvl', state='visible')
+    pg.click('#pNew' if pg.evaluate("document.body.classList.contains('focus')") else '#bPlay')   # in the game the header is hidden
+    pg.wait_for_selector('#play.open .lvl', state='visible')
     pg.click(f'.lvl[data-level="{level}"]'); pg.click(f'#optSide button[data-side="{side}"]'); pg.click(f'#optFrom button[data-from="{frm}"]')
     if frm == 'start': pg.click(f'#optBook button[data-book="{book}"]')
     pg.click('#pStart')

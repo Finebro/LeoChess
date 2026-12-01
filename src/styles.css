@@ -450,10 +450,10 @@ body.focus .fbar{grid-area:fbar} body.focus #clkTop{grid-area:clkTop} body.focus
 body.focus .board-frame{grid-area:board;display:flex;gap:6px} body.focus .board-frame .board{flex:1 1 auto;min-width:0}
 body.focus #ctrlPlay{grid-area:ctrl;margin-top:0} body.focus .talk{grid-area:talk;margin-top:0} body.focus .mstrip{grid-area:mstrip}
 body.focus .msg{min-height:0}
-@media(max-width:599px){body.focus .card.play{width:100%;padding:8px;gap:8px}body.focus .wrap{padding-left:8px;padding-right:8px}body.focus .evalv{flex-basis:10px}}
+@media(max-width:599px){body.focus .card.play{width:100%;padding:0;gap:8px;border:0;background:none;box-shadow:none}body.focus .wrap{padding-left:8px;padding-right:8px}body.focus .evalv{flex-basis:10px}}
 /* wide landscape screens: the board as tall as the window, everything else in a column beside it */
 @media(min-width:900px) and (orientation:landscape){
-  body.focus .card.play{width:auto;grid-template-columns:auto minmax(260px,320px);grid-template-rows:auto auto 1fr auto auto auto;
+  body.focus .card.play{width:fit-content;column-gap:18px;grid-template-columns:auto minmax(260px,320px);grid-template-rows:auto auto 1fr auto auto auto;
     grid-template-areas:"board fbar" "board clkTop" "board mstrip" "board talk" "board ctrl" "board clkBot";align-items:start}
   body.focus .board-frame{width:min(calc(100vh - 60px + 20px), calc(100vw - 420px));align-self:start}
   body.focus .mstrip{flex-wrap:wrap;white-space:normal;overflow:auto;align-content:flex-start;align-self:stretch;max-height:100%}

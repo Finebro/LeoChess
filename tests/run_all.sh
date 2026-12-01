@@ -13,3 +13,4 @@ python3 test_puzzles.py
 python3 test_promotion.py
 python3 test_drag.py
 python3 test_sound_fig.py
+python3 test_game_mode.py
