@@ -619,6 +619,7 @@ function engReq(){
   if (n.p !== null && !(evOf(S.an.nodes[n.p]) || {}).terminal) Eng.req(S.an.nodes[n.p].fen, false);
 }
 Eng.onUpdate((fen, final) => {
+  if (S.mode === 'play'){ if (S.pl && fen === S.pl.g.fen()) showEval(); return; }
   if (S.mode !== 'an') return;
   if (anNode().fen === fen || final) engPanel();
   if (final){ $('moves').innerHTML = anMoves(); if (S.showBest) renderBoard();
@@ -628,7 +629,7 @@ Eng.onUpdate((fen, final) => {
 let movesKey = '', infoKey = '';
 function renderMoves(){
   if (S.mode === 'an'){ movesKey = ''; $('moves').innerHTML = anMoves(); return; }
-  if (S.mode === 'play'){ movesKey = ''; $('moves').innerHTML = playMoves(); return; }
+  if (S.mode === 'play'){ movesKey = ''; $('moves').innerHTML = playMoves(); const st = $('mstrip'); st.innerHTML = $('moves').innerHTML; st.scrollLeft = st.scrollWidth; st.scrollTop = st.scrollHeight; return; }
   if (S.mode === 'puz'){ movesKey = ''; $('moves').innerHTML = puzMoves(); return; }
   const growing = (S.mode === 'train' || S.mode === 'mg') && !S.done;
   const key = [S.op, S.ln, S.mode, S.done, growing ? S.ply : ''].join('|');
@@ -684,6 +685,11 @@ function render(){ const mgB = document.querySelector('#mode button[data-m="mg"]
   document.querySelectorAll('#mode button').forEach(b => b.classList.toggle('on', b.dataset.m === S.mode));
   if (S.mode === 'an') { const n = anNode(); $('aPrev').disabled = $('aStart').disabled = n.p === null; $('aNext').disabled = $('aEnd').disabled = !n.ch.some(c => S.an.nodes[c]);
     $('aDel').disabled = n.main; $('aLine').disabled = n.main; }
+  const F = S.mode === 'play' && !!S.pl; document.body.classList.toggle('focus', F);
+  $('fbar').hidden = $('mstrip').hidden = !F;
+  if (F){ const P = S.pl; $('fTitle').textContent = `Рівень ${P.level} «${LEVELS[P.level].name}» · ${P.tc ? TIMES.find(t => t[0] === P.tc)[1] : 'без годинника'}`;
+    $('fSound').innerHTML = icon(prefs.sound === 'off' ? 'mute' : 'sound'); $('fEval').classList.toggle('off', prefs.evalBar === 'off'); }
+  renderClocks(); showEval();
   if (S.mode === 'play') playButtons();
   if (S.mode === 'puz') puzButtons();
   if (S.mode === 'view') { $('bPrev').disabled = $('bStart').disabled = S.ply===0; $('bNext').disabled = $('bEnd').disabled = S.ply===line().san.length; }
@@ -879,7 +885,7 @@ const Bot = (() => {
       job = { cands: {}, finish(best){ const j = job; job = null; resolve(best && best !== '(none)' ? choose(fen, cfg, j.cands, best) : null); } };
       send('setoption name MultiPV value ' + (cfg.mpv || 1));
       send('position fen ' + fen);
-      send(cfg.mpv ? `go depth ${cfg.depth} movetime 2500` : 'go movetime ' + cfg.ms);   // a slow phone never waits long
+      send(cfg.mpv ? `go depth ${cfg.depth} movetime ${Math.min(2500, cfg.cap || 2500)}` : 'go movetime ' + Math.min(cfg.ms, cfg.cap || cfg.ms));   // a slow phone never waits long
     });
   }
   function ask(fen, cfg){
@@ -887,7 +893,7 @@ const Bot = (() => {
     chain = p.catch(() => {}); return p;
   }
   return {
-    move: (fen, level) => ask(fen, LEVELS[level]),
+    move: (fen, level, cap) => ask(fen, cap ? Object.assign({}, LEVELS[level], { cap: Math.max(80, Math.round(cap)) }) : LEVELS[level]),
     best: fen => ask(fen, { full: true, ms: 700 }),
     cancel(){ if (job && w) w.postMessage('stop'); },
     flavour: () => flavour,
@@ -944,6 +950,8 @@ function openPlay(){
   document.querySelectorAll('#optSide button').forEach(b => b.classList.toggle('on', b.dataset.side === side));
   document.querySelectorAll('#optFrom button').forEach(b => b.classList.toggle('on', b.dataset.from === from));
   $('optFromLine').textContent = `З кінця лінії «${line().name}»`; $('optFromLine').disabled = !lineEndOk();
+  const tc = playSt.tc || 0;
+  $('optTime').innerHTML = TIMES.map(([m, t]) => `<button data-tc="${m}"${m === tc ? ' class="on"' : ''}>${t}</button>`).join('');
   renderBookOpts();
   const G = playSt.game;
   $('playResume').innerHTML = G && !G.over ? `<div class="resume"><span><b>Незакінчена гра</b><br>Рівень ${G.level} «${LEVELS[G.level].name}», ${Math.ceil(G.ucis.length / 2)} ${plural(Math.ceil(G.ucis.length / 2), 'хід', 'ходи', 'ходів')}</span><button class="btn sm pri" id="pResume">Продовжити</button></div>` : '';
@@ -954,6 +962,7 @@ $('play').addEventListener('click', e => {
   if (b.dataset.level){ playSt.level = +b.dataset.level; document.querySelectorAll('.lvl').forEach(x => x.classList.toggle('on', x === b)); }
   else if (b.dataset.side){ playSt.side = b.dataset.side; document.querySelectorAll('#optSide button').forEach(x => x.classList.toggle('on', x === b)); }
   else if (b.dataset.from && !b.disabled){ playSt.from = b.dataset.from; document.querySelectorAll('#optFrom button').forEach(x => x.classList.toggle('on', x === b)); renderBookOpts(); }
+  else if (b.dataset.tc !== undefined){ playSt.tc = +b.dataset.tc; document.querySelectorAll('#optTime button').forEach(x => x.classList.toggle('on', x === b)); }
   else if (b.dataset.book !== undefined && !b.disabled){ playSt.book = { sec: b.dataset.book, line: '' }; renderBookOpts(); }
   else if (b.dataset.bookline !== undefined && !b.disabled){ playSt.book = Object.assign({}, playSt.book, { line: b.dataset.bookline }); renderBookOpts(); }
   else if (b.id === 'pStart'){ closeSheet('play'); newGame(); }
@@ -966,7 +975,8 @@ function newGame(){
   const level = playSt.level || 2, pick = playSt.side || 'w', side = pick === 'r' ? (Math.random() < .5 ? 'w' : 'b') : pick;
   const fromLine = playSt.from === 'line' && lineEndOk();
   const book = !fromLine && playSt.book && playSt.book.sec ? { sec: playSt.book.sec, line: playSt.book.line || '' } : null;
-  startPlay({ id: Date.now(), level, side, fen0: fromLine ? lineEndFen() : START_FEN, from: fromLine ? line().name : '', book, ucis: [], over: null, counted: false, hints: 0, undos: 0 });
+  const tc = playSt.tc || 0, clock = tc ? { w: tc * 60000, b: tc * 60000 } : null;
+  startPlay({ id: Date.now(), level, side, fen0: fromLine ? lineEndFen() : START_FEN, from: fromLine ? line().name : '', book, tc, clock, ucis: [], over: null, counted: false, hints: 0, undos: 0 });
 }
 function startPlay(G){
   stopAuto(); stopTimers(); if (S.mode === 'an') Eng.clear();
@@ -974,11 +984,67 @@ function startPlay(G){
   for (const u of G.ucis){ const m = g.move({ from: u.slice(0,2), to: u.slice(2,4), promotion: u[4] || 'q' }); if (!m) break; sans.push(m.san); }
   S.mode = 'play'; S.sel = null; S.dests = null; S.flip = G.side === 'b';
   S.pl = Object.assign(G, { g, sans, hint: null, thinking: false, note: '', botNote: '', bookDone: false, token: (S.pl && S.pl.token || 0) + 1 });
+  S.pl.stamp = null; clockStart();
   playSt.game = G; playSave(); render();
-  if (!G.over && g.turn() !== G.side) botTurn(); else playMsg();
+  if (!G.over && g.turn() !== G.side) botTurn(); else { playMsg(); playEval(); }
 }
-function leavePlay(){ if (!S.pl) return; S.pl.token++; S.pl.thinking = false; Bot.cancel(); clearTimeout(S.oppT); }
-function playStore(){ const P = S.pl; playSt.game = { id: P.id, level: P.level, side: P.side, fen0: P.fen0, from: P.from, book: P.book || null, ucis: P.ucis, over: P.over, counted: P.counted, hints: P.hints, undos: P.undos }; playSave(); }
+function leavePlay(){ if (!S.pl) return; clockStop(); S.pl.token++; S.pl.thinking = false; Bot.cancel(); clearTimeout(S.oppT); }
+function playStore(){ const P = S.pl; playSt.game = { id: P.id, level: P.level, side: P.side, fen0: P.fen0, from: P.from, book: P.book || null, tc: P.tc || 0,
+  clock: P.clock ? { w: Math.max(0, clockLeft(P, 'w')), b: Math.max(0, clockLeft(P, 'b')) } : null, ucis: P.ucis, over: P.over, counted: P.counted, hints: P.hints, undos: P.undos }; playSave(); }
+
+/* ---------- chess clock (game against the computer) ----------
+   Each side has its own time; the clock of the side to move runs. Moves charge the mover (clockCommit).
+   The clock pauses when the player leaves the game and goes on when it is resumed. Running out of time
+   loses — unless the opponent has nothing left to mate with, then it is a draw. */
+const TIMES = [[0, 'Без годинника'], [1, '1 хв'], [3, '3 хв'], [5, '5 хв'], [10, '10 хв'], [20, '20 хв'], [30, '30 хв'], [60, '1 година']];
+const clockSpent = P => P.stamp ? performance.now() - P.stamp : 0;
+const clockLeft = (P, c) => P.clock[c] - (!P.over && P.g.turn() === c ? clockSpent(P) : 0);
+function clockCommit(P){ if (!P || !P.clock || !P.stamp) return; P.clock[P.g.turn()] -= performance.now() - P.stamp; P.stamp = performance.now(); }
+function clockStart(){
+  const P = S.pl; clearInterval(S.clockT); if (!P || !P.clock || P.over) return;
+  P.stamp = performance.now(); S.clockT = setInterval(clockTick, 100);
+}
+function clockStop(){ const P = S.pl; clearInterval(S.clockT); if (P && P.clock && P.stamp){ clockCommit(P); P.stamp = null; } }
+function clockTick(){
+  const P = S.pl; if (S.mode !== 'play' || !P || !P.clock || P.over){ clearInterval(S.clockT); return; }
+  const c = P.g.turn(); if (clockLeft(P, c) <= 0) return flag(c);
+  renderClocks();
+}
+function flag(c){
+  const P = S.pl; clockCommit(P); P.clock[c] = 0; P.stamp = null; clearInterval(S.clockT);
+  P.token++; P.thinking = false; Bot.cancel(); clearTimeout(S.oppT);
+  const win = c === 'w' ? 'b' : 'w', left = P.g.board().flat().filter(x => x && x.color === win && x.type !== 'k');
+  const cannotMate = !left.length || (left.length === 1 && (left[0].type === 'n' || left[0].type === 'b'));
+  P.over = cannotMate ? 'draw:час вийшов, але матувати нічим' : c === P.side ? 'loss:час' : 'win:час';
+  countResult(); playStore(); render(); playMsg();
+}
+const fmtClock = ms => { ms = Math.max(0, ms); if (ms < 10000) return (ms / 1000).toFixed(1).replace('.', ',');
+  const t = Math.ceil(ms / 1000), h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), sec = String(t % 60).padStart(2, '0');
+  return h ? `${h}:${String(m).padStart(2, '0')}:${sec}` : `${m}:${sec}`; };
+function renderClocks(){
+  const P = S.mode === 'play' && S.pl, on = !!(P && P.clock);
+  $('clkTop').hidden = $('clkBot').hidden = !on; if (!on) return;
+  const top = S.flip ? 'w' : 'b';
+  [['clkTop', top], ['clkBot', top === 'w' ? 'b' : 'w']].forEach(([id, c]) => {
+    const el = $(id), left = clockLeft(P, c), run = !P.over && P.g.turn() === c;
+    el.querySelector('.who').textContent = (c === P.side ? 'Ти' : 'Комп\'ютер') + ' · ' + sideName(c);
+    el.querySelector('.t').textContent = fmtClock(left);
+    el.classList.toggle('on', run); el.classList.toggle('low', left < Math.min(20000, P.tc * 60000 * .1 + 1));
+  });
+}
+
+/* ---------- evaluation bar in the game: the analysis engine looks at the position on the player's turn ---------- */
+function playEval(){
+  const P = S.pl; if (!P || prefs.evalBar === 'off') return showEval();
+  if (!P.g.game_over()) Eng.req(P.g.fen(), true);
+  showEval();
+}
+function showEval(){
+  const P = S.mode === 'play' && S.pl, box = $('evalV'); box.hidden = !P || prefs.evalBar === 'off'; if (box.hidden) return;
+  const e = evOf({ fen: P.g.fen() }), v = evPawns(e);
+  if (v !== null){ $('evalVW').style.height = (50 + 50 * Math.tanh(v / 4)).toFixed(1) + '%'; $('evalVN').textContent = evText(e); }
+  box.classList.toggle('flip', S.flip); box.classList.toggle('bwin', v !== null && v < 0);
+}
 function moveLabel(i){ const P = S.pl, f = P.fen0.split(' '), a = (+f[5] - 1) * 2 + (f[1] === 'b' ? 1 : 0) + i; return `${Math.floor(a/2)+1}${a % 2 ? '…' : '.'}`; }
 
 function playTap(sq){
@@ -994,7 +1060,9 @@ function playTap(sq){
   renderBoard();
 }
 function playMove(mv, mine){
-  const P = S.pl, before = mine ? bookNext(P, P.ucis) : [], m = P.g.move(mv); if (!m) return;
+  const P = S.pl, before = mine ? bookNext(P, P.ucis) : []; clockCommit(P);
+  const m = P.g.move(mv); if (!m) return;
+  if (mine) Eng.clear();
   P.note = '';
   if (mine && before.length){
     const u = m.from + m.to;
@@ -1005,7 +1073,7 @@ function playMove(mv, mine){
   P.ucis.push(m.from + m.to + (m.promotion || '')); P.sans.push(m.san); P.hint = null; S.sel = null; S.dests = null;
   checkOver(); playStore(); render();
   if (P.over) return playMsg();
-  if (mine) botTurn(); else playMsg();
+  if (mine) botTurn(); else { playMsg(); playEval(); }
 }
 function botTurn(){
   const P = S.pl, token = ++P.token, t0 = performance.now(); P.thinking = true; playMsg(); playButtons();
@@ -1017,13 +1085,14 @@ function botTurn(){
   const stillInBook = bookLines(P.book).some(b => b.uci.length >= P.ucis.length && P.ucis.every((x, i) => b.uci[i].slice(0,4) === x.slice(0,4)));
   if (P.book && P.book.sec && P.fen0 === START_FEN && !pickBook && !P.bookDone && P.ucis.length && stillInBook){
     P.bookDone = true; P.botNote = `Дебют «${bookName(P.book)}» закінчився — далі комп'ютер грає сам.`; }
-  (pickBook ? Promise.resolve(pickBook.uci) : Bot.move(P.g.fen(), P.level)).then(u => {
+  const myClock = P.clock ? clockLeft(P, P.g.turn()) : 0, cap = P.clock ? Math.min(3000, myClock / 30) : 0;   // short of time: move faster
+  (pickBook ? Promise.resolve(pickBook.uci) : Bot.move(P.g.fen(), P.level, cap)).then(u => {
     if (S.mode !== 'play' || S.pl !== P || token !== P.token || !u) return;
     clearTimeout(S.oppT);
     S.oppT = setTimeout(() => { if (token !== P.token) return; P.thinking = false;
       const note = P.note || '', bn = P.botNote || ''; P.botNote = '';
       playMove({ from: u.slice(0,2), to: u.slice(2,4), promotion: u[4] || 'q' }, false);
-      P.note = [pickBook ? `За теорією: ${pickBook.label}.` : bn, note].filter(Boolean).join(' '); playMsg(); }, Math.max(0, 650 - (performance.now() - t0)));
+      P.note = [pickBook ? `За теорією: ${pickBook.label}.` : bn, note].filter(Boolean).join(' '); playMsg(); }, Math.max(0, (P.clock ? Math.min(650, myClock / 80) : 650) - (performance.now() - t0)));
   });
 }
 function checkOver(){
@@ -1033,7 +1102,7 @@ function checkOver(){
   else if (g.in_threefold_repetition()) P.over = 'draw:троєкратне повторення позиції';
   else if (g.insufficient_material()) P.over = 'draw:недостатньо фігур для мату';
   else if (g.in_draw()) P.over = 'draw:правило 50 ходів';
-  if (P.over) countResult();
+  if (P.over){ clockCommit(P); P.stamp = null; clearInterval(S.clockT); countResult(); }
 }
 function countResult(){
   const P = S.pl; if (P.counted) return; P.counted = true;
@@ -1080,14 +1149,17 @@ function playInfo(){
   const r = st[P.level]; $('stats').innerHTML = icon('star') + (r ? `На цьому рівні: ${r.w} ${plural(r.w, 'перемога', 'перемоги', 'перемог')}, ${r.d} ${plural(r.d, 'нічия', 'нічиї', 'нічиїх')}, ${r.l} ${plural(r.l, 'поразка', 'поразки', 'поразок')}.` : 'На цьому рівні ти ще не грав(-ла).');
 }
 $('pNew').onclick = openPlay;
-$('pFlip').onclick = () => { S.flip = !S.flip; Object.values(pieces).forEach(p => p.el.style.setProperty('--dur', '.6s')); renderBoard(); };
-$('pResign').onclick = () => { const P = S.pl; if (!P || P.over) return; leavePlay(); P.thinking = false; P.over = 'loss:здача'; countResult(); playStore(); render(); playMsg(); };
+$('fExit').onclick = () => document.querySelector('#mode button[data-m="view"]').click();
+$('fSound').onclick = () => { prefs.sound = prefs.sound === 'off' ? 'on' : 'off'; savePrefs(); applyStyle(); render(); if (prefs.sound !== 'off') Sound.play('move'); };
+$('fEval').onclick = () => { prefs.evalBar = prefs.evalBar === 'off' ? 'on' : 'off'; savePrefs(); render(); playEval(); };
+$('pFlip').onclick = () => { S.flip = !S.flip; Object.values(pieces).forEach(p => p.el.style.setProperty('--dur', '.6s')); renderBoard(); renderClocks(); showEval(); };
+$('pResign').onclick = () => { const P = S.pl; if (!P || P.over) return; leavePlay(); P.thinking = false; P.stamp = null; P.over = 'loss:здача'; countResult(); playStore(); render(); playMsg(); };
 $('pUndo').onclick = () => {
   const P = S.pl; if (!P || P.thinking || !P.ucis.length) return;
   const g = new Chess(P.fen0); let keep = P.ucis.slice(0, -1);
   if (keep.length){ const t = new Chess(P.fen0); keep.forEach(u => t.move({ from: u.slice(0,2), to: u.slice(2,4), promotion: u[4] || 'q' }));
     if (t.turn() !== P.side) keep = keep.slice(0, -1); }          // take back the computer's reply and my move
-  P.undos++; P.over = null; startPlay(Object.assign(P, { ucis: keep }));
+  clockCommit(P); P.undos++; P.over = null; startPlay(Object.assign(P, { ucis: keep }));
 };
 $('pHint').onclick = () => {
   const P = S.pl; if (!P || P.over || P.thinking || P.g.turn() !== P.side) return;
