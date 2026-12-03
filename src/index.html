@@ -43,6 +43,7 @@
     <symbol id="i-scale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="18" rx="2"/><path d="M9 12h6" stroke-width="3"/></symbol>
     <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.8-4.6 4.4 1.2 6.3L12 17l-5.7 3.1 1.2-6.3-4.6-4.4 6.3-.8z"/></symbol>
     <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7.5 3h4.5v4.5h-4.5zM16.5 3h4.5v4.5h-4.5zM3 7.5h4.5v4.5h-4.5zM12 7.5h4.5v4.5h-4.5zM7.5 12h4.5v4.5h-4.5zM16.5 12h4.5v4.5h-4.5zM3 16.5h4.5v4.5h-4.5zM12 16.5h4.5v4.5h-4.5z"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></symbol>
   </defs>
 </svg>
@@ -51,6 +52,7 @@
   <div class="top-in">
     <div class="brand"><span class="brand-t"><b>Seven<span>Chess</span></b><small>шаховий тренажер</small></span></div>
     <div class="prog-pill" id="progPill" title="Скільки ліній уже пройдено в тренуванні"></div>
+    <button class="playbtn alt2" id="bCoord" title="Гра «Знайди поле»: вивчаємо назви полів дошки" aria-label="Знайди поле"><svg class="ic"><use href="#i-grid"/></svg><span>Поля</span></button>
     <button class="playbtn alt" id="bPuz" title="Шахові задачі з Lichess" aria-label="Задачі"><svg class="ic"><use href="#i-bolt"/></svg><span>Задачі</span></button>
     <button class="playbtn" id="bPlay" title="Грати з комп'ютером"><svg class="ic"><use href="#i-play"/></svg><span>Грати</span></button>
     <button class="icbtn" id="bSettings" title="Вигляд: фігури, дошка, тренер" aria-label="Налаштування вигляду"><svg class="ic"><use href="#i-sliders"/></svg></button>
@@ -92,8 +94,14 @@
         <button class="icbtn" id="fEval" title="Шкала оцінки: хто виграє" aria-label="Шкала оцінки"><svg class="ic"><use href="#i-scale"/></svg></button>
         <button class="icbtn" id="fSound" title="Звук ходів" aria-label="Звук ходів"><svg class="ic"><use href="#i-sound"/></svg></button>
       </div>
+      <div class="cotop" id="coTop" hidden>
+        <div class="co-stat"><small id="coL1">Знайдено</small><b id="coScore">0</b></div>
+        <div class="co-target"><small id="coAsk">Знайди поле</small><b id="coTarget">?</b></div>
+        <div class="co-stat"><small id="coL2">Секунди</small><b id="coTime">30</b></div>
+        <div class="co-bar"><i id="coBar"></i></div>
+      </div>
       <div class="clock" id="clkTop" hidden><span class="who"></span><span class="capt"></span><b class="t"></b></div>
-      <div class="board-frame"><div class="evalv" id="evalV" hidden title="Оцінка Stockfish: світла частина — перевага білих"><div class="evalv-w" id="evalVW"></div><span class="evalv-n" id="evalVN"></span></div><div class="board" id="board"><div class="sqs" id="sqs"></div><div class="layer" id="layer"></div></div></div>
+      <div class="board-frame"><div class="evalv" id="evalV" hidden title="Оцінка Stockfish: світла частина — перевага білих"><div class="evalv-w" id="evalVW"></div><span class="evalv-n" id="evalVN"></span></div><div class="board" id="board"><div class="sqs" id="sqs"></div><div class="layer" id="layer"></div><div class="co-over" id="coOver" hidden></div></div></div>
       <div class="clock" id="clkBot" hidden><span class="who"></span><span class="capt"></span><b class="t"></b></div>
       <div class="ctrl nav" id="ctrlView">
         <button class="btn ib" id="bStart" title="На початок" aria-label="На початок"><svg class="ic"><use href="#i-first"/></svg></button>
@@ -130,6 +138,10 @@
         <button class="btn sm" id="pHint"><svg class="ic"><use href="#i-bulb"/></svg>Підказка</button>
         <button class="btn sm dng" id="pResign">Здатися</button>
         <button class="btn ib" id="pFlip" title="Перевернути дошку" aria-label="Перевернути дошку"><svg class="ic"><use href="#i-flip"/></svg></button>
+      </div>
+      <div class="ctrl" id="ctrlCoord" hidden>
+        <button class="btn sm pri" id="coAgain"><svg class="ic"><use href="#i-restart"/></svg>Ще раз</button>
+        <button class="btn sm" id="coSet"><svg class="ic"><use href="#i-sliders"/></svg>Налаштування</button>
       </div>
       <div class="ctrl" id="ctrlTrain" hidden>
         <button class="btn sm" id="bSide">Граю за: білих</button>
@@ -181,6 +193,22 @@
     <button class="btn pri big" id="zStart"><svg class="ic"><use href="#i-bolt"/></svg>Розв'язувати</button>
     <button class="btn" id="zDaily" style="width:100%;margin-top:8px">Задача дня</button>
     <p class="note">Задачі беруться з відкритої бази Lichess (мільйони задач із реальних партій), тому потрібен інтернет. Рейтинги — орієнтовні, за шкалою задач Lichess.</p>
+  </div>
+</div>
+
+<div class="sheet" id="coords" aria-label="Знайди поле">
+  <div class="sheet-panel">
+    <div class="sheet-grip"></div>
+    <div class="sheet-head"><h2>Знайди поле</h2><button class="icbtn" data-close="coords" aria-label="Закрити"><svg class="ic"><use href="#i-x"/></svg></button></div>
+    <div class="co-how"><b class="co-name"><span class="cf">e</span><span class="cr">4</span></b><p>Я називаю поле — ти знаходиш його на дошці. <span class="cf">Літера</span> — це стовпчик, <span class="cr">цифра</span> — рядок. Поле там, де вони перетинаються.</p></div>
+    <h4>Гра</h4>
+    <div class="seg col" id="optCoMode"><button data-cmode="time"><b>⚡ На швидкість</b><small>Скільки полів знайдеш за 30 секунд?</small></button><button data-cmode="calm"><b>🐢 Спокійно</b><small>20 полів без поспіху, з підказками</small></button></div>
+    <h4>Дивлюся на дошку з боку</h4>
+    <div class="seg" id="optCoSide"><button data-cside="w"><i class="disc w"></i>Білих</button><button data-cside="r">Випадково</button><button data-cside="b"><i class="disc b"></i>Чорних</button></div>
+    <label class="row-sw"><span><b>Літери й цифри по краях</b><small>Вимкни, коли захочеш складніше</small></span><input type="checkbox" id="optCoLabels"><span class="tog"></span></label>
+    <label class="row-sw"><span><b>Фігури на дошці</b><small>Початкова розстановка — поля шукати як у справжній партії</small></span><input type="checkbox" id="optCoPieces"><span class="tog"></span></label>
+    <div class="co-rec" id="coRecords"></div>
+    <button class="btn pri big" id="coStart"><svg class="ic"><use href="#i-play"/></svg>Почати!</button>
   </div>
 </div>
 
