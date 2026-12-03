@@ -98,6 +98,7 @@ function buildSquares(){
   sqEls = Array.from($('sqs').children, el => ({ el, n: el.dataset.sq, base: el.className }));
 }
 function renderBoard(){
+  if (S.mode === 'coord') return coordBoard();
   const P = (S.mode === 'play' && S.pl) || (S.mode === 'puz' && S.pz), A = S.mode === 'an' || !!P, nd = S.mode === 'an' ? anNode() : null;
   const L = A ? null : cur();
   const pos = parseFen(P ? P.g.fen().split(' ')[0] : nd ? nd.fen.split(' ')[0] : L.fen[S.ply]);
@@ -115,7 +116,7 @@ function renderBoard(){
   if (exp && S.hint >= 2) add(exp.slice(2,4), 'hint');
   if (S.flash) add(S.flash.sq, S.flash.cls);
   for (const q of sqEls){ const c = mark[q.n] ? q.base + ' ' + mark[q.n] : q.base; if (q.el.className !== c) q.el.className = c; }
-  $('board').classList.toggle('train', S.mode !== 'view');
+  $('board').classList.toggle('train', S.mode !== 'view'); $('board').classList.remove('nocoords');
   renderPieces(pos);
 }
 
@@ -235,6 +236,8 @@ const Sound = (() => {
     error:   (c, t) => { tone(c, t, 233, .18, .16, 'triangle'); tone(c, t + .11, 175, .22, .14, 'triangle'); },
     win:     (c, t) => [523, 659, 784, 1047].forEach((f, i) => tone(c, t + i * .09, f, .28, .11)),
     end:     (c, t) => { tone(c, t, 392, .3, .11); tone(c, t + .16, 311, .42, .11); },
+    ok:      (c, t) => { tone(c, t, 880, .12, .08); tone(c, t + .06, 1319, .2, .07); },          // «Знайди поле»: влучив
+    go:      (c, t) => [523, 784, 1047].forEach((f, i) => tone(c, t + i * .05, f, .3, .08)),
   };
   function play(kind){
     last = kind; if (!on() || document.hidden) return;
@@ -720,6 +723,7 @@ function mvFit(){
 }
 addEventListener('resize', () => { mvDirty = true; mvFit(); });
 function renderMoves(){
+  if (S.mode === 'coord') return;
   if (S.mode !== 'view' && S.mode !== 'train' && S.mode !== 'mg') mvDirty = true;
   if (S.mode === 'an'){ movesKey = ''; $('moves').innerHTML = anMoves(); return; }
   if (S.mode === 'play'){ movesKey = ''; $('moves').innerHTML = $('mstrip').innerHTML = playMoves(); return; }
@@ -742,6 +746,7 @@ function renderMoves(){
 }
 
 function renderInfo(){
+  if (S.mode === 'coord') return;
   if (S.mode === 'play') return playInfo();
   if (S.mode === 'puz') return puzInfo();
   const O = DATA[S.op], L = line();
@@ -772,14 +777,16 @@ function viewMsg(){
 }
 
 function render(){ const mgB = document.querySelector('#mode button[data-m="mg"]'); mgB.hidden = !line().mg; $('mode').classList.toggle('three', !line().mg);
-  renderTabs(); renderBoard(); renderMoves(); renderInfo(); engPanel(); $('ctrlView').hidden = S.mode!=='view'; $('ctrlTrain').hidden = S.mode!=='train' && S.mode!=='mg'; $('ctrlAn').hidden = S.mode!=='an'; $('ctrlPlay').hidden = S.mode!=='play'; $('ctrlPuz').hidden = S.mode!=='puz'; $('bSide').hidden = S.mode==='mg';
+  renderTabs(); renderBoard(); renderMoves(); renderInfo(); engPanel(); $('ctrlView').hidden = S.mode!=='view'; $('ctrlTrain').hidden = S.mode!=='train' && S.mode!=='mg'; $('ctrlAn').hidden = S.mode!=='an'; $('ctrlPlay').hidden = S.mode!=='play'; $('ctrlPuz').hidden = S.mode!=='puz'; $('ctrlCoord').hidden = $('coTop').hidden = S.mode!=='coord'; $('bSide').hidden = S.mode==='mg';
   $('bSide').textContent = 'Граю за: ' + (S.side==='w'?'білих':'чорних');
   document.querySelectorAll('#mode button').forEach(b => b.classList.toggle('on', b.dataset.m === S.mode));
   if (S.mode === 'an') { const n = anNode(); $('aPrev').disabled = $('aStart').disabled = n.p === null; $('aNext').disabled = $('aEnd').disabled = !n.ch.some(c => S.an.nodes[c]);
     $('aDel').disabled = n.main; $('aLine').disabled = n.main; }
-  const F = S.mode === 'play' && !!S.pl; document.body.classList.toggle('focus', F);
-  $('fbar').hidden = $('mstrip').hidden = !F;
-  if (F){ const P = S.pl; $('fTitle').textContent = `Рівень ${P.level} «${LEVELS[P.level].name}» · ${P.tc ? TIMES.find(t => t[0] === P.tc)[1] : 'без годинника'}`;
+  const F = (S.mode === 'play' && !!S.pl) || S.mode === 'coord'; document.body.classList.toggle('focus', F); document.body.classList.toggle('coord', S.mode === 'coord');
+  $('fbar').hidden = !F; $('mstrip').hidden = !F || S.mode !== 'play'; $('fEval').hidden = S.mode === 'coord';
+  if (S.mode === 'coord') $('fTitle').textContent = 'Знайди поле · ' + (S.co.mode === 'time' ? 'на швидкість' : 'спокійно');
+  if (F) $('fSound').innerHTML = icon(prefs.sound === 'off' ? 'mute' : 'sound');
+  if (F && S.mode === 'play'){ const P = S.pl; $('fTitle').textContent = `Рівень ${P.level} «${LEVELS[P.level].name}» · ${P.tc ? TIMES.find(t => t[0] === P.tc)[1] : 'без годинника'}`;
     $('fSound').innerHTML = icon(prefs.sound === 'off' ? 'mute' : 'sound'); $('fEval').classList.toggle('off', prefs.evalBar === 'off'); }
   renderClocks(); showEval(); mvFit();
   if (S.mode === 'play') playButtons();
@@ -798,6 +805,7 @@ function go(p){ const prev = S.ply; S.ply = Math.max(0, Math.min(line().san.leng
 function selectLine(op, ln){
   if (S.mode === 'play'){ leavePlay(); S.mode = 'view'; }
   if (S.mode === 'puz'){ leavePuz(); S.mode = 'view'; }
+  if (S.mode === 'coord'){ leaveCoord(); S.mode = 'view'; }
   stopAuto(); stopTimers(); S.op = op; S.ln = ln; S.lib = op; (S.lastLn = S.lastLn || {})[op] = ln; S.side = line().side;
   if (S.mode === 'mg' && !line().mg) S.mode = 'view';
   if (S.mode === 'train') startTrain(); else if (S.mode === 'mg') startMg(); else if (S.mode === 'an') startAn(0); else { S.flip = S.side === 'b'; go(0); }
@@ -839,6 +847,7 @@ function finish(mine, last){
 }
 
 function tap(n){
+  if (S.mode === 'coord') return coordTap(n);
   if (S.mode === 'play') return playTap(n);
   if (S.mode === 'puz') return puzTap(n);
   if (S.mode === 'an') return anTap(n);
@@ -1071,6 +1080,7 @@ function newGame(){
   startPlay({ id: Date.now(), level, side, fen0: fromLine ? lineEndFen() : START_FEN, from: fromLine ? line().name : '', book, tc, clock, ucis: [], over: null, counted: false, hints: 0, undos: 0 });
 }
 function startPlay(G){
+  if (S.mode === 'coord') leaveCoord();
   stopAuto(); stopTimers(); if (S.mode === 'an') Eng.clear();
   const g = new Chess(G.fen0), sans = [];
   for (const u of G.ucis){ const m = g.move({ from: u.slice(0,2), to: u.slice(2,4), promotion: u[4] || 'q' }); if (!m) break; sans.push(m.san); }
@@ -1353,6 +1363,7 @@ function nextPuz(daily){
 }
 function enterPuzMode(){
   if (S.mode === 'play') leavePlay();
+  if (S.mode === 'coord') leaveCoord();
   stopAuto(); stopTimers(); if (S.mode === 'an') Eng.clear();
   if (S.mode !== 'puz'){ S.mode = 'puz'; S.sel = null; S.dests = null; if (!S.pz) S.pz = { id: '', g: new Chess(), ucis: [], sans: [], sol: [], themes: [], loading: true, diff: puzSt.diff, theme: puzSt.theme }; render(); }
 }
@@ -1456,6 +1467,193 @@ $('zHint').onclick = () => { const P = S.pz; if (!P || P.done || P.busy || P.g.t
   setMsg(P.hintLvl === 1 ? 'Підказка: підсвічено фігуру, якою треба ходити. Ще раз — і покажу поле.' : 'Підказка: показано і фігуру, і поле.'); };
 $('zFlip').onclick = () => { S.flip = !S.flip; Object.values(pieces).forEach(p => p.el.style.setProperty('--dur', '.6s')); renderBoard(); };
 
+/* ---------- «Знайди поле»: гра на назви полів дошки ----------
+   Режим 'coord' (S.co). Зверху (#coTop) велика назва поля — учень торкається його на дошці.
+   «На швидкість» — скільки полів за 30 с; «Спокійно» — 20 полів без часу, з підказками: після 2 помилок
+   на тому самому полі підсвічується його стовпчик, після 3 — саме поле. Помилка показує, яке поле натиснуто
+   і як шукати потрібне. Відлік 3-2-1, зірки, рекорди (openingTrainerCoords), конфеті. Таймери — S.coT/S.coCd,
+   їх зупиняє leaveCoord() (викликається при виході з гри в будь-який інший режим). */
+const CO_KEY = 'openingTrainerCoords';
+let coSt = (() => { try { return JSON.parse(localStorage.getItem(CO_KEY) || '{}') } catch(e){ return {} } })();
+const coSave = () => { try { localStorage.setItem(CO_KEY, JSON.stringify(coSt)) } catch(e){} };
+const CO_TIME = 30000, CO_CALM = 20, CO_STARS = [5, 12, 20];   // «на швидкість»: полів на 1, 2, 3 зірки
+const ORD = ['перший', 'другий', 'третій', 'четвертий', 'п\'ятий', 'шостий', 'сьомий', 'восьмий'];
+const coName = n => `<b class="cn"><span class="cf">${n[0]}</span><span class="cr">${n[1]}</span></b>`;
+const CHEER = ['Так!', 'Правильно!', 'Влучно!', 'Молодець!', 'Точно!', 'Є!', 'Чудово!'];
+const STREAK = { 5: 'Супер! 5 поспіль! 🔥', 10: 'Неймовірно! 10 поспіль! 🔥🔥', 15: 'Ти справжній знавець дошки! 🏆',
+  20: 'Блискавка! 20 поспіль! ⚡', 30: 'Рекордсмен! 30 поспіль! 🚀' };
+const fmtSec = ms => { const s = Math.round(ms / 1000); return s < 60 ? `${s} с` : `${Math.floor(s / 60)} хв ${s % 60} с`; };
+const coAlive = C => C && S.co === C && !C.dead && S.mode === 'coord';
+function coOpts(){ return { mode: coSt.mode === 'calm' ? 'calm' : 'time', side: coSt.side || 'w', labels: coSt.labels !== false, pieces: !!coSt.pieces }; }
+function coRecords(){
+  const b = coSt.best || {}, o = coOpts(), out = [];
+  for (const s of ['w', 'b']){ const v = b[o.mode + '|' + s]; if (v) out.push(o.mode === 'time' ? `Рекорд ${sideName(s)}: ${v}` : `Найшвидше ${sideName(s)}: ${fmtSec(v)}`); }
+  $('coRecords').innerHTML = out.map(t => `<span>🏆 ${t}</span>`).join('');
+}
+function openCoord(){
+  const o = coOpts();
+  document.querySelectorAll('#optCoMode button').forEach(b => b.classList.toggle('on', b.dataset.cmode === o.mode));
+  document.querySelectorAll('#optCoSide button').forEach(b => b.classList.toggle('on', b.dataset.cside === o.side));
+  $('optCoLabels').checked = o.labels; $('optCoPieces').checked = o.pieces;
+  coRecords(); openSheet('coords');
+}
+$('coords').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.cmode){ coSt.mode = b.dataset.cmode; document.querySelectorAll('#optCoMode button').forEach(x => x.classList.toggle('on', x === b)); coRecords(); }
+  else if (b.dataset.cside){ coSt.side = b.dataset.cside; document.querySelectorAll('#optCoSide button').forEach(x => x.classList.toggle('on', x === b)); }
+  else if (b.id === 'coStart'){ closeSheet('coords'); startCoord(); }
+  coSave();
+});
+$('optCoLabels').onchange = e => { coSt.labels = e.target.checked; coSave(); if (S.mode === 'coord'){ S.co.labels = coSt.labels; renderBoard(); } };
+$('optCoPieces').onchange = e => { coSt.pieces = e.target.checked; coSave(); if (S.mode === 'coord'){ S.co.pieces = coSt.pieces; renderBoard(); } };
+$('bCoord').onclick = openCoord;
+$('coAgain').onclick = () => startCoord();
+$('coSet').onclick = () => { if (S.co && S.co.live){ leaveCoord(); S.co.live = false; S.co.target = null; coHud(); renderBoard();
+  setMsg('Гру зупинено. Обери, як грати, і натисни «Почати!».'); } openCoord(); };
+$('coOver').addEventListener('click', e => { const b = e.target.closest('[data-co]'); if (!b) return; e.stopPropagation();
+  if (b.dataset.co === 'again') startCoord(); else $('fExit').click(); });
+
+function startCoord(){
+  if (S.mode === 'play') leavePlay();
+  if (S.mode === 'puz') leavePuz();
+  if (S.mode === 'an') Eng.clear();
+  stopAuto(); stopTimers(); leaveCoord();
+  const o = coOpts(), side = o.side === 'r' ? (Math.random() < .5 ? 'w' : 'b') : o.side;
+  S.mode = 'coord'; S.sel = null; S.dests = null; S.flip = side === 'b';
+  const C = S.co = Object.assign(o, { side, score: 0, miss: 0, streak: 0, bestStreak: 0, n: 0, tmiss: 0, hl: 0,
+    target: null, recent: [], live: false, over: false, t0: 0, end: 0 });
+  render(); coHud();
+  setMsg(side === 'w' ? 'Дивимось з боку білих: стовпчик <b>a</b> — ліворуч, 1-й рядок — унизу. Приготуйся…'
+    : 'Дивимось з боку чорних: стовпчик <b>a</b> тепер праворуч, а внизу — 8-й рядок. Приготуйся…');
+  coCountdown(C);
+}
+function leaveCoord(){
+  clearInterval(S.coT); clearTimeout(S.coCd);
+  if (S.co){ S.co.dead = true; S.co.live = false; }
+  $('coOver').hidden = true; $('coOver').innerHTML = ''; $('coTop').classList.remove('hurry');
+  document.querySelectorAll('#layer .co-pop').forEach(el => el.remove());
+}
+function coCountdown(C){
+  const ov = $('coOver'); let i = 3; ov.hidden = false;
+  const step = () => { if (!coAlive(C)) return;
+    if (i === 0){ ov.innerHTML = '<div class="co-cd go">Вперед!</div>'; Sound.play('go');
+      S.coCd = setTimeout(() => { if (!coAlive(C)) return; ov.hidden = true; ov.innerHTML = ''; coBegin(C); }, 450); return; }
+    ov.innerHTML = `<div class="co-cd">${i}</div>`; Sound.play('move'); i--; S.coCd = setTimeout(step, 650); };
+  step();
+}
+function coBegin(C){
+  C.live = true; C.t0 = performance.now();
+  setMsg(C.mode === 'time' ? 'Швидше! Торкайся поля, назва якого вгорі.' : 'Не поспішай: знайди поле, назва якого вгорі.');
+  if (C.mode === 'time'){
+    C.end = C.t0 + CO_TIME; const bar = $('coBar');
+    bar.style.transition = 'none'; bar.style.transform = 'scaleX(1)'; void bar.offsetWidth;
+    bar.style.transition = `transform ${CO_TIME}ms linear`; bar.style.transform = 'scaleX(0)';
+    clearInterval(S.coT); S.coT = setInterval(() => coTick(C), 100);
+  }
+  coNext(C); coHud();
+}
+function coTick(C){
+  if (!coAlive(C) || !C.live) return;
+  const left = C.end - performance.now();
+  $('coTime').textContent = Math.max(0, Math.ceil(left / 1000)); $('coTop').classList.toggle('hurry', left < 5500);
+  if (left <= 0) coFinish(C);
+}
+function coNext(C){
+  let n; do n = sqName(Math.floor(Math.random() * 8), Math.floor(Math.random() * 8)); while (C.recent.includes(n));
+  C.recent = C.recent.concat(n).slice(-8); C.target = n; C.tmiss = 0; C.hl = 0;
+  const t = $('coTarget'); t.innerHTML = coName(n); t.classList.remove('pop'); void t.offsetWidth; t.classList.add('pop');
+  renderBoard();
+}
+function coHud(){
+  const C = S.co; if (!C) return;
+  $('coL1').textContent = 'Знайдено'; $('coScore').textContent = C.mode === 'time' ? C.score : `${C.n}/${CO_CALM}`;
+  $('coL2').textContent = C.mode === 'time' ? 'Секунди' : 'Помилки';
+  if (C.mode === 'calm') $('coTime').textContent = C.miss;
+  else if (!C.live && !C.over) $('coTime').textContent = CO_TIME / 1000;
+  if (!C.target) $('coTarget').textContent = '?';
+  const bar = $('coBar');
+  if (C.mode === 'calm'){ bar.style.transition = 'transform .3s ease-out'; bar.style.transform = `scaleX(${C.n / CO_CALM})`; }
+  else if (!C.live && !C.over){ bar.style.transition = 'none'; bar.style.transform = 'scaleX(1)'; }
+}
+const bump = id => { const e = $(id); e.classList.remove('bump'); void e.offsetWidth; e.classList.add('bump'); };
+function coPop(n, html, cls){
+  const el = document.createElement('div'), [x, y] = sqXY(n);
+  el.className = 'co-pop' + (cls ? ' ' + cls : ''); el.style.transform = `translate(${x * 100}%,${y * 100}%)`;
+  el.innerHTML = `<span>${html}</span>`; $('layer').appendChild(el); setTimeout(() => el.remove(), 1150);
+}
+function coWhy(n, C){
+  const t = C.target, f = 'abcdefgh'.indexOf(t[0]), r = +t[1] - 1, fi = S.flip ? 7 - f : f, ri = S.flip ? 7 - r : r;
+  if (C.mode === 'time') return `Це ${coName(n)}. Шукай ${coName(t)}: стовпчик <span class="cf">${t[0]}</span>, рядок <span class="cr">${t[1]}</span>.`;
+  const fT = `стовпчик <b><span class="cf">${t[0]}</span></b> — ${ORD[fi]} зліва`, rT = `рядок <b><span class="cr">${t[1]}</span></b> — ${ORD[ri]} знизу`;
+  const how = n[0] === t[0] ? `Стовпчик правильний! Тепер ${rT}.` : n[1] === t[1] ? `Рядок правильний! Тепер ${fT}.` : `С${fT.slice(1)}, ${rT}.`;
+  return `Це ${coName(n)}. ${how}`
+    + (C.tmiss === 2 ? ' Підсвітив стовпчик.' : C.tmiss >= 3 ? ' Ось воно — торкнись!' : '');
+}
+function coordTap(n){
+  const C = S.co; if (!C || !C.live) return;
+  if (n === C.target){
+    C.score++; C.streak++; C.bestStreak = Math.max(C.bestStreak, C.streak); if (C.mode === 'calm') C.n++;
+    const big = STREAK[C.streak];
+    Sound.play('ok'); coPop(n, big ? '+1 🔥' : '+1', big ? 'big' : ''); flash(n, 'good'); bump('coScore');
+    setMsg(big ? `<b>${big}</b>` : `${CHEER[Math.floor(Math.random() * CHEER.length)]} ${coName(n)}` + (C.streak >= 3 ? ` · ${C.streak} поспіль` : ''));
+    if (C.mode === 'calm' && C.n >= CO_CALM){ coHud(); return coFinish(C); }
+    coNext(C); coHud();
+  } else {
+    C.miss++; C.streak = 0; C.tmiss++;
+    if (C.mode === 'calm') C.hl = C.tmiss >= 3 ? 2 : C.tmiss >= 2 ? 1 : 0;
+    flash(n, 'bad'); coPop(n, n, 'bad'); setMsg(coWhy(n, C), true);
+    if (C.mode === 'calm') bump('coTime');
+    coHud();
+  }
+}
+function coFinish(C){
+  if (!C.live) return;
+  C.live = false; C.over = true; C.hl = 0; clearInterval(S.coT); $('coTop').classList.remove('hurry');
+  const dur = performance.now() - C.t0, key = C.mode + '|' + C.side, B = coSt.best = coSt.best || {}, old = B[key];
+  let stars, rec;
+  if (C.mode === 'time'){ $('coTime').textContent = 0; $('coBar').style.transition = 'transform .2s'; $('coBar').style.transform = 'scaleX(0)'; stars = CO_STARS.filter(x => C.score >= x).length; rec = C.score > 0 && (!old || C.score > old); if (rec) B[key] = C.score; }
+  else { stars = C.miss === 0 ? 3 : C.miss <= 3 ? 2 : 1; rec = !old || dur < old; if (rec) B[key] = Math.round(dur); }
+  coSt.games = (coSt.games || 0) + 1; coSave();
+  C.target = null; coHud(); renderBoard();
+  const next = C.mode === 'time' && stars < 3 ? CO_STARS[stars] - C.score : 0;
+  const cheer = ['Гарна розминка! Ще раз — і буде краще 💪', 'Добре! Друга зірка вже близько.', 'Чудово! До третьої зірки зовсім трішки!',
+    'Блискуче! Ти знаєш дошку як свої п\'ять пальців!'][stars];
+  const recTxt = rec ? `<div class="co-new">🏆 ${old ? 'Новий рекорд!' : 'Перший рекорд!'}</div>`
+    : `<div class="co-sub">Рекорд: ${C.mode === 'time' ? old : fmtSec(old)}</div>`;
+  $('coOver').innerHTML = `<div class="co-res" role="dialog" aria-label="Результат">
+    <div class="co-stars">${[0, 1, 2].map(i => icon('star', i < stars ? 'on' : '')).join('')}</div>
+    <div class="co-big">${C.mode === 'time' ? C.score : fmtSec(dur)}</div>
+    <div class="co-sub">${C.mode === 'time' ? `${plural(C.score, 'поле', 'поля', 'полів')} за 30 секунд` : `${CO_CALM} полів · ${C.miss ? `помилок: ${C.miss}` : 'без жодної помилки!'}`}</div>
+    <div class="co-cheer">${cheer}</div>${recTxt}
+    ${next ? `<div class="co-sub">До наступної зірки: ще ${next} ${plural(next, 'поле', 'поля', 'полів')}</div>` : ''}
+    ${C.bestStreak >= 3 ? `<div class="co-sub">Найдовша серія: ${C.bestStreak} поспіль</div>` : ''}
+    <div class="co-btns"><button class="btn" data-co="exit">Вийти</button><button class="btn pri" data-co="again">${icon('restart')}Ще раз</button></div></div>`;
+  $('coOver').hidden = false;
+  if (stars >= 2 || rec) confetti($('coOver'));
+  Sound.play(stars || rec ? 'win' : 'end');
+  setMsg(C.mode === 'time' ? `Час вийшов! Знайдено ${C.score} ${plural(C.score, 'поле', 'поля', 'полів')}.` : `Усі ${CO_CALM} полів знайдено!`);
+}
+function confetti(box){
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const cols = ['#f5b52e', '#2f6fd0', '#2fa05a', '#e2553f', '#a05ee0', '#ffd45c'];
+  for (let i = 0; i < 40; i++){
+    const el = document.createElement('i'); el.className = 'cfx';
+    el.style.cssText = `--x:${Math.round(Math.random() * box.clientWidth)}px;--dx:${Math.round((Math.random() - .5) * 120)}px;--r:${Math.round((Math.random() - .5) * 900)}deg;`
+      + `--d:${(1.6 + Math.random() * 1.4).toFixed(2)}s;--w:${(Math.random() * .5).toFixed(2)}s;background:${cols[i % cols.length]}`;
+    box.appendChild(el);
+  }
+}
+function coordBoard(){
+  if (!sqEls || sqFlip !== S.flip) buildSquares();
+  const C = S.co, mark = {}, add = (n, c) => { mark[n] = mark[n] ? mark[n] + ' ' + c : c; };
+  if (C.live && C.hl >= 1) for (let r = 1; r <= 8; r++) add(C.target[0] + r, 'cofile');
+  if (C.live && C.hl >= 2) add(C.target, 'hint');
+  if (S.flash) add(S.flash.sq, S.flash.cls);
+  for (const q of sqEls){ const c = mark[q.n] ? q.base + ' ' + mark[q.n] : q.base; if (q.el.className !== c) q.el.className = c; }
+  $('board').classList.add('train'); $('board').classList.toggle('nocoords', !C.labels);
+  renderPieces(C.pieces ? parseFen(START_FEN.split(' ')[0]) : {});
+}
+
 /* ---------- events ---------- */
 $('tabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (!b) return; const i = +b.dataset.i;
   if (i !== S.op) selectLine(i, (S.lastLn || {})[i] || 0); });
@@ -1467,6 +1665,7 @@ $('mode').addEventListener('click', e => { const b = e.target.closest('button');
   const prevMode = S.mode, L0 = line();
   if (prevMode === 'play'){ leavePlay(); S.ply = 0; }
   if (prevMode === 'puz'){ leavePuz(); S.ply = 0; }
+  if (prevMode === 'coord'){ leaveCoord(); S.ply = 0; S.flip = L0.side === 'b'; }
   const entry = prevMode === 'mg' ? (L0.mg && !L0.mg.custom ? L0.san.length + S.ply : L0.san.length) : prevMode === 'an' ? 0 : S.ply;
   if (prevMode === 'an' && b.dataset.m !== 'an'){ let x = anNode(); while (!x.main) x = S.an.nodes[x.p]; S.ply = Math.min(x.d, L0.san.length); }
   if (prevMode === 'an' && b.dataset.m !== 'an') Eng.clear();
@@ -1525,7 +1724,7 @@ const Drag = (() => {
     else if (pieces[x.from] && pieces[x.from].el === x.el){ x.el.style.setProperty('--dur', '.22s'); place(x.el, x.from); }   // not moved: glide back
   }
   board().addEventListener('pointerdown', e => {
-    if (e.button !== 0 || S.mode === 'view' || d || e.target.closest('.promo')) return;
+    if (e.button !== 0 || S.mode === 'view' || S.mode === 'coord' || d || e.target.closest('.promo')) return;
     const sq = sqAt(e.clientX, e.clientY); if (!sq || !pieces[sq]) return;
     d = { id: e.pointerId, from: sq, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, lifted: false, over: null, raf: 0 };
   });
