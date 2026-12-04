@@ -25,6 +25,9 @@
     <symbol id="i-puzzle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3.5a2.5 2.5 0 1 1 5 0H16v3.5a2.5 2.5 0 1 1 0 5V20H4v-3.5a2.5 2.5 0 1 0 0-5z"/></symbol>
     <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></symbol>
     <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h9M19 6h1M4 12h3M13 12h7M4 18h11M21 18h-1"/><circle cx="16" cy="6" r="2.4"/><circle cx="10" cy="12" r="2.4"/><circle cx="17.6" cy="18" r="2.4"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5a8 8 0 0 1-11.7 7.1L3.5 20l1.4-4.6a8 8 0 1 1 15.6-3.9z"/><path d="M12 7.6l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9z" fill="currentColor" stroke-width="1.2"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.5M16.5 6.5l2.5 2.5M14 9l2 2"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
     <symbol id="i-chev-l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></symbol>
     <symbol id="i-chev-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></symbol>
@@ -154,6 +157,7 @@
 <!-- @@COACH@@ -->
         </div>
         <div class="msg" id="msg" aria-live="polite"></div>
+        <button class="askbtn" id="bChat" title="Спитати Claude про цю позицію"><svg class="ic"><use href="#i-chat"/></svg><span>Спитати</span></button>
       </div>
       <div class="mstrip" id="mstrip" hidden></div>
       <div class="eng" id="engBox" hidden>
@@ -179,7 +183,7 @@
     </section>
   </div>
 
-  <footer class="foot">Підкреслені ходи мають коментар. У тренуванні торкнись фігури, потім поля. Прогрес зберігається лише в цьому браузері.<br>Оцінка позицій: Stockfish 19 lite (stockfish.js, © Chess.com і автори Stockfish, нейромережа Chris Bao, ліцензія GPL v3, github.com/nmrugg/stockfish.js); запасний рушій — Stockfish 10. Правила ходів: chess.js (BSD). Фігури: набір cburnett. Задачі: база Lichess (lichess.org, CC0). Етюди: збірка Яна Тіммана «100 етюдів, які треба знати» з Lichess-досліджень dbali, коментарі перекладено українською. Звук ходів: запис JJTaynos (freesound.org, CC0).</footer>
+  <footer class="foot">Підкреслені ходи мають коментар. У тренуванні торкнись фігури, потім поля. Прогрес зберігається лише в цьому браузері.<br>Оцінка позицій: Stockfish 19 lite (stockfish.js, © Chess.com і автори Stockfish, нейромережа Chris Bao, ліцензія GPL v3, github.com/nmrugg/stockfish.js); запасний рушій — Stockfish 10. Правила ходів: chess.js (BSD). Фігури: набір cburnett. Задачі: база Lichess (lichess.org, CC0). Етюди: збірка Яна Тіммана «100 етюдів, які треба знати» з Lichess-досліджень dbali, коментарі перекладено українською. Звук ходів: запис JJTaynos (freesound.org, CC0). Чат: Claude від Anthropic через бібліотеку @anthropic-ai/sdk (Apache 2.0), працює лише з вашим ключем API.</footer>
 </div>
 
 <div class="sheet" id="puz" aria-label="Шахові задачі">
@@ -234,6 +238,30 @@
   </div>
 </div>
 
+<div class="sheet chat" id="chat" aria-label="Чат з Claude">
+  <div class="sheet-panel">
+    <div class="sheet-grip"></div>
+    <div class="sheet-head"><h2>Спитай Claude</h2><span class="ch-hb">
+      <button class="icbtn" id="chNew" title="Нова розмова" aria-label="Нова розмова"><svg class="ic"><use href="#i-restart"/></svg></button>
+      <button class="icbtn" id="chKeyBtn" title="Ключ API і налаштування чату" aria-label="Ключ API"><svg class="ic"><use href="#i-key"/></svg></button>
+      <button class="icbtn" data-close="chat" aria-label="Закрити"><svg class="ic"><use href="#i-x"/></svg></button></span></div>
+    <div class="ch-pos" id="chPos"></div>
+    <div class="ch-log" id="chLog" aria-live="polite"></div>
+    <div class="ch-quick" id="chQuick"></div>
+    <form class="ch-form" id="chForm"><textarea id="chIn" rows="1" maxlength="1500" placeholder="Запитай про цю позицію…" enterkeyhint="send" aria-label="Твоє запитання"></textarea><button class="btn pri" id="chSend" aria-label="Надіслати"><svg class="ic"><use href="#i-send"/></svg></button></form>
+    <div class="ch-setup" id="chSetup" hidden>
+      <p>Claude — штучний інтелект від Anthropic. Він бачить позицію на дошці, ходи й оцінку Stockfish і пояснює їх простими словами. У задачах, етюдах і тренуванні він спершу підказує, а не називає відповідь.</p>
+      <h4>Ключ Claude API</h4>
+      <ol class="ch-steps"><li>Дорослий заходить на <b>console.anthropic.com</b> і поповнює рахунок (Billing).</li><li><b>API Keys</b> → <b>Create Key</b> → копіює ключ (він починається з <b>sk-ant-</b>).</li><li>Вставляє ключ сюди й натискає «Зберегти».</li></ol>
+      <input type="password" class="ch-key" id="chKey" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sk-ant-…" aria-label="Ключ Claude API">
+      <p class="ch-kmsg" id="chKeyMsg" role="status"></p>
+      <div class="ch-row"><button class="btn pri" id="chKeySave">Зберегти ключ</button><button class="btn dng" id="chKeyDel">Видалити ключ</button></div>
+      <p class="note">Ключ зберігається лише в цьому браузері й надсилається тільки до Anthropic разом із запитанням і позицією. Одне запитання коштує приблизно 2–4 центи з рахунку ключа. Не зберігай ключ на чужому комп'ютері.</p>
+      <div class="ch-row"><button class="btn" id="chBack"><svg class="ic"><use href="#i-chev-l"/></svg>До розмови</button><button class="btn" id="chClear">Очистити розмову</button></div>
+    </div>
+  </div>
+</div>
+
 <div class="sheet" id="settings" aria-label="Вигляд">
   <div class="sheet-panel">
     <div class="sheet-grip"></div>
@@ -251,6 +279,7 @@
 <script type="text/plain" id="sfwasm">/* @@SF19@@ */</script>
 <script type="text/plain" id="sfsrc">/* @@SF10@@ */</script>
 <script type="application/json" id="pieceSets">/* @@PIECESETS@@ */</script>
+<script type="text/plain" id="anthSdk">/* @@ANTHROPIC@@ */</script>
 <script>
 /* @@CHESSJS@@ */
 </script>

@@ -27,7 +27,7 @@ python3 scripts/build.py --page   # лише перезібрати сторін
 `dist/` і `build/` генеруються — **не редагуй їх вручну** і не коміть (є в `.gitignore`).
 `src/index.html` містить плейсхолдери, які підставляє `scripts/build.py`:
 `<!-- @@ICONS@@ -->`, `<!-- @@COACH@@ -->`, `/* @@STYLES@@ */`, `/* @@SF19@@ */`, `/* @@SF10@@ */`, `/* @@PIECESETS@@ */`, `/* @@CHESSJS@@ */`,
-`/* @@APP@@ */`, `/* @@PIECES@@ */`; у `src/app.js` — `/* @@DATA@@ */` і `/* @@SOUNDS@@ */null`.
+`/* @@ANTHROPIC@@ */`, `/* @@APP@@ */`, `/* @@PIECES@@ */`; у `src/app.js` — `/* @@DATA@@ */` і `/* @@SOUNDS@@ */null`.
 
 ## Структура
 
@@ -46,7 +46,7 @@ python3 scripts/build.py --page   # лише перезібрати сторін
 | `scripts/import_studies.py` | вручну, з мережею: оновити `timman.pgn` з Lichess API (збірка сайту мережі не потребує) |
 | `scripts/build_data.py` | перевіряє кожен хід через python-chess і пише `build/data.json` |
 | `scripts/build_pieces.py` + `piece_art.py` | фігури: класичні → `build/pieces.css`, тематичні (сирі SVG) → `build/pieces.json` |
-| `vendor/` | chess.js 0.10.3, Stockfish 19 lite (wasm), Stockfish 10 (asm.js, запасний) |
+| `vendor/` | chess.js 0.10.3, Stockfish 19 lite (wasm), Stockfish 10 (asm.js, запасний), `anthropic-sdk.js` — @anthropic-ai/sdk для браузера (оновлює `scripts/vendor_anthropic.sh`, потрібні npm і мережа) |
 | `tests/` | браузерні тести Playwright; `tests/run_all.sh` запускає все |
 | `tools/` | перевірка контенту локальним Stockfish (`apt install stockfish`) |
 
@@ -124,6 +124,20 @@ python3 scripts/build.py --page   # лише перезібрати сторін
   Помилка називає натиснуте поле (`coPop`) і пояснює, як знайти потрібне (`coWhy`: рахуємо зліва й знизу з боку гравця).
   Звуки `ok` і `go` — синтезовані. Таймери `S.coT/S.coCd` зупиняє `leaveCoord()` — викликай його при переході в інший режим
   (уже є в `selectLine`, перемикачі режимів, `startPlay`, `enterPuzMode`). Рекорди — `openingTrainerCoords`.
+- **Чат із Claude** — `Chat` (кінець `app.js`): кнопка `#bChat` «Спитати» в `.talk` біля `#msg` (у «Знайди поле» схована) →
+  шторка `#chat`; на ширині ≥900 px (`DOCK`) це бічна панель без затемнення: дошка лишається робочою, `modalOpen()` не
+  блокує сторінку й стрілки. Офіційна бібліотека `@anthropic-ai/sdk` лежить текстом у `#anthSdk` і запускається лише при
+  першому запитанні (`Chat.sdk()` → `window.AnthropicSDK`). Запит: `client.beta.messages.stream`, модель `CHAT_MODEL`
+  (`claude-opus-5-5`), `output_config.effort: 'medium'`, без `thinking` (у цієї моделі думання завжди ввімкнене),
+  `cache_control` на верхньому рівні, `fallbacks: 'default'` з бетою `server-side-fallback-2026-07-01`, системний промпт
+  `CHAT_SYSTEM`. До кожного запитання — перший текстовий блок `<позиція>` (`Chat.where()` → `context()`): режим, лінія,
+  ходи, FEN, фігури, можливі ходи, оцінка `Eng` (`engWait` чекає до 2,5 с) і «Секрет» — правильний хід, коли учень розв'язує
+  (тренування, мітельшпіль, задача, етюд), щоб Claude підказував, а не розкривав. Історія `hist` — повні `content` відповідей
+  (з блоками думання), лише дописується; невдале чи відхилене (`stop_reason: 'refusal'`) запитання з неї прибирається.
+  Помилки — за класами SDK (`AuthenticationError` відкриває ключ, `APIConnectionError` — «Спитати ще раз»). Відповідь —
+  безпечний markdown `md()`, ходи SAN стають фігурками (`moves()`). `render()` викликає `Chat.sync()` (рядок «Claude бачить»
+  з мініатюрою й швидкі запитання). Ключ і розмова — `openingTrainerChat` (`key`, `hist`, `view`). У тестах API підмінено
+  (`tests/test_chat.py`, SSE-відповідь), ключ і інтернет не потрібні.
 - **Перетворення пішака** — `askPromotion(sq, color)` показує над полем чотири фігури (ферзь, кінь, тура, слон) і
   повертає `'q'|'n'|'r'|'b'` або `null` (тап повз фігури чи Escape — хід скасовано). Використовується в аналізі, грі з
   комп'ютером і задачах (у задачі вибрана фігура має збігтися з розв'язком; мат зараховується будь-який). У тренуванні
@@ -156,7 +170,7 @@ python3 scripts/build.py --page   # лише перезібрати сторін
   двічі: `@media (prefers-color-scheme:dark){:root:not([data-theme=light])…}` і `:root[data-theme=dark]` — міняй обидва.
 - localStorage (усе в try/catch): `openingTrainer` — прогрес, `openingTrainerStyle` — тема/дошка/тренер/рушій,
   `openingTrainerAn` — варіанти аналізу по лініях, `openingTrainerPlay` — гра з комп'ютером, `openingTrainerPuzzles` — статистика задач і вибрані налаштування,
-  `openingTrainerCoords` — «Знайди поле»: налаштування й рекорди. Ключі не перейменовуй — у користувачів збережений прогрес.
+  `openingTrainerCoords` — «Знайди поле»: налаштування й рекорди, `openingTrainerChat` — ключ Claude API і розмова. Ключі не перейменовуй — у користувачів збережений прогрес.
 
 ## Як додати контент
 
@@ -190,7 +204,7 @@ PGN іспанські: `build_data.py` бере переклад з `UA` у `da
    задачі (`test_puzzles.py` — Lichess підмінено збереженими задачами з `tests/fixtures/`, інтернет не потрібен),
    перетворення пішака (`test_promotion.py`), перетягування фігур (`test_drag.py`), звук і фігурки (`test_sound_fig.py`),
    годинник і режим гри (`test_game_mode.py`), запис ходів стовпчиком (`test_moves.py`), «Знайди поле» (`test_coords.py`),
-   етюди (`test_studies.py`; `test_training.py` розв'язує вибірку етюдів `STUDY_SAMPLE`); після змін у `src/` — обов'язково.
+   етюди (`test_studies.py`; `test_training.py` розв'язує вибірку етюдів `STUDY_SAMPLE`), чат із Claude (`test_chat.py`); після змін у `src/` — обов'язково.
 
 ## Публікація
 
@@ -213,8 +227,9 @@ PGN іспанські: `build_data.py` бере переклад з `UA` у `da
 ## Обмеження
 
 - Сторінка має лишатися одним файлом (її також публікують як артефакт і на GitHub Pages): без зовнішніх
-  запитів, усе вбудоване. **Єдиний виняток — задачі з Lichess** (на прохання автора): решта додатка працює офлайн,
-  а задачі без інтернету показують повідомлення. Нових зовнішніх запитів без потреби не додавай. Нові бібліотеки — у `vendor/` і через плейсхолдер у `build.py`.
+  запитів, усе вбудоване. **Винятки — задачі з Lichess і чат із Claude** (на прохання автора; чат звертається до
+  api.anthropic.com лише коли учень сам питає, з його ключем): решта додатка працює офлайн, а задачі й чат без інтернету
+  показують повідомлення. Нових зовнішніх запитів без потреби не додавай. Нові бібліотеки — у `vendor/` і через плейсхолдер у `build.py`.
 - `build.py` патчить завантажувач Stockfish 19 (хук `instantiateWasm`): wasm вбудований стиснутим (gzip+base64,
   2,4 → 1,6 МБ) і розпаковується у воркері через `DecompressionStream`; де його немає — вмикається Stockfish 10
   (його навмисно не стискаємо — він саме для старих браузерів). `test_ui.py` перевіряє, що стартує саме Stockfish 19.
