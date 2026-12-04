@@ -1,0 +1,1786 @@
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 12- Herman Mattison 1914 - Juegan blancas y ganan"]
+[Date "2024.11.26"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 12- Herman Mattison 1914 - Juegan blancas y ganan"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/1WAyx2wk"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "8/k7/4P3/4K3/5B2/P7/8/r7 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2024.11.26"]
+[UTCTime "15:38:18"]
+[Orientation "white"]
+
+1. Be3+ Kb7 2. e7 Rxa3 3. Ba7!! (3. Bd4) 3... Ra1 (3... Kxa7 4. Kd4 (4. Ke4) (4. Kf4 Ra4+ 5. Kf5 Ra5+ 6. Kf6 Ra6+ 7. Kf7) 4... Ra4+ 5. Kd5 Ra5+ 6. Kd6 Ra6+ 7. Kd7) 4. Kf4! Rf1+ 5. Bf2! Rxf2+ 6. Ke3 Rf1 7. Ke2 *
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 13- Sergey Kaminer 1925-Juegan blancas y ganan"]
+[Date "2024.11.26"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 13- Sergey Kaminer 1925-Juegan blancas y ganan"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/jQ5W0NOY"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "8/7p/1P5K/8/1N6/4k3/6P1/5r2 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2024.11.26"]
+[UTCTime "15:45:24"]
+[Orientation "white"]
+
+1. b7 Rf8 2. Nc6 Kf4 3. g4! (3. Kg7? Re8 4. Kf7 { [%csl Ga8,Gb8,Gc8,Gd8,Ge8,Gf8,Gg8] } (4. g4 h6 5. Kf7 Rh8 6. Kg7 Re8 7. Kf7 Rh8 8. Ke7 Rh7+) 4... Rh8 5. Ke7 Rg8 6. Nd8 Rg7+ 7. Nf7 Rg8 8. Nd6 Rb8) 3... Kxg4 (3... Rg8 4. g5) (3... Rf6+ 4. Kh5 Rf8 5. b8=Q+) 4. Kg7 Re8 5. Kf7 Rh8 6. Ke7! Rg8 (6... h5 7. Nd8 Rh7+ 8. Nf7) 7. Nd8 Rg7+ 8. Nf7 Rg8 9. Nh6+ *
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 14- Mark Liburkin 1939- Juegan blancas y ganan"]
+[Date "2024.11.28"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 14- Mark Liburkin 1939- Juegan blancas y ganan"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/pwdcbeSa"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "8/3N4/4P2k/6r1/8/8/3Kp3/8 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2024.11.28"]
+[UTCTime "16:05:47"]
+[Orientation "white"]
+
+1. e7 Rg1! { [%csl Gh6] } (1... Rg8 2. Nf8 e1=Q+ 3. Kxe1 Rg5 4. Ng6) 2. Kxe2 Rg8 3. Nf8 Rg5 4. Ng6!! *
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 15- Paul Heuäker 1930- Juegan blancas y ganan"]
+[Date "2024.11.28"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 15- Paul Heuäker 1930- Juegan blancas y ganan"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/YCTZvfIN"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "1B6/8/7P/4p3/3b3k/8/8/2K5 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2024.11.28"]
+[UTCTime "16:20:15"]
+[Orientation "white"]
+
+1. Ba7 Ba1 2. Kb1 Bc3 3. Kc2 Ba1 4. Bd4!! Bxd4 5. Kd3 Ba1 6. Ke4 *
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 16- Alexey Troitzky 1895- Juegan blancas y entablan"]
+[Date "2024.12.03"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 16- Alexey Troitzky 1895- Juegan blancas y entablan"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/6A6fEnT6"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "5k2/8/8/3R4/7K/8/3b2pP/8 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2024.12.03"]
+[UTCTime "17:09:19"]
+[Orientation "white"]
+
+1. Rf5+ (1. Rg5) 1... Ke7 (1... Kg7 2. Kh3 (2. Rf3 Be1+ 3. Kh3 g1=Q 4. Rf7+ { y el blanco tiene una Torre rabiosa: tablas }) 2... g1=Q 3. Rg5+ $10) 2. Re5+ Kf6 { Parece que el blanco no ha conseguido nada con los jaques, pero ahora tiene un escape milagroso } 3. Re1 Bxe1+ 4. Kh3 g1=N+ (4... g1=Q { es ahogado }) 5. Kg2 Ne2 6. Kf1 $10 *
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 17-Leonid Kubbel1907-Blancas juegan y entablan"]
+[Date "2024.12.03"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 17-Leonid Kubbel1907-Blancas juegan y entablan"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/gcu1yCmc"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "6R1/6K1/8/5b2/N7/8/5p2/1k6 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2024.12.03"]
+[UTCTime "17:17:00"]
+[Orientation "white"]
+
+1. Nc3+ Kc2 { La única casilla para el Rey } (1... Kc1 2. Ne2+ Kd2 3. Ng3 $10) 2. Nd1! (2. Nd5 Kd2 $19) 2... Kxd1 3. Kh8! Kc1 (3... f1=Q 4. Rg1 $10) 4. Rg2! (4. Rg3 Be4 5. Rg4 (5. Rg2 Bxg2) 5... Bf3) 4... f1=Q 5. Rg1 $10 *
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 18- Herman Mattison 1924- Juegan blancas y hacen tablas"]
+[Date "2024.12.05"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 18- Herman Mattison 1924- Juegan blancas y hacen tablas"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/dMhz2RVj"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "N2k4/p7/8/8/8/8/P2K1b2/8 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2024.12.05"]
+[UTCTime "15:57:12"]
+[Orientation "white"]
+
+1. a4 (1. Ke2 Bg1 2. a4 Kc8 3. a5 Kb7 4. Nb6 Bxb6 5. axb6 axb6 6. Kd3 Ka6 7. Kc4 Ka5) 1... a5 (1... Kc8 2. a5 Kb7 3. Nb6 Bxb6 4. axb6 axb6 5. Kc3) 2. Ke2! (2. Kd3 Kd7 3. Kc4 Kc6 4. Nc7 Kxc7 5. Kb5 Be1) 2... Bg1 3. Kd3 Kd7 4. Kc4 Kc6 5. Nc7! Kxc7 6. Kb5 Bb6 7. Ka6 Kc6 { [%csl Ga7] } *
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 19- Vicente Carvajal 1889- Blancas juegan y ganan"]
+[Date "2024.12.05"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 19- Vicente Carvajal 1889- Blancas juegan y ganan"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/fsHuTRVz"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "8/8/N7/1p6/8/P7/8/k1K5 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2024.12.05"]
+[UTCTime "16:07:15"]
+[Orientation "white"]
+
+1. a4! (1. Nc7 Ka2 2. Nxb5 Kb3 { [%cal Gb3a4] }) 1... bxa4 2. Nb4 a3 3. Nc2+ Ka2 4. Nd4 Ka1 5. Kc2 Ka2 6. Ne2 Ka1 7. Nc1 a2 8. Nb3# *
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 20- Alexey Troitzky 1895 - Juegan blancas y ganan"]
+[Date "2024.12.06"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 20- Alexey Troitzky 1895 - Juegan blancas y ganan"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/SfsiSwQp"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "5k2/4p2p/6P1/3K4/8/4B3/8/8 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2024.12.06"]
+[UTCTime "22:35:33"]
+[Orientation "white"]
+
+1. Bh6+ Kg8 2. g7 Kf7 (2... e6+ { [%csl Ge6] } 3. Kd6 (3. Ke5 Kf7) 3... e5 (3... Kf7 4. Ke5 $22) 4. Ke7 (4. Ke6 e4 5. Kf6) 4... e4 5. Kf6) (2... e5 3. Ke6 e4 4. Kf6) 3. g8=Q+! (3. Ke5? e6 $22 $10 4. Kd6 e5) (3. Kc6 Kg8 4. Kd7 Kf7 5. Kd8 e5) 3... Kxg8 4. Ke6 Kh8 5. Kf7 e5 6. Bg7# *
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 21-Herman Mattison 1929 - Juegan blancas y ganan"]
+[Date "2024.12.06"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 21-Herman Mattison 1929 - Juegan blancas y ganan"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/avnbzQ90"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "8/6p1/6pp/8/k4P2/6K1/6PP/8 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2024.12.06"]
+[UTCTime "22:41:27"]
+[Orientation "white"]
+
+{ [%csl Gf3] } 1. f5! (1. Kf3 Kb5 2. Ke4 Kc6 3. Ke5 (3. f5 Kd6 4. fxg6 Ke6 5. h4 h5 (5... Kf6 6. h5 Kg5 7. Ke5 Kxh5 8. Kf5 Kh4 9. Ke6 Kg3 10. Kf7 Kxg2 11. Kxg7 h5 12. Kf7 h4 13. g7 h3 14. g8=Q+) 6. Kf4 Kf6) 3... Kd7 4. f5 Ke8 (4... gxf5?? 5. Kxf5 Ke7 6. Kg6 Kf8 7. Kh7 Kf7 8. g4! (8. h4? h5 $10 9. g3 g6 10. Kh6 Kf6 11. Kh7 Kf7 12. Kh8 g5) 8... Kf6 (8... Kf8 9. h4! (9. Kh8? g5! 10. Kh7 h5 $10) 9... Kf7 10. g5 hxg5 (10... h5 11. Kh8 Kg6 12. Kg8) 11. hxg5 $18) 9. h4 g5 10. h5 Ke5 11. Kxh6 Kf6 12. Kh7 Kf7 13. h6 $18) 5. f6 (5. fxg6 Ke7 6. g4 Kd7 7. h4 Ke7 8. h5 Kd7 9. g5 Ke7 10. Kf5 hxg5 11. Kxg5 Kf8 12. h6 Kg8) 5... Kf7 6. fxg7 Kxg7 7. g4 Kf7 8. h4 Ke7 9. g5 h5 $10 (9... hxg5?? 10. hxg5 $18)) (1. Kg4 Kb5 2. f5 Kc6 3. fxg6 Kd6 4. Kf5 Ke7 5. g4 Kd7 6. h4 Ke7 7. h5 (7. g5 hxg5 8. Kxg5 Ke8 9. Kf5 Kd7 10. h5 Ke8 11. Ke6 Kf8 $10) 7... Kd7 8. g5 Ke7 (8... hxg5 9. h6) 9. gxh6 gxh6 10. Ke5 (10. g7) 10... Kf8 11. Kf6 Kg8 12. g7 Kh7 $10) 1... Kb5 2. Kf4 Kc6 3. Ke5 Kd7 4. f6 Ke8 5. fxg7 Kf7 6. g8=Q+ (6. g4 g5 7. Kf5 (7. Kd6 Kxg7 8. Ke6 h5 9. Kf5 hxg4 10. Kxg5 Kf7)) 6... Kxg8 7. Kf6 Kh7 8. g4! (8. h4? h5 $10) 8... g5 9. Kf7 h5 10. h4! (10. h3 hxg4 11. hxg4 Kh8) 10... Kh6 11. Kf6 gxh4 12. g5+ Kh7 13. Kf7 { 1-0 } 13... h3 14. g6+ Kh6 15. g7 h2 16. g8=Q h1=Q 17. Qg6# *
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 22- Alexey Troitzky 1913-Juegan blancas y ganan"]
+[Date "2024.12.11"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 22- Alexey Troitzky 1913-Juegan blancas y ganan"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/rqI4Uaxi"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "8/2pp1ppp/8/1pPP1PPk/8/8/PP4K1/8 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2024.12.11"]
+[UTCTime "23:19:47"]
+[Orientation "white"]
+
+1. g6! (1. f6? g6! $18 (1... gxf6 2. a3 { [%csl Gh5] } 2... Kxg5 3. b3 Kf5 4. a4 bxa4 5. bxa4 Ke5 6. d6 cxd6 7. c6 dxc6 8. a5 $18) 2. a3 Kxg5 3. b3 Kxf6 4. a4 bxa4 5. bxa4 Ke7) 1... fxg6 (1... hxg6 2. f6) 2. f6 gxf6 3. a3! Kg5 4. b3 Kf5 5. a4 bxa4 6. bxa4 Ke5 7. d6! (7. c6?? d6! $19) 7... cxd6 8. c6! dxc6 9. a5 $18 *
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 23-Mikhall Zinar-1983- Juegan las blancas y entablan"]
+[Date "2024.12.14"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 23-Mikhall Zinar-1983- Juegan las blancas y entablan"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/nMUGPN2O"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "2K5/8/2p5/5kP1/3p4/8/3P4/8 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2024.12.14"]
+[UTCTime "22:39:58"]
+[Orientation "white"]
+
+1. Kb7! (1. Kd7 c5 2. d3 c4 3. dxc4 d3 4. c5 d2 5. c6 d1=Q+) (1. g6 Kxg6 2. Kb7 c5 3. d3 c4 (3... Kf5 4. Kb6 c4 5. dxc4 d3 6. c5 d2 7. c6 d1=Q 8. c7 Qd7 9. Kb7 Ke6 10. Kb8 Qb5+ 11. Ka7 (11. Kc8 Kd6) 11... Kd7) 4. dxc4 d3 5. c5 d2 6. c6 d1=Q 7. c7) (1. d3 c5 2. g6 Kxg6 3. Kb7 Kf5 4. Kb6 c4 5. dxc4 d3 6. c5 d2 7. c6 d1=Q 8. c7 Qd7 9. Kb7 Ke6) 1... c5 2. d3 $7 Kg6! (2... c4 3. dxc4 d3 4. g6! Kxg6 5. c5 d2 6. c6 d1=Q 7. c7 $10) (2... Kxg5 3. Kb6 c4 4. dxc4 d3 5. c5 d2 6. c6 d1=Q 7. c7) 3. Ka7! (3. Kb6? c4 4. dxc4 d3 5. c5 d2 6. c6 d1=Q 7. c7 Qd7 8. Kb7 Kf5! $18 9. g6 Ke6 10. g7 Qxg7 11. Kb8 (11. Ka8 Qd7) 11... Qb2+ 12. Ka8 Kd7) (3. Ka6 c4 4. dxc4 d3 5. c5 d2 6. c6 d1=Q 7. c7 Qd7 8. Kb7 Kf5 9. Kb8 (9. g6 Ke6 10. g7 Qxg7 11. Kb8 Qb2+ 12. Ka7 Kd7) 9... Qb5+ 10. Ka7 Qc6 11. Kb8 Qb6+ 12. Ka8 Qxc7) (3. Kb8 Kxg5 4. Kb7 Kf4 5. Kc6 Ke3) 3... Kf7 (3... Kxg5 4. Kb6 c4 (4... Kf4 5. Kxc5 Ke3 6. Kc4) 5. dxc4 d3 6. c5 d2 7. c6 d1=Q 8. c7 Qd7 9. Kb7 $10 Kf6 10. Kb8 { [%csl Ge6,Ge5,Gd5,Ge7,Gd6,Gc5] } 10... Ke7) (3... c4 4. dxc4 d3 5. c5 d2 6. c6 d1=Q 7. c7 Qd7 8. Kb8 Qb5+ 9. Ka7 (9. Ka8 Qc6+ 10. Kb8 Qb6+ 11. Ka8) 9... Qc6 10. Kb8 Qb6+ 11. Ka8 $10) 4. g6+! Kg8 5. g7 Kxg7 6. Kb6 (6. Ka6 $10) 6... c4 7. dxc4 d3 8. c5 d2 9. c6 d1=Q 10. c7 Qd7 11. Kb7 Kf6 12. Kb8 $13 *
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 24- David Joseph 1921-Juegan blancas y ganan"]
+[Date "2024.12.14"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 24- David Joseph 1921-Juegan blancas y ganan"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/y5rFpeQE"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "3K4/kp6/p7/1P6/8/8/7P/8 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2024.12.14"]
+[UTCTime "23:06:37"]
+[Orientation "white"]
+
+1. b6+! (1. bxa6? b5 $19) (1. h4 axb5) 1... Kb8! 2. h4 a5 3. h5 a4 4. h6 a3 5. h7 a2 6. h8=Q a1=Q { [%csl Gh8,Gg8,Gf8,Ge8] } 7. Qg8! (7. Qf8? Qa3 8. Qe8 (8. Qg8 Qd6+) (8. Qf4+ Ka8) 8... Qd6+ $10) (7. Qe8 Qg7 $10) (7. Qg7) 7... Qa2 8. Qe8 (8. Qg3+ Ka8) (8. Qg5 Qf7 (8... Qa5) 9. Qe5+ Ka8 10. Qa5+) 8... Qa4 9. Qe5+ Ka8 10. Qh8 *
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 25- Emanuel Lasker 1890- Juegan blancas y ganan"]
+[Date "2024.12.19"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 25- Emanuel Lasker 1890- Juegan blancas y ganan"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/krm09cQq"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "K7/2P4R/k7/8/8/8/2r4p/8 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2024.12.19"]
+[UTCTime "12:52:55"]
+[Orientation "white"]
+
+1. Rh6+ Ka5 2. Kb7 Rb2+ 3. Ka7 Rc2 4. Rh5+ Ka4 5. Kb6 (5. Kb7) 5... Rb2+ 6. Ka6 Rc2 7. Rh4+ Ka3 8. Kb6 Rb2+ 9. Ka5 Rc2 10. Rh3+ Ka2 11. Rxh2 Rxh2 12. c8=Q { Esta colaboración de las piezas blancas es conocida como "Maniobra de Lasker" } *
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 26- David Gurgenidze 1981 - Juegan blancas y ganan"]
+[Date "2024.12.19"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 26- David Gurgenidze 1981 - Juegan blancas y ganan"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/c5gMHkuD"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "7r/2R5/6P1/8/8/8/K7/6k1 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2024.12.19"]
+[UTCTime "13:54:32"]
+[Orientation "white"]
+
+{ [%cal Ba2b3,Bg6g7] } 1. g7 { [%cal Ga2f7] } (1. Kb3 Rh5 (1... Rh6) (1... Rh4 2. Kc3 (2. Rc4 { [%csl Gh4] } 2... Rh8 3. g7 Rg8 4. Rc7 Kg2 5. Kc4 Kg3 6. Kd5 Kg4 7. Ke6 Kg5 8. Kf7) 2... Kg2 3. Kd3 Rg4 4. g7 Kg3 5. Ke3 Kh4 (5... Rg6 6. Ke4 Kg4 7. Ke5 (7. Rc1)) 6. Kf3 Kh5 (6... Rg6 7. Kf4 Kh5 8. Kf5 Rg1 9. g8=Q) (6... Rg1 7. Kf4 Kh5 8. Kf5 Kh6 9. Kf6 Rf1+ 10. Ke6 Kh7) (6... Rg3+ 7. Kf4 { [%cal Gg7g8,Gc7h7] } 7... Rg4+ 8. Kf5 Kh5 9. g8=Q) 7. Rc5+ Kh4 8. Rc7 (8. Rc4) 8... Kh5 (8... Rg6 9. Kf4 Kh5 10. Kf5 Kh6 11. Rc6) 9. Rd7 Rg6 (9... Rg1 10. Kf4 Kh6)) 2. g7 (2. Rf7 Rg5 3. g7 Kh2) (2. Kc4 Kg2 3. g7 Rg5 4. Kd4 Kg3 5. Ke4 Kg4 6. Ke3 Kg3) 2... Rg5 3. Kc4 Kg2 { [%csl Gc4] } 4. Kd4 Kg3 $10 5. Ke4 Kg4 6. Ra7 Kh5 (6... Kg3) 7. Ra5) 1... Rb8 2. Rb7! { Con este elegante movimiento de Torre, el blanco conquista la columna b } 2... Rc8 3. Kb3 Kg2 4. Rc7 { El mismo patrón que hace 2 jugadas: el blanco conquista la columna c } 4... Rd8 5. Kc4 Kg3 6. Rd7! { Por tercera vez, una columna se hace asequible al Rey blanco } 6... Re8 7. Kd5 Kg4 8. Re7! { Este método de el Rey y la Torre moviendo uno detrás de otro se conoce como "maniobra sistemática" } 8... Rg8 9. Ke6 { El blanco alcanza la vital columna e } 9... Kg5 10. Kf7 { Completando la maniobra en diagonal del Rey blanco. Las blancas ganan. } *
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 27 - Rinaldo Bianchetti 1924- Juegan blancas y ganan"]
+[Date "2024.12.22"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 27 - Rinaldo Bianchetti 1924- Juegan blancas y ganan"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/u3dtA9qy"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "7k/8/5r2/8/8/2R5/8/K1B5 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2024.12.22"]
+[UTCTime "15:47:30"]
+[Orientation "white"]
+
+1. Bb2 Rh6 (1... Rf8 2. Rc7+ Kg8 3. Rg7+ Kh8 4. Ka2) (1... Kg8 2. Rg3+) (1... Kh7 2. Rc7+) (1... Rg6 2. Rc8+ Kh7 3. Rh8#) (1... Rf7 2. Rh3+ Kg8 3. Rh8#) 2. Rg3+ Kh7 3. Rg7+ Kh8 4. Kb1 Rh1+ 5. Rg1+ *
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 28- Vitaly Halberstadt 1950- Las blancas entablan"]
+[Date "2024.12.31"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 28- Vitaly Halberstadt 1950- Las blancas entablan"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/7BnKlFEl"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "8/k7/8/B1R5/8/1q6/8/7K w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2024.12.31"]
+[UTCTime "00:10:58"]
+[Orientation "white"]
+
+1. Be1! (1. Kg2 Qb2+ 2. Kh1 Qd4 3. Rc3 (3. Rc1 Qd5+) 3... Qd5+) 1... Qe3! (1... Qb1 2. Ra5+ (2. Rc7+ Kb6 3. Re7 $10) (2. Re5 Qb7+ 3. Kg1 Qg7+) 2... Kb7 3. Re5 $10 Qc1 4. Kg1) (1... Qf3+ 2. Kg1) 2. Bg3!! (2. Bf2 Qxf2 3. Ra5+ Kb7 4. Rb5+ Kc6 $19) 2... Kb6 (2... Qxc5 3. Bf2 $10) (2... Qxg3 3. Ra5+ Kb6 4. Ra6+ $10) 3. Rc2! (3. Rc8 Qxg3 4. Rc6+ Kb7 5. Rb6+ Kc8 6. Rc6+ Kd7 $19) 3... Qxg3 4. Rb2+ $10 Kc5 5. Rc2+ Kd4 6. Rd2+ Ke3 7. Rd3+ *
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 29- Stanislav Bilokon 1979- Las blancas entablan"]
+[Date "2024.12.31"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 29- Stanislav Bilokon 1979- Las blancas entablan"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/Php8lrC6"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "K7/4k3/1R6/8/8/1B1b4/6p1/8 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2024.12.31"]
+[UTCTime "01:53:02"]
+[Orientation "white"]
+
+1. Rb7+ (1. Re6+ Kd8 (1... Kd7 2. Re1 Bf1 3. Ba4+ Kd6 4. Bb5 g1=Q 5. Rxf1 Qc5 6. Ba6 Kc7 7. Rf7+ Kb6 8. Rf6+ Ka5 9. Bb7) 2. Re1 Bf1 3. Bc4 g1=Q 4. Rxf1 Qb6 5. Rf8+ Ke7 6. Rf7+ Ke8 7. Rb7 Qa5+ 8. Ra7 Qd8+ 9. Kb7 Qd7+ 10. Kb6 Qd4+ $19) 1... Kf6 (1... Kd6 2. Rg7) 2. Rf7+ Kg6 3. Rf8 Kh7 4. Rg8 Bg6 5. Bf7! g1=Q 6. Rxg6 Qf2 (6... Qc5 7. Rg8! Qc7 8. Rb8 $10) 7. Rc6! Qxf7 8. Rc7 $10 *
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 30- Richard Reti- Juegan blancas y ganan"]
+[Date "2025.01.07"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 30- Richard Reti- Juegan blancas y ganan"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/mJpnLZwY"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "8/3k4/1K6/8/4BR2/4p3/4p3/8 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.01.07"]
+[UTCTime "17:19:13"]
+[Orientation "white"]
+
+1. Bf5+ (1. Bc6+ Kd6 2. Rd4+ Ke5 3. Re4+ Kd6 4. Rxe3 e1=Q) 1... Kd8 2. Rd4+ Ke7 3. Re4+ Kd8 4. Bd7 e1=Q 5. Bb5 Qc3 6. Re8# *
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 31- Vladimir Korolkov 1951. Blancas juegan y ganan"]
+[Date "2025.01.08"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 31- Vladimir Korolkov 1951. Blancas juegan y ganan"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/6A7pD1sg"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "2b4k/8/5Pr1/5N2/8/8/8/K1B5 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.01.08"]
+[UTCTime "23:20:32"]
+[Orientation "white"]
+
+1. f7 Ra6+ { El negro tiene que dar jaque. Después de } (1... Rf6 2. Bb2 { pierde enseguida y }) (1... Rg8 { es también insuficiente en vista de } 2. fxg8=Q+ Kxg8 3. Ne7+) 2. Ba3! { El Rey blanco no tiene buenas casillas en la columna b. Si } (2. Kb2 Rf6 { Por eso entrega el Alfil, forzando a la Torre negra a pasar a la tercera fila. } (2... Ra2+)) 2... Rxa3+ 3. Kb2 { El comienzo de una larga marcha } { [%cal Ga2g8] } 3... Ra2+ { El único jaque que pone las cosas difíciles al blanco. En cambio, si } (3... Rb3+ 4. Ka2 { y el negro se encuentra sin recursos al haber bloqueado con su Torre la diagonal a2-g8. }) 4. Kc1! { El Rey blanco tiene que retroceder. Después de } (4. Kc3 Rc2+ 5. Kb4 (5. Kd4 Rd2+ 6. Ke5 Rd8 7. Kf6 Bxf5 8. Ke7 Rd7+ 9. Ke8) 5... Rb2+ 6. Kc5 Rc2+ 7. Kd6 (7. Kb6 Rb2+) 7... Rd2+ { La Torre negra está lista para detener el peón blanco. } 8. Ke7 Rd7+) 4... Ra1+ (4... Rc2+ 5. Kb1) 5. Kd2 Ra2+ 6. Ke3 { Solo ahora puede el Rey blanco avanzar a la tercera línea. } 6... Ra3+ 7. Kf4 { El blanco tiene que tener cuidado al elegir el modo de avanzar. Después de } (7. Kd4 Rd3+ { el negro se salva }) 7... Ra4+ 8. Kg5 { Parece como si los jaques del negros hubieran llegado a su fin, pero todavía tienen un recurso: } 8... Rg4+! { De nuevo el blanco no puede tomar la Torre } 9. Kh6 (9. Kf6 Rg8) 9... Rg8 { Finalmente la Torre negra ha alcanzado su primera fila. Ahora el negro parece salvado, pero el blanco tiene una combinación final: } 10. Ne7 Be6 11. fxg8=Q+ Bxg8 12. Ng6# { De nuevo este mate con el Caballo. } *
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 32- Abram Gurvich 1958- Juegan blancas y ganan"]
+[Date "2025.01.09"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 32- Abram Gurvich 1958- Juegan blancas y ganan"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/dcgckdg3"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "4n3/8/8/3p4/3P2k1/8/8/2R3K1 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.01.09"]
+[UTCTime "18:45:19"]
+[Orientation "white"]
+
+1. Kf2! (1. Rc8? Nd6!! 2. Rd8 Ne4 3. Rxd5 (3. Kf1 Kf3 4. Ke1 Ke3 5. Rxd5) 3... Kf4 4. Rd8 Ke3 5. d5 Kd4 6. d6 Kd5 7. d7 Nf6) 1... Kf4 (1... Nd6 2. Ke3 Kf5 3. Rh1 Nf7 4. Ra1 Nd6 5. Ra6 Ne4 6. Rb6 Nf6 7. Rd6 Ng4+ 8. Kd3 Nf6 9. Kc2 Kg6 10. Kb3 Kf7 11. Kb4 Ke7 12. Ra6 Ne4 13. Rh6 Kd7 14. Kb5 Kc7 15. Re6 Kd7 16. Rg6 Kc7 17. Rh6 Kd7 18. Kb6 $22) 2. Rc6 (2. Rh1? Nd6 3. Ke2 Ke4 4. Rh4+ Kf5 5. Kd3 Nf7 6. Rh5+ Ke6 7. Kc3 Nd8 8. Kb4 Kd6 9. Rh6+ Ne6) 2... Ng7 3. Ke2 Ke4 4. Rg6 Nf5 (4... Nh5 5. Rg4+ Kf5 6. Kf3 Nf6 7. Rg7 Ke6 8. Ra7 (8. Rg1 Kf5 9. Ra1 Ne4 10. Ke3 Ng5 11. Ra6 Ne6 12. Rd6 Nf4 13. Kf3 Kg5 14. Rd8) 8... Ng8 9. Kf4 Ne7 10. Ra6+ Kd7 11. Rb6 Nc6 { [%cal Gb4b5] }) 5. Rg4# *
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 33- Abram Gurvich 1959-Juegan blancas y ganan"]
+[Date "2025.01.14"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 33- Abram Gurvich 1959-Juegan blancas y ganan"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/ENPH9XgW"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "7R/K6B/8/k7/Pp6/8/r7/8 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.01.14"]
+[UTCTime "17:24:31"]
+[Orientation "white"]
+
+1. Bg8 (1. Ra8? b3 $10) 1... Rb2 (1... Rxa4 2. Rh5#) (1... Rg2 2. Bb3 Rg7+ 3. Kb8 { [%csl Gg7] } 3... Rb7+ (3... Rg5 4. Kb7 Rg7+ 5. Kc6 Rg6+ 6. Kc5 Rg5+ 7. Bd5) 4. Kc8) (1... b3 2. Bxb3 Rb2 3. Rb8) 2. Bb3!! (2. Bc4 b3 (2... Kxa4? 3. Kb6 b3 4. Kc5)) 2... Rxb3 (2... Rh2 3. Rf8! Rf2 (3... Rh7+ 4. Kb8) 4. Ra8) 3. Ra8! Kxa4 4. Kb6# *
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 34- André Chéron 1964-Juegan blancas y ganan"]
+[Date "2025.01.21"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 34- André Chéron 1964-Juegan blancas y ganan"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/biLfbhCK"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "8/7K/8/3p4/7B/4p2N/8/1k6 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.01.21"]
+[UTCTime "17:17:06"]
+[Orientation "white"]
+
+1. Nf4 (1. Kg6 d4 2. Nf4 Kc2 $10) 1... d4 2. Bf6! e2 (2... Kc2 3. Bxd4 e2 4. Bf2 Kd2 5. Ng2) 3. Nd3! (3. Nxe2 d3) 3... Kc2 4. Ne1+ Kd2 5. Bh4 d3 6. Kg6 Kc3 7. Bd8 Kd2 (7... d2 8. Ba5+) 8. Ba5+ Ke3 9. Kf5 d2 10. Bb6# *
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 35- Vasily y Mikhail Platov 1906- Juegan blancas y ganan"]
+[Date "2025.01.29"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 35- Vasily y Mikhail Platov 1906- Juegan blancas y ganan"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/7iRSs2qX"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "8/8/8/k1p4P/1p3K2/8/1n1P4/8 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.01.29"]
+[UTCTime "20:36:40"]
+[Orientation "white"]
+
+1. h6 (1. Ke4 b3 2. h6 Nc4 3. Kd3 Ne5+) 1... Nd3+ 2. Kf5 $7 (2. Ke4 Nf2+ 3. Kf3 Nh3 4. Kg4 Nf2+ 5. Kg5 Ne4+ 6. Kg6 Nxd2 7. h7 b3 (7... c4 8. h8=Q c3 9. Kf5 Ka4 10. Kf4 Kb3 11. Ke3 Nb1 12. Kd3 c2 13. Qc8 Na3 14. Kd2 Kb2 $10 15. Qh8+ Kb1 16. Qh1+)) (2. Kg5 Ne5) 2... Ne5! (2... Ka4 3. h7) 3. Kxe5 (3. h7 Nf7 4. Kf6 Nh8 5. Kg7 b3 6. Kxh8 b2 7. Kg8) 3... b3 4. h7 b2 5. h8=R! $18 (5. h8=Q b1=Q 6. Qa8+ Kb4 (6... Kb5) 7. Qb8+ Kc4 8. Qxb1 $10) *
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 36 - Vasily y Mikhail Platov 1906- Juegan blancas y ganan"]
+[Date "2025.01.30"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 36 - Vasily y Mikhail Platov 1906- Juegan blancas y ganan"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/HpZ4MIXz"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "8/8/7B/2P5/1p4p1/3k4/7K/4b3 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.01.30"]
+[UTCTime "18:44:19"]
+[Orientation "white"]
+
+1. c6 b3 2. c7 (2. Bg7 Ba5) 2... Bg3+ 3. Kxg3 b2 4. c8=B! (4. c8=Q b1=Q 5. Qf5+ Ke2 6. Qxb1 (6. Qxg4+ Ke1 (6... Kd3 7. Qf5+ Ke2 8. Qf3+) 7. Qe6+ Kd1 8. Qd5+ Kc2 9. Qe4+ Kb2 10. Bg7+ Kc1)) 4... Ke4 5. Kxg4 b1=Q 6. Bf5+ *
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 37 - Ernest Pogosyants 1961- Juegan blancas y ganan"]
+[Date "2025.02.04"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 37 - Ernest Pogosyants 1961- Juegan blancas y ganan"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/69wYMeUM"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "8/8/B6K/8/b6k/2N2Pp1/8/8 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.02.04"]
+[UTCTime "15:41:34"]
+[Orientation "white"]
+
+1. Bf1 (1. Ne2 Bc6 (1... g2 2. f4 Bd1 3. Ng1 Kg3 4. Kg5 Kh2) 2. f4 Kg4 3. Bc8+ Kf3 4. Ba6 Be4 (4... g2 5. f5) 5. Kg5 g2 6. Ng1+ Kf2 7. Nh3+ Kg3 8. Ng1 Kf2) 1... Bc6 (1... Bd7 2. Bg2 { [%csl Gh5] } (2. Nd1? g2! 3. Bxg2 Kg3 $10) 2... Bc6 (2... Bh3 3. Bxh3 Kxh3 4. Kg5) 3. Ne2 Bxf3 4. Bxf3 Kh3 5. Nf4+) 2. Ne4! (2. Bg2 Bxf3! 3. Bxf3 Kh3 4. Ne2 g2 5. Nf4+ Kg3) 2... Bb5 3. Bg2 Bf1! 4. Bxf1 g2 5. Ng3! g1=Q (5... Kxg3 6. Bxg2 $18) 6. Nf5# *
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 38- Jean de Villeneuve Esclapon 1923- Juegan blancas y entablan"]
+[Date "2025.02.05"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 38- Jean de Villeneuve Esclapon 1923- Juegan blancas y entablan"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/B5TxYjTV"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "k7/3B4/1r5P/3n2K1/8/1b6/8/8 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.02.05"]
+[UTCTime "22:48:11"]
+[Orientation "white"]
+
+1. h7 Rb8 2. Be6! Rh8 3. Kh6 Nf6 { Ahora podremos ver algunas escaramuzas de única elegancia y belleza. } 4. Bxb3 Rxh7+ 5. Kg6 Rh3 (5... Rb7 6. Be6) 6. Be6 Rf3 7. Bf5! Nd5 8. Be4 Rf6+ 9. Kg5 Rd6 10. Kf5 Kb7 11. Ke5 Kc6 12. Kd4! { La movida salvadora de Rey. Obligando al rey negro a colocarse en c5, el blanco establece una "clavada eterna". El negro tiene una Torre de más, pero no puede ganar } *
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 39- Vasily Dolgov 1966- Juegan blancas y ganan"]
+[Date "2025.02.11"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 39- Vasily Dolgov 1966- Juegan blancas y ganan"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/DRQQEK3s"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "2B5/8/6P1/8/8/1K6/6Pb/r4k2 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.02.11"]
+[UTCTime "16:58:07"]
+[Orientation "white"]
+
+1. g7 Rb1+ 2. Ka4 (2. Kc2 Rb2+ 3. Kc1 Bf4+ 4. Kxb2 Be5+ $10) (2. Ka3 Bd6+ 3. Ka4 Ra1+ 4. Kb5 Rb1+ 5. Ka6 Ra1+) 2... Ra1+ 3. Kb5 Rb1+ 4. Ka6 Ra1+ 5. Kb7 Rb1+ 6. Ka7 Bg1+ (6... Ra1+ 7. Ba6+) 7. Ka8 Ra1+ 8. Kb8 Bh2+ (8... Rb1+ 9. Bb7 Bh2+ 10. Kc8 Rc1+ 11. Kd8 Rd1+ 12. Ke7 Re1+ 13. Kf7) (8... Ba7+ 9. Kb7) 9. g3! Bxg3+ 10. Kb7 Rb1+ 11. Ka6 Ra1+ 12. Kb5 Rb1+ 13. Ka4 Ra1+ 14. Kb3 Rb1+ 15. Kc2 Rb2+ 16. Kd3 Rb3+ 17. Ke4 Rb4+ 18. Kf5 Rb5+ 19. Kg4 (19. Kg6) 19... Rb4+ 20. Kxg3 Rb3+ 21. Kh4 Rb4+ 22. Kg5 Rb5+ 23. Kh6 Rb6+ 24. Kh7 *
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 40- Tigran Gorgiev 1929- Juegan blancas y ganan"]
+[Date "2025.02.13"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 40- Tigran Gorgiev 1929- Juegan blancas y ganan"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/lprjgsSb"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "8/4n1Bk/8/b5R1/8/8/8/7K w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.02.13"]
+[UTCTime "18:34:25"]
+[Orientation "white"]
+
+1. Bf6 Bd8 (1... Bb4 2. Kg2 Ng6 3. Rb5 Ba3 4. Ra5 Bd6 5. Ra7+ Kh6 6. Ra6 Bf8 7. Kg3) 2. Rg7+ (2. Rg2 Nc6) 2... Kh6 3. Rf7 Kg6 (3... Nc6 4. Bxd8 Nxd8 5. Rd7 Ne6 6. Rd6) 4. Rf8 Nc6 5. Bxd8 Kg7 6. Re8 Kf7 7. Rh8 Kg7 8. Bf6+! Kxf6 9. Rh6+ *
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 41- A. Herbstman y Leonid Kubbel 1937- Juegan blancas y entablan"]
+[Date "2025.02.14"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 41- A. Herbstman y Leonid Kubbel 1937- Juegan blancas y entablan"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/61JNWdMO"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "8/8/8/7n/8/7N/3kp1K1/5n2 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.02.14"]
+[UTCTime "17:39:29"]
+[Orientation "white"]
+
+1. Ng1 Ne3+ (1... Nf4+ 2. Kh1 e1=N 3. Nf3+) (1... e1=Q 2. Nf3+ Ke2 3. Nxe1 Nf4+ 4. Kg1 Kxe1 5. Kh1 Kf2) 2. Kh3 (2. Kh2 e1=N $10) 2... Nf4+ (2... e1=N 3. Nf3+ $10) 3. Kh2 Ng4+ (3... e1=N 4. Nf3+ Nxf3+ 5. Kg3 $10) 4. Kh1! Nf2+ (4... e1=N 5. Nf3+ $10) 5. Kh2 e1=N 6. Nf3+ Nxf3+ 7. Kg3 Ke3 *
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 42 - Paul farago 1940- Juegan blancas y ganan"]
+[Date "2025.02.17"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 42 - Paul farago 1940- Juegan blancas y ganan"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/VorcKba3"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "7k/6p1/8/2p2P1N/8/8/1K6/8 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.02.17"]
+[UTCTime "23:03:19"]
+[Orientation "white"]
+
+1. Kc3 (1. Kb3 Kg8 2. Nf6+ Kf7! 3. Ng4 Ke7 4. Kc3 (4. Kc4 Kd6 5. Kd3 Kd5 6. Ke3 c4 7. Kf4 c3 8. Ne3+ Kd4 9. Nc2+ Kd3 10. Na3 c2 11. Nxc2 Kxc2 12. Kg5 Kd3 13. Kg6 Ke4) 4... Kd6 5. Kc4 Kc6 6. Nf2 Kd6 7. Nd3 Ke7) 1... Kg8 (1... Kh7 2. Nf4 Kh6 3. Ne6) 2. Nf6+!! (2. Nf4 Kf7 3. Nd5 g6 $10 4. f6 g5 5. Kc4 (5. Kd3 g4 6. Ke4 c4 7. Kf5 g3) 5... g4) (2. Kc4 Kf7) 2... gxf6 (2... Kf7 3. Ng4 Ke7 4. Kd3 (4. Kc4 Kd6 5. Kc3 Kd5) 4... Kd6 5. Ke4 Kc6 (5... c4 6. Kd4 c3 7. Kxc3 Kd5 8. Kd3) 6. Ke5 Kb5 7. Ne3 c4 8. Kd4) 3. Kc4 Kg7 4. Kxc5 Kh6 5. Kd6 Kh5 6. Ke7 (6. Kd5) 6... Kg5 7. Ke6 *
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 43 - Richard Reti 1922- Blancas juegan y ganan"]
+[Date "2025.02.20"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 43 - Richard Reti 1922- Blancas juegan y ganan"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/Jj68eSI4"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "8/8/2k4b/P7/8/8/2N2PKp/8 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.02.20"]
+[UTCTime "17:47:25"]
+[Orientation "white"]
+
+1. Nd4+ (1. Kxh2) 1... Kc5 (1... Kb7 2. Kxh2 Ka6 3. Nb3 Bf4+ 4. Kh3 (4. Kg2) 4... Bb8 5. Kg4 Kb5 6. f4 Kb4 7. f5 $18) 2. Kh1!! Bf8 (2... Bc1 3. Nb3+) (2... Bf4 3. Ne6+) (2... Bg7 3. Ne6+) 3. Ne6+ Kb5 4. Nxf8 *
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 44 - Jindrich Fritz 1953- Blancas juegan y ganan"]
+[Date "2025.02.25"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 44 - Jindrich Fritz 1953- Blancas juegan y ganan"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/dbUbbfkr"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "8/8/8/5p2/8/3R4/P7/1k1K1N1r w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.02.25"]
+[UTCTime "16:35:31"]
+[Orientation "white"]
+
+1. a3! (1. a4 Rxf1+ 2. Ke2 Rf4 $10 (2... Rh1)) 1... Rxf1+ (1... Kb2 2. Rf3 Rh4 3. Nd2 Rh1+ (3... Ra4 4. Rb3+ Ka2 5. Kc2 Rg4 6. a4) 4. Ke2 Rh2+ 5. Ke1 (5. Kd1 Rh1+ 6. Nf1 Rh4 7. Re3 Rh1 8. Ke1 Rh4 9. Rd3 Rh8) 5... Rh1+ 6. Nf1 Rh4 7. Kd1 Ra4 (7... Rg4 8. Nd2 Rg1+ 9. Nf1 Rg4 10. Rd3 Rh4 11. Nd2 Rh1+ 12. Ke2 { [%csl Gh1] } 12... Rh4 13. Nf3 Ra4 14. Nd2 Ka2) 8. Nd2) 2. Ke2 Rf4 (2... Rh1 3. Rd1+) 3. Rb3+ Ka2 4. Rb4 Re4+ 5. Rxe4 fxe4 6. a4 *
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 45 - Pal Benko 1980- Juegan blancas y ganan"]
+[Date "2025.02.27"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 45 - Pal Benko 1980- Juegan blancas y ganan"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/IcklfBHR"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "5R2/7p/p7/8/1k6/3K2P1/p5P1/8 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.02.27"]
+[UTCTime "15:25:04"]
+[Orientation "white"]
+
+1. Rf1 (1. Rf4+ Kb3 2. Rf1 Kb2 3. Ra1 Kxa1 4. Kc2 h5) 1... Kb3 2. g4! (2. Ra1 Kb2 3. g4 Kxa1 4. Kc2 h6 5. Kc1 a5 6. Kc2 a4 7. Kc1! a3 (7... h5! 8. g5 h4 9. g6 h3 10. g7 h2 11. g8=Q h1=Q+ 12. Kc2 Qb1+) 8. Kc2 h5 9. g5 h4 10. g6 h3 11. g7 hxg2 12. g8=Q) 2... Kb2 (2... h6 3. Ra1 Kb2 4. Kd2 Kb3 5. Kc1 a5 6. Kd1 Kb2) 3. Rf2+ (3. Ra1 Kxa1 (3... h6) 4. Kc2 h6! 5. Kc1 a5 6. Kc2 a4 (6... h5 7. g5 h4 8. g6 h3 9. g7) 7. Kc1 (7. g3 a3 8. g5 hxg5) 7... h5! 8. g5 h4 9. g6 h3 10. gxh3 a3 $10) 3... Kb3 (3... Kb1 4. Kc3 (4. Kc4 a5 5. Kc3 a1=Q+ 6. Kb3 a4+) 4... a1=Q+ 5. Kb3 { [%csl Ga3] }) 4. Rf6!! (4. Rf1 Kb2) 4... a5 5. Rf1 Kb2 6. Ra1! h6 7. Kd2 Kxa1 { [%csl Gd2,Gc4] } 8. Kc1 (8. Kc2? a4 9. Kc1 h5 10. g5 h4 11. g6 h3 12. gxh3 a3 { [%csl Ga4] }) 8... h5 (8... a4 9. Kc2 a3 10. g3 h5 11. g5 h4 12. g6 h3 13. g7 h2 14. g8=Q h1=Q 15. Qg7#) 9. g5! h4 10. g6 h3 11. gxh3 a4 12. g7 a3 13. Kd2 Kb2 14. g8=Q a1=Q 15. Qg7+ (15. Qb8+ Ka2 16. Qg8+ Kb2 17. Qg7+ Ka2 18. Qf7+ Kb1 19. Qf5+ Ka2 20. Qd5+ Kb1 21. Qd3+ Ka2 22. Qc4+) 15... Ka2 { [%cal Gb3b4] } 16. Qf7+ { [%csl Gb3] } 16... Kb2 17. Qb7+ Ka2 18. Qd5+ Kb2 19. Qb5+ Ka2 20. Qc4+ Kb2 21. Qc2# *
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 46 - Alois Wotawa 1954- Juegan  blancas y ganan"]
+[Date "2025.03.06"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 46 - Alois Wotawa 1954- Juegan  blancas y ganan"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/Toxb1qkJ"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "3R4/6P1/1k6/8/1B6/1P5K/1r6/5r2 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.03.06"]
+[UTCTime "14:44:06"]
+[Orientation "white"]
+
+1. Rd2 Rh1+ (1... Rxb3+ 2. Kg2 $18) 2. Kg2 Rbb1 3. Kg3! { Forzando al negro a tomar el peón de b3 } 3... Rxb3+ 4. Kg2 Rbb1 { La misma posición que 2 jugadas atrás , pero ahora sin el peón b. Ahora el blanco va a entregar el Alfil: } 5. Ba5+! Ka6 { El punto de esta entrega de Alfil se hace clara después de } (5... Kxa5 6. Ra2+ { Ahora el Rey negro tiene que pasar a la columna b, a lo que sigue Tb2+, con las mismas consecuencias que en la línea principal }) 6. Bb6! { Este segundo sacrificio de Alfil es como en el estudio de Mattison 3.Aa7!! (estudio 12), aunque un poco distinto. Com el Alfil controla la casilla g1, el negro no tiene alternativa } 6... Kxb6 { Y ahora la posición es la misma, pero sin Alfil ni peón. La columna b es ahora objetivo de la Torre blanca. } 7. Rb2+ Rxb2+ 8. Kxh1 { El resto es simple: el blanco va a avanzar con su Rey } 8... Rb1+ 9. Kg2 Rb2+ 10. Kf3 Rb3+ 11. Kf4 Rb4+ 12. Kf5 Rb5+ 13. Kf6 $18 *
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 47- David Gurgenitze 1981- Juegan blancas y ganan"]
+[Date "2025.03.18"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 47- David Gurgenitze 1981- Juegan blancas y ganan"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/hEFoPo97"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "8/2R5/6P1/1b1K4/4p3/8/7k/r7 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.03.18"]
+[UTCTime "17:20:48"]
+[Orientation "white"]
+
+1. Rh7+ Kg3 2. g7 Bc6+ 3. Kd6!! (3. Kxc6 Ra6+ 4. Kd5 Rg6 5. Kxe4 Rg5 $22 (5... Kg4 6. Rh1) 6. Ke3 Rg4 (6... Kg4 7. Rh1 Kf5 8. Rh5)) 3... Bd5 4. Kxd5 Ra5+ 5. Kd4! Rg5 6. Kxe4 Kg4 7. Rh1! Rxg7 8. Rg1+ *
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 48 - Eric Zepler 1928- Juegan blancas y hacen tablas"]
+[Date "2025.03.20"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 48 - Eric Zepler 1928- Juegan blancas y hacen tablas"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/11Op2Scg"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "k7/7p/2p5/2rp1PP1/pp6/7p/5K1P/4R3 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.03.20"]
+[UTCTime "15:20:51"]
+[Orientation "white"]
+
+{ [%csl Gg5] } 1. g6! (1. f6? d4 2. Kf3 (2. Re8+ Kb7) 2... Rxg5 3. Ke4 (3. Kf4 Rg2 4. Rf1 Rg8 $19 5. Ke4 Kb7 6. Kxd4 Kc7) 3... Rg8 4. Kxd4 Rf8 5. Rf1 Kb7 (5... a3 6. Kc4 Ka7 7. Kxb4 a2 8. Ra1 Rxf6 9. Rxa2+ Kb6) 6. Kc5 b3 7. Kb4 Kc7 8. Kxa4 b2 9. Rb1 { [%csl Gb1] } 9... Kd7 10. Rxb2 (10. Ka3 { [%csl Gb4] } 10... Rb8) 10... Ra8+ 11. Kb3 Rb8+ $18) 1... hxg6 (1... d4 2. Re5! Rxe5 3. g7 Rxf5+ 4. Kg1 Rg5+ 5. Kh1 Kb7 6. g8=Q Rc5 7. Kg1 b3 8. Qg7+ Kb6 9. Qxd4 { [%csl Gb3] } 9... Kb5 10. Kf1 a3 11. Qd3+ Kb4 12. Qd2+ $10) 2. f6! (2. fxg6? d4 3. Rg1 (3. Rh1) 3... Rf5+ 4. Ke2 Rf8 $19 5. Kd3 c5) 2... d4 3. Rh1!! Rf5+ 4. Kg1 a3 5. f7 a2 6. f8=Q+ Rxf8 (6... Ka7 7. Qe7+ (7. Qg7+ Kb6 (7... Ka6 8. Qxd4 Kb5 9. Qb2 c5 10. Qxa2 c4 { [%csl Ge2,Ga7,Ga8] } 11. Qa8 c3 12. Qe8+ Kc4 13. Qxg6 c2 14. Qxf5 c1=Q+ 15. Qf1+)) 7... Ka8 8. Qd8+ Kb7 9. Qd7+ Kb6 10. Qxd4+ c5 11. Qd8+ Kb7 12. Qd7+ Kb6 13. Qe6+) *
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 49- Zinovy Birnov 1947- Juegan blancas y ganan"]
+[Date "2025.03.27"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 49- Zinovy Birnov 1947- Juegan blancas y ganan"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/7TUmFKOi"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "8/P1k5/3p4/8/2K3Rb/8/2p5/8 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.03.27"]
+[UTCTime "17:52:04"]
+[Orientation "white"]
+
+1. Rg7+ Kb6 $7 2. a8=N+! { [%csl Gc6,Ga5] } 2... Ka6 (2... Kc6 3. Rc7#) (2... Ka5 3. Ra7#) 3. Nc7+ Ka5 $7 (3... Kb7 4. Ne6+ Kb6 5. Rg1) (3... Kb6 4. Nd5+) 4. Rg1 Bg5! 5. Rxg5+ d5+ 6. Rxd5+ { [%csl Gb6] } 6... Ka4 (6... Kb6 7. Rb5+ Ka7 8. Ra5+) 7. Nb5 c1=Q+ 8. Nc3+ Ka3 9. Ra5+ Kb2 10. Ra2# *
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 50- Mark Liburkin 1935- Juegan blancas y ganan"]
+[Date "2025.03.27"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 50- Mark Liburkin 1935- Juegan blancas y ganan"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/QWcMzlga"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "R7/6N1/8/4p3/4k3/6n1/7b/3K4 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.03.27"]
+[UTCTime "17:56:22"]
+[Orientation "white"]
+
+1. Ra2 Bg1! (1... Nf1 2. Ke1) 2. Rg2 Kf3! 3. Rxg1 Kf2 4. Re1 e4! 5. Ne6 e3 6. Nc5! (6. Nd4? e2+! 7. Nxe2 Nf1! $10 8. Nf4 Ne3+ 9. Kd2 Nf1+) 6... e2+ 7. Kd2 Nf1+ 8. Kc1! Kxe1 (8... Ke3 9. Kc2 Nh2 10. Nd3 Nf3 11. Rb1! (11. Ra1? Nd4+ 12. Kc3 Nb5+ $10 13. Kc4 Nd6+) (11. Rh1 Nd4+ 12. Kc3 Nb5+ 13. Kc4 Nd6+ 14. Kd5 Kxd3 15. Kxd6 Kd2) 11... Nd4+ 12. Kc3 Nf3 13. Ne1 Ng5 (13... Nd4 14. Rb8 Kf2 15. Nd3+ Ke3 16. Re8+) 14. Rb4 Ne4+ 15. Kc2 Nc5 16. Rb8 Ne4 17. Re8 Kd4 18. Rc8 Ke3 19. Rf8 Nc5 20. Rf3+ Kd4 21. Kd2 Ne4+ 22. Kxe2 Nc3+ 23. Kd2) 9. Nd3# *
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 51- Oleg Pervakov 1992- Juegan blancas y entablan"]
+[Date "2025.03.31"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 51- Oleg Pervakov 1992- Juegan blancas y entablan"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/be1LxVV2"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "6k1/5r1q/2b1R3/6P1/6K1/1Q6/2p5/8 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.03.31"]
+[UTCTime "09:28:25"]
+[Orientation "white"]
+
+1. g6 Rf4+! (1... c1=Q 2. Qb8+ Kg7 3. Qe5+ $10) 2. Kxf4 Qh2+ (2... c1=Q+ 3. Re3+ $10) 3. Kf5! (3. Kg4 Qg2+ 4. Kf5 Qf1+ 5. Kg5 c1=Q+ 6. Re3+ Kg7 $19) (3. Kg5 c1=Q+ 4. Re3+ Kh8 $19) 3... Bd7 4. Kg5! c1=Q+ 5. Re3+ Kh8 6. g7+! Kxg7 7. Qf7+! Kxf7 { Ahogado } *
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 52- Leonid Kubbel 1922- Juegan blancas y ganan"]
+[Date "2025.03.31"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 52- Leonid Kubbel 1922- Juegan blancas y ganan"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/CXX530D0"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "1N6/8/K7/3k4/3p3B/p7/2PP4/8 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.03.31"]
+[UTCTime "09:35:47"]
+[Orientation "white"]
+
+1. Nc6! Kxc6 2. Bf6 Kd5 3. d3!! a2 4. c4+ Kc5 5. Kb7! a1=Q 6. Be7# *
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: nº 53- Boris Sakhrov and Anatoly Kutznetsov 1957 - Juegan blancas y ganan"]
+[Date "2025.04.03"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "nº 53- Boris Sakhrov and Anatoly Kutznetsov 1957 - Juegan blancas y ganan"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/xXAqMqki"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "8/r2p4/1pk5/2PR4/8/1K5b/8/7B w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.04.03"]
+[UTCTime "17:23:34"]
+[Orientation "white"]
+
+1. Rd6+! (1. Rd3+ Kxc5 2. Rxh3) (1. Rh5+ d5 2. cxd6+ Kxd6 3. Rxh3 Re7 4. Kc4 Re1 5. Rh6+ Ke5 6. Bc6 Rc1+ 7. Kb5 Rb1+ 8. Ka6 Rb2 9. Bb5 Ra2+ 10. Kxb6 Rg2 11. Kc5 Rg5 12. Bc4 Ke4+ 13. Kb4 Rg4 14. Be6 Rf4 15. Kc3 Rf3+ 16. Kc4 Rf4 17. Rh5 Ke3+ 18. Kc3 Ke4 19. Bd5+ Ke3 20. Re5+ Kf2 21. Kd3 Rg4 22. Rf5+ Kg3 23. Ke3 Rg7 24. Rf1 Re7+ 25. Be4 Kg4 26. Rg1+ Kh5 27. Kf4 Kh6 (27... Rf7+ 28. Bf5 Kh6 29. Rg6+ Kh7 (29... Kh5 30. Rb6 Re7 (30... Rf8 31. Rb2 Kh6 32. Rb7 Rh8 33. Kg4 Rg8+ 34. Kh4 Rh8 35. Rf7) 31. Bg4+ Kh4) 30. Rf6+ Kg7) 28. Rg6+ Kh5 29. Rf6 { [%csl Gh7][%cal Ge4f3,Ge4h7] }) 1... Kb5 (1... Kxc5 2. Rd5+ Kc6 3. Ra5+ $18) 2. cxb6 Be6+ 3. Rxe6 (3. Kb2 Ra2+ 4. Kb1 Rh2 5. Be4 Rh8 6. b7 Rb8) 3... Rb7! 4. Re5+! d5! 5. Bxd5 Rxb6 6. Bb7# *
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº-54 Gia Nadareishvili 1953- Juega el blanco y entabla"]
+[Date "2025.04.03"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº-54 Gia Nadareishvili 1953- Juega el blanco y entabla"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/98u2jozJ"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "8/4k1K1/2r2p1P/4p3/p3P3/8/8/5B2 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.04.03"]
+[UTCTime "17:38:07"]
+[Orientation "white"]
+
+1. h7 { [%csl Gh6] } 1... Rc8 2. Bb5! (2. h8=Q Rxh8 3. Kxh8 a3 4. Bc4 f5 5. exf5 Kf6! $19) (2. Bc4 a3 3. Bd5 (3. Bg8 Rc1 4. h8=Q Rh1 (4... Rg1+ 5. Kh6 Rh1+ 6. Kg7 Rxh8 7. Kxh8 f5 8. exf5 Kf6)) 3... Rc1) (2. Ba6 Rc1) 2... a3 (2... Rc3 3. Bxa4 Rg3+ 4. Kh6 Rh3+ 5. Kg7) 3. Bc4 Ra8 4. Ba2 Rb8 5. Bf7! (5. Bg8 Rb2 6. h8=Q Rg2+) (5. Bd5 Rb1) 5... Rc8 (5... Rh8 6. Kxh8 Kf8 7. Bg8 f5 8. exf5 e4 9. f6 e3 10. f7) 6. Bc4 Rd8 7. Bd5 (7. Bf7 Rh8 (7... Rb8 8. Bg8 Rb1 9. Bf7 Rh1 10. Bc4 Rxh7+ 11. Kxh7 f5 12. exf5 Kf6) 8. Bg8 f5 9. exf5) (7. Be6 Kxe6) 7... Rh8 8. Kxh8 Kf8 9. Bg8 f5 10. exf5 e4 11. f6 e3 12. f7 *
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 55 - Pal Benko 1986- Juegan blancas y ganan"]
+[Date "2025.04.10"]
+[Result "1-0"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 55 - Pal Benko 1986- Juegan blancas y ganan"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/AtlJQHF0"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "8/4K3/8/2pk4/5R2/2Pn4/8/8 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.04.10"]
+[UTCTime "14:10:23"]
+[Orientation "white"]
+
+1. c4+! (1. Rg4 Nb2! 2. Kd7 c4 $10 3. Rg5+ Ke4 4. Kc6 Nd1 5. Rg4+ Kd3 6. Rd4+ Kxc3 7. Rxd1 Kb2) 1... Ke5 2. Rg4! (2. Rh4 Ne1! 3. Kd7 Nf3 { [%csl Gg4] } 4. Rg4 Kf5 { [%csl Gf5] } (4... Nd2 5. Kc6 Kf5 6. Rh4 Kg5)) 2... Nb2 3. Rh4! (3. Kd7 Kf5 { [%csl Gf5] }) 3... Nxc4 { [%csl Gc4] } 4. Rxc4 Kd5 5. Rc1! c4 6. Kd7 Kc5 7. Kc7 Kd4 (7... Kb4 8. Kd6) 8. Kb6 c3 9. Kb5 Kd3 10. Kb4 c2 11. Kb3 1-0
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 56 - Vasily and Mikhail Platov 1909 - Juegan blancas y ganan"]
+[Date "2025.04.10"]
+[Result "1-0"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 56 - Vasily and Mikhail Platov 1909 - Juegan blancas y ganan"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/aPUI1ze0"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "8/4B2p/8/3p3P/8/3Pk1K1/p7/6N1 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.04.10"]
+[UTCTime "14:25:16"]
+[Orientation "white"]
+
+1. Bf6 d4 2. Ne2 a1=Q 3. Nc1!! Qa5 (3... h6 4. Be5) 4. Bxd4+ Kxd4 5. Nb3+ Kxd3 6. Nxa5 $18 { [%csl Gb5] } 1-0
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 57 - Yuri Dorogov 1970 - Juegan blancas y ganan"]
+[Date "2025.04.14"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 57 - Yuri Dorogov 1970 - Juegan blancas y ganan"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/xQQBLZHn"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "7K/P7/3q4/6bk/4P3/1R2p3/2Q3P1/4B3 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.04.14"]
+[UTCTime "14:07:37"]
+[Orientation "white"]
+
+1. g4+ Kh6 (1... Kxg4 2. Qg2+ Kh5 3. Qh3+ Bh4 4. Rb5+) 2. Qh2+ Qxh2 3. Rb6+ Bf6+ 4. Rxf6+ Kg5+ 5. Bh4+ Qxh4+ 6. Kg7 e2 7. a8=Q e1=Q 8. Qb8! { [%cal Ge2d2] } (8. Qd5+ Kxg4 9. Qf5+ Kg3 10. Rg6+ Kh2 11. Qe5+ Kh1 12. Rh6 Qg1+ 13. Kh7 Qa7+ 14. Qg7 Qxh6+ 15. Kxh6 Qe3+ 16. Qg5 Qxe4) 8... Qxe4 (8... Kxg4 { [%cal Gf5g5] } 9. Rf4+ { [%csl Gf5] } 9... Kh3 10. Rxh4+ Qxh4 11. Qe5) 9. Qf4+!! Qxf4 10. Rg6# *
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 58 - Vladimir Bron 1964- Juegan blancas y ganan"]
+[Date "2025.04.17"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 58 - Vladimir Bron 1964- Juegan blancas y ganan"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/jYut2Nzi"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "8/8/1P5R/6p1/4B1b1/7p/r4k2/7K w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.04.17"]
+[UTCTime "16:30:44"]
+[Orientation "white"]
+
+1. b7 (1. Kh2 Ke3+ 2. Kg3 Kxe4 3. Kxg4 Rg2+ (3... h2 4. b7 (4. Kxg5 Kf3 5. b7 Ra5+ 6. Kg6 Ra6+ 7. Kg7 Rxh6))) 1... Rb2 2. Rh8 Bf5 (2... Bf3+ 3. Bxf3 Kxf3 4. b8=Q) 3. Rf8 (3. Bd5 Rb1+ 4. Kh2 g4 $10 5. Rg8) 3... Ke3 4. Bd5 (4. Bc6 Bd7 5. Bd5 Kd4 6. Bf3 g4) 4... Be6 5. Re8 Kd4 6. Bc6 Bd7 7. Rd8 Kc5 8. Be4 (8. Bf3? g4 $10 9. Be4 Kd4 10. Bc6 Kc5) 8... Kd4 9. Bf3 Ke3 10. Bd5 Be6 (10... Kd4 11. Rxd7) 11. Bc6 (11. Re8 Kd4 12. Rxe6 Kxd5) 11... Rb1+ 12. Kh2 Rb2+ 13. Kg3 *
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 59 - Nikolay Kralin 1998- Juegan blancas y ganan"]
+[Date "2025.05.01"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 59 - Nikolay Kralin 1998- Juegan blancas y ganan"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/paVWgqiZ"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "2N5/1p6/5P2/4k3/1n6/2K5/5pP1/B7 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.05.01"]
+[UTCTime "14:22:09"]
+[Orientation "white"]
+
+1. Kd2+ Ke6 2. Ke2 Nc2 3. f7! Kxf7 4. Bh8! Kg8 5. Bb2! Ne3 6. Kxf2 Nd1+ 7. Ke2 Nxb2 8. Nb6! Kf7 9. Kd2 Kf6 10. Kc2 Ke5 11. Kxb2 Kf4 12. Nd5+ Kg3 13. Ne3 Kf2 (13... Kf4 14. g4) 14. g4 *
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 60 - Frédéric Lazard 1934- Juegan blancas y hacen tablas"]
+[Date "2025.05.01"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 60 - Frédéric Lazard 1934- Juegan blancas y hacen tablas"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/iwFwxRL5"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "1B3b2/8/3P3r/2R5/8/1p5p/1Pp1k2P/2K5 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.05.01"]
+[UTCTime "14:29:21"]
+[Orientation "white"]
+
+1. Re5+ (1. d7 { [%cal Gh6c1] } 1... Rf6 (1... Bxc5) 2. Rxc2+ { [%cal Gd7d8] } 2... bxc2 3. d8=Q) 1... Kd3 2. d7 (2. Rd5+ Ke4 (2... Kc4 3. d7 Re6 { [%cal Ge6e1,Gf8h6] }) 3. d7 Rf6 4. Rd4+) 2... Rd6! 3. Re3+! Kxe3 (3... Kd4 4. Bxd6 Bh6 5. Bb4) 4. Bxd6 Bh6 5. Bf8! (5. d8=Q Ke2+ 6. Bf4 Bxf4+ 7. Qd2+ Bxd2#) 5... Bf4 (5... Bg5 6. d8=Q Bxd8 7. Be7 Bc7 (7... Bb6 8. Bc5+) 8. Bd6 $10) 6. Bd6 (6. d8=Q Ke2+) 6... Bxd6 7. d8=R! (7. d8=Q Bf4 8. Qf6 (8. Qd2+ Kf3) 8... Ke4+ $19) (7. d8=B Bxh2) 7... Bf4 8. Rd2 Bg5 9. Rd5 Kf4 10. Rd2 Bh6 11. Rd6 Kg5 12. Rd2 *
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 61 - Unto Venalainen 1968 - Blancas juegan y entablan"]
+[Date "2025.05.07"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 61 - Unto Venalainen 1968 - Blancas juegan y entablan"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/gbR4mmEl"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "8/4p1B1/8/6p1/4K3/4p1p1/8/4k3 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.05.07"]
+[UTCTime "17:33:24"]
+[Orientation "white"]
+
+1. Kf3 Kd2 (1... e2 2. Bc3+ Kf1 3. Kxg3 e5 4. Kg4 $10 e4 5. Kxg5) 2. Bf8!! (2. Be5 g2 (2... e2 3. Bxg3 e1=Q 4. Bxe1+ Kxe1 5. Kg4 e5 6. Kxg5) 3. Kxg2 e2 4. Bg3 e1=Q 5. Bxe1+ Kxe1 6. Kg3 e5) 2... g4+ 3. Kg2! e2 4. Bxe7 Kc3 5. Bd8! Kb4 6. Bc7 (6. Bb6 Kb5 (6... e1=R 7. Kxg3 Re4 (7... Re6) 8. Bc7)) 6... e1=Q (6... e1=R 7. Kxg3 Re7 8. Bd6+) 7. Ba5+ Kxa5 *
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 62 - Ernest Pogosyants 1964 - Juegan blancas y ganan"]
+[Date "2025.05.08"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 62 - Ernest Pogosyants 1964 - Juegan blancas y ganan"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/4bmJpeKk"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "8/4K1np/8/1B1P3k/4p3/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.05.08"]
+[UTCTime "14:23:58"]
+[Orientation "white"]
+
+1. Kf6! (1. d6 Nf5+) 1... Kh6 2. d6 Ne8+! 3. Bxe8 e3 4. d7 (4. Bb5 e2 5. Bxe2 $10 (5. d7 e1=Q)) 4... e2 5. d8=N! e1=N (5... e1=Q 6. Nf7+ Kh5 7. Ne5+ $18) 6. Nc6! (6. Ne6 Nf3 (6... Ng2 7. Ng7 (7. Nc5 Ne3 { [%csl Ge3,Gg4,Gd5] } 8. Ne4) 7... Ne3) 7. Ng7 Nh4 8. Bf7 (8. Ba4 Ng6 9. Bd1 Nh4 10. Be2) 8... Ng6) 6... Ng2 7. Ne7 Ne3 8. Ng8# *
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 63 - Yuri Zemliansky 1972 - Juegan blancas y ganan"]
+[Date "2025.05.11"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 63 - Yuri Zemliansky 1972 - Juegan blancas y ganan"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/kl35IpkN"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "4bk1K/R4p1P/1P3P2/8/4P3/pp4b1/1p6/1B6 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.05.11"]
+[UTCTime "09:53:53"]
+[Orientation "white"]
+
+1. Ra5 (1. Ra8 Be5 (1... a2) 2. Rxe8+ Kxe8 3. Kg7) 1... Bh4 2. e5 a2 { [%csl Ga2] } 3. Rxa2! (3. Bxa2 bxa2 4. Rxa2 b1=Q (4... Bg3 5. Rxb2 Bxe5 6. Rf2 Bc6 7. Rf1 Bd5 8. Rf5 Bd4) 5. Rg2) (3. b7 axb1=Q) 3... bxa2 4. b7 (4. Bxa2 Bg3 5. b7 Bxe5 6. b8=Q Bxf6#) 4... a1=B! (4... a1=Q 5. b8=Q Qa3 (5... Qa5 6. Qd6#) 6. Qb6 (6. Qd8 Qc5 7. e6 fxe6 8. Bg6 Qc6 9. Qe7#) 6... Ba4 (6... Bg3 7. Qd4 Bxe5 8. Qxe5 Ba4 9. Qc7 Be8 10. Bd3 b1=Q 11. Qg3 Qg1 12. Qxg1 Qxd3 13. Qg7#) (6... Bg5 7. Qd4 Bc6 8. Qd8+ Be8 9. e6) 7. Qd8+ Be8 8. e6 fxe6 9. Bg6) (4... axb1=Q 5. b8=Q) 5. b8=B! (5. b8=Q Bxf6+ 6. exf6 $10) 5... Ba4 6. Bd6+ Ke8 7. Kg7 *
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 64 - Thomas Dawson 1931 - Blancas juegan y ganan"]
+[Date "2025.05.17"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 64 - Thomas Dawson 1931 - Blancas juegan y ganan"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/Z0evudZf"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "4b2q/1p3p1p/p1p5/4p1P1/2Pk4/5K2/1P6/2B4Q w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.05.17"]
+[UTCTime "18:57:49"]
+[Orientation "white"]
+
+{ [%csl Gh1,Gf3,Gc1] } 1. Ke2 (1. Be3+ Kxc4 2. Qc1+ Kd5 3. Qd1+ Ke6 4. Qb3+ Kf5 5. Qc2+ Ke6 6. Qb3+ Kd7 7. Qxb7+) 1... e4 { El mejor chance. El negro libera la casilla e5 para su Rey. Después de otras jugadas el blanco tiene ataque de mate, por ejemplo:: } (1... Kxc4 2. Qe4+ Kc5 3. Qd3 e4 (3... Kb6 4. Qd6 Kb5 5. Be3 b6 6. Qd3+ Ka4 7. Qc4+ Ka5 8. Bd2#) 4. Be3+ Kb4 5. Qa3+ Kc4 6. Qc5+ Kb3 7. Bd4 { y el negro tendrá que entregar la dama para prevenir el mate } 7... Qg8 8. Qc3+ Ka4 (8... Ka2 9. b4) 9. Bc5) (1... Kc5 { el blanco corta la ruta de escape con } 2. Qd1!! e4 3. Be3+ Kb4 4. Bd4 f6 5. Bc3+ Kxc4 6. Qd4+ Kb3 7. Qb4+ Ka2 8. Qa3+ Kb1 9. b3 Bh5+ 10. Ke1 Kc2 11. Qb2+ Kd3 12. Qd2#) (1... Qg7 2. Qd1+ Kc5 3. Be3+ Kxc4 4. Qd3+ Kb4 5. Qa3+ Kc4 6. Qc5+ Kb3 7. Qc3+ Ka2 8. Qa3+ Kb1 9. Qd3+ Ka2 10. Qc2 e4) 2. g6! { Un sacrificio importante de peón. } 2... fxg6 { El negro debe aceptar el peón, de otra manera el blanco consigue un peón pasado que decide pronto. } (2... f5 3. b3) 3. Be3+ Ke5 { De nuevo, el negro no puede capturar en c4 pues } (3... Kxc4 4. Qxe4+ Kb5 5. Qd3+ Kb4 6. Qa3+ Kc4 7. Qc5+ Kb3 8. Kd3 { con mate pronto. } 8... Qxb2 9. Qc4+ Ka3 10. Bc5+) 4. Bd4+! Kxd4 5. Qa1! { El invento de Dawson. El Rey y la Dama negra están atrapados en 3 diagonales. } { [%cal Ga2g8,Gb2h8,Ga3f8] } 5... Qg8 (5... Kxc4 6. b3+) (5... Qf8 6. b3+ Kc5 { [%cal Ga3f8] }) (5... Kc5 6. b4+) (5... Qe5 6. b3+) 6. b4+ Kxc4 7. Qa2+ { Solo ahora se ve el sentido de la segunda jugada del blanco. } *
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 65 - Jan Timman 2011- Juegan blancas y hacen tablas"]
+[Date "2025.05.22"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 65 - Jan Timman 2011- Juegan blancas y hacen tablas"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/NcgGwN1v"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "2k5/p7/8/8/B7/2K5/2R1b2p/1r6 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.05.22"]
+[UTCTime "16:00:38"]
+[Orientation "white"]
+
+1. Bc6 { Forzada. Ahora el negro tiene varios movimientos de Alfil a su disposición. } 1... Bd1 { Previene la captura del peón en h2. } (1... Ba6 2. Rxh2 Rc1+ 3. Rc2 { El blanco no tiene problemas. }) (1... Bb5 2. Be4 h1=Q 3. Bxh1 Rxh1 4. Kb4+ { Tampoco le da problemas al blanco }) 2. Bd7+!! (2. Rxh2 { Es insuficiente en vista de } 2... Rc1+ 3. Kd2 Rc2+ { y el negro gana }) 2... Kxd7 3. Rxh2 { Una fascinante situación. El negro tiene una ventaja material ganadora y además le toca jugar; aún así, el blanco se salva de una manera milagrosa. } 3... a5 { La alternativa es } (3... Kc6 { pero el blanco continúa } 4. Rh1! a5 5. Kd2 a4 6. Rxd1 $10) 4. Ra2! { Ahora es insuficiente } (4. Rh1 { en vista de } 4... a4 5. Kd2 a3 { y el peón decide }) 4... a4 5. Ra1! { Después del Al fil, el blanco también entrega su Torre } 5... Rxa1 6. Kb2 { Completando esta pieza de resistencia. La posición final fue descubierta en 1896 por F. Amelung y A. Troitzky de modo independiente . } *
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 66 - Alexander Seletsky 1933- Juegan blancas y ganan"]
+[Date "2025.05.27"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 66 - Alexander Seletsky 1933- Juegan blancas y ganan"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/y6XR1vPd"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "5q2/n2P1k2/2b5/8/8/3N4/4BK2/6Q1 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.05.27"]
+[UTCTime "16:15:50"]
+[Orientation "white"]
+
+1. Qg5 (1. Ke1 Bxd7 2. Qxa7 Qe7 $10 (2... Qd6 $10)) 1... Ke6+ (1... Bxd7 2. Nf4 $18 Qd6 3. Bc4+ Ke8 4. Qg8+ Ke7 5. Nd5+) 2. Kg1! (2. Ke1 Kxd7 3. Nc5+ Kc8 4. Qe5 Bd7! 5. Na6 Kd8 6. Qc7+ Ke7 7. Qc5+ (7. Qxa7 $10) 7... Kf7 8. Bc4+ Kg7 9. Qg5+ Kh8 $10) 2... Kxd7 (2... Bxd7 3. Bg4+ Kf7 4. Ne5+ Ke8 5. Bxd7#) 3. Nc5+ Kc8 (3... Kd6 4. Qg3+ Kd5 5. Bc4+! Kxc4 6. Qd3+ Kb4 7. Qb3+ Ka5 8. Qa3+ Kb5 9. Qa4+ Kb6 10. Qa6+ Kxc5 11. Qa3+) 4. Ba6+ Kb8 5. Qg3+ Ka8 6. Bb7+! Bxb7 7. Nd7 Qd8 8. Qb8+ Qxb8 9. Nb6# *
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 67 - Yochanan Afek 1972 - Juegan blancas y ganan"]
+[Date "2025.05.29"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 67 - Yochanan Afek 1972 - Juegan blancas y ganan"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/m4L1F3L0"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "5r2/8/1R6/ppk3p1/2N3P1/P4b2/1K6/5B2 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.05.29"]
+[UTCTime "17:38:24"]
+[Orientation "white"]
+
+1. Rxb5+ (1. Ne5 Kxb6 2. Nd7+ Kc6 3. Nxf8 Bxg4 $10) 1... Kxb5 2. Ne5+ Ka4 3. Nd7 Be2 4. Bxe2 Rb8+ 5. Bb5+!! Rxb5+ 6. Ka2 Rd5 7. Nb6+ Kb5 8. Nxd5 *
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 68 - Alexander Kazntsev 1953 - Juegan blancas y ganan"]
+[Date "2025.05.30"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 68 - Alexander Kazntsev 1953 - Juegan blancas y ganan"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/QPhcspay"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "K5b1/P2p4/7P/1R1P3B/k7/6q1/1P6/8 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.05.30"]
+[UTCTime "22:50:00"]
+[Orientation "white"]
+
+1. Rb7! { Amenaza mate en pocas empezando por Ad1+ } 1... Qe5 { La mejor defensa: el negro defiende la casilla clave e2 y mantiene al Rey blanco en la esquina. La alternativa } (1... Qe1 { falla } 2. Kb8 Qg3+ (2... Qe5+ 3. Kc8) 3. Kc8) 2. Bd1+! { De acuerdo con el plan, el blanco lleva al rey negro a a5 } 2... Ka5 3. b4+ Ka6 4. Be2+! Qxe2 5. Kb8 Qe5+ { El único jaque que le crea algún problema a las blancas. Después de } (5... Qe8+ 6. Kc7 Qe5+ 7. d6 Qc3+ 8. Kb8 { El negro recibe mate. }) 6. Kc8! { Pero no } (6. Rc7 Bxd5 { y gana el negro }) 6... Qe8+ 7. Kc7 { El negro no tiene elección. } 7... Bxd5 { Después de } (7... d6 8. a8=Q+ Qxa8 9. Rb6+ Ka7 10. Rb5 { perdería sin luchar }) 8. a8=Q+ Qxa8 9. Rb6+ Ka7 10. b5! { La red de mate es cada vez más estrecha } 10... Bb7 { La única manera de parar el mate en a6. } (10... Qb7+ 11. Rxb7+ Bxb7 12. h7) 11. Ra6+! { Forzando un segundo auto-bloqueo } 11... Bxa6 12. b6# { Y de nuevo el peón tiene la última palabra : Mate. } *
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 69 - Ghenrikh Kasparian 1939- Blancas juegan y ganan"]
+[Date "2025.06.03"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 69 - Ghenrikh Kasparian 1939- Blancas juegan y ganan"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/WCOBnCgZ"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "8/8/5Pr1/3R4/pp6/8/k2B4/2K5 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.06.03"]
+[UTCTime "16:04:58"]
+[Orientation "white"]
+
+1. Bg5 { La única jugada para mantener el peón f } 1... b3 { El negro debe crear contrajuego avanzando sus peones, después de } (1... Rg8 2. Rd2+ Kb3 3. f7 Rf8 4. Rf2 { El blanco gana sin esfuerzo. }) 2. Rd2+ { Previniendo la marcha del peón y forzando al Rey negro a ir a la casilla de la esquina. } 2... Ka1 3. f7 Rxg5 { Una sorpresa; el negro permite la promoción. La alternativa } (3... a3 { falla por } 4. Rd1! Rd6 5. f8=Q b2+ 6. Kc2+ Rxd1 7. Qxa3#) 4. f8=Q Rg1+ 5. Rd1 Rg2! { El punto de la jugada 3. De pronto el negro tiene 2 amenazas de mate en 1. La alternativa } (5... b2+ { es insuficiente en vista de } 6. Kc2+ Rxd1 7. Qa3#) 6. Qa3+ Ra2 { ¿Pero ahora qué? } 7. Rd2 { el climax del estudio. El blanco entrega su Dama para lograr un inesperado patrón de mate. La lógica } (7. Qxa2+ { es insuficiente para ganar. Después de } 7... Kxa2 8. Rd2+ Ka1 9. Rb2 a3 10. Rxb3 a2 { el blanco no puede prevenir el ahogado. Tampoco sirve }) (7. Qc5 Rh2 { pero no } (7... b2+ 8. Kd2+ b1=Q+ 9. Ke1 { y el blanco gana. })) 7... Rxa3 { La alternativa } (7... b2+ { lleva a una línea ganadora prosaica: } 8. Qxb2+ Rxb2 9. Rxb2 a3 10. Rb1+ Ka2 11. Rb8 Ka1 12. Kc2 a2 13. Kb3 Kb1 14. Ka3+ { Y el peón está perdido }) 8. Rb2! Ra2 9. Rb1# *
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 70 - Laszlo Zoltan 1958- Blancas juegan y ganan"]
+[Date "2025.06.04"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 70 - Laszlo Zoltan 1958- Blancas juegan y ganan"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/QWhaJ6F3"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "7k/2P1P3/6R1/1br5/pp3p2/1P4p1/1P1P4/4K3 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.06.04"]
+[UTCTime "13:57:12"]
+[Orientation "white"]
+
+{ Laszlo Zoltan (1942-2008) fue un compositor húngaro de problemas y estudios de finales. Las databases solo tienen 27 estudios suyos, pero dos de ellos son primeros premios. Zoltan compuso su primer estudio a los 16 años. Veremos una lucha donde el blanco usa el tema Novotny no menos que 3 veces consecutivas. Esta es mi versión del estudio; en la versión original aparece un Caballo negro en d1 que es capturado como madera muerta. } 1. Rc6 { El primer Novotny. El negro no puede capturar la Torre. } 1... Re5+ 2. Kd1 Be2+ { Dirigiéndose a g4 } 3. Kc1 (3. Kc2 axb3+ 4. Kxb3 Bg4 5. Re6 Bxe6+) 3... Bg4 { Los peones blancos han sido parados de nuevo - es el momento de un segundo Novotny. } 4. Re6! { Otra vez el blanco ocupa la casilla de intersección del Alfil y la Torre negras. } 4... Rc5+ (4... Bxe6 { es insuficiente ya que después de } 5. e8=Q+ Kg7 6. c8=Q Re1+ 7. Kc2 Bxb3+ 8. Kd3 { el negro queda sin argumentos. } 8... Rxe8 9. Qxe8 g2 10. Qe5+) 5. Kb1 Bf5+ 6. d3! { Una importante pequeña jugada. Antes de pasar con el Rey a la columna a, se fuerza al Alfil a ocupar d3. } (6. Ka2 axb3+ 7. Kxb3 Bxe6+ 8. Kxb4 Rc4+ 9. Kb5 Bd7+ (9... Bf7 10. e8=Q+ Bxe8+ 11. Kxc4 Bd7) 10. Kxc4) 6... Bxd3+ 7. Ka2 axb3+ 8. Kxb3 Bb5 { Por tercera vez, el negro tiene a los peones bajo control. } 9. Rc6 { Y llega el tercer Novotny - el decisivo. } (9. Kxb4 Rxc7 10. Kxb5 Rxe7 11. Rxe7 g2) 9... Bc4+ 10. Kxb4 *
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 71 - Ernest Pogosyants 1965- Juegan blancas y hacen tablas"]
+[Date "2025.06.06"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 71 - Ernest Pogosyants 1965- Juegan blancas y hacen tablas"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/mT8fIYWS"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "K7/7k/PP3P2/8/5R1B/8/1b2p1p1/3r1n2 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.06.06"]
+[UTCTime "21:45:17"]
+[Orientation "white"]
+
+1. f7 (1. Rg4 Rd8+ 2. Kb7 Ng3 3. Rxg3 Rd7+ 4. Kc6 e1=Q 5. Kxd7 g1=Q 6. Rxg1 Qxg1 7. b7 Qd4+ 8. Kc6 Qc4+ 9. Kb6 Bd4+ 10. Ka5 Qb3) 1... Ba3 2. b7 Rb1 { El negro ha tenido éxito en evitar la promoción de los peones blancos, y ahora intenta coronar su peón g. } 3. Rg4 (3. Rb4 Bxb4 4. b8=Q g1=Q) 3... Ng3! { El mismo principio que en el estudio de Zoltan, solo que con el Caballo. El blanco tiene una respuesta adecuada: } 4. Rb4! { Un contra-Novotny. } 4... Rxb4 { El mejor intento. } 5. f8=Q Rxb7! { El punto de la jugada anterior. Ahora el blanco tiene que estar en guardia. } 6. Qf2! { La única jugada, manteniendo a los peones enemigos bajo control. Después de } (6. Qf3 Rg7! 7. Bxg3 (7. Qd3+ Kh8 8. Qb1 Bc5) 7... e1=Q! 8. Bxe1 g1=Q { El negro gana pues el blanco no tiene jaque perpetuo. }) 6... Bc5 { De nuevo l
+el mejor intento. } 7. Qxc5 e1=Q 8. Qc2+ (8. axb7 Qa1+ 9. Qa7 Qxa7+ 10. Kxa7 g1=Q+ 11. Ka8 Qa1+ 12. Kb8 Ne4 13. Be7 Qe5+ 14. Kc8 Qxe7 15. b8=Q Nd6+) 8... Qe4 (8... Kg7 9. Qxg2 Rb3 10. Bxg3 Rxg3 11. Qxg3+ Qxg3 12. a7 $10) (8... Kh6 9. Qc6+ { Y el blanco tampoco tiene problema. } 9... Kh5 10. Qd5+ Kxh4 11. Qd4+ Kg5 12. Qd5+ Kf6 13. Qc6+) 9. Qxe4+ Nxe4 10. axb7 g1=Q 11. b8=Q { Y tablas. } *
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 72 - Tim Krabbé y Jan Timman 2011- Juegan blancas y ganan"]
+[Date "2025.06.10"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 72 - Tim Krabbé y Jan Timman 2011- Juegan blancas y ganan"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/4xEeUJLr"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "8/8/1r1p2P1/1p3R1P/k2Pp3/8/P1rPp1KR/8 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.06.10"]
+[UTCTime "16:25:33"]
+[Orientation "white"]
+
+1. Rh1 (1. Kf2 e3+! 2. dxe3 Rbc6 (2... e1=Q+? 3. Kxe1 Rxh2 4. g7 Rc6 5. Rf2) 3. g7 Rb2 4. g8=Q e1=Q+ 5. Kf3 Qd1+ $10 (5... Qf1+ $10) 6. Kf4 (6. Ke4 Rxh2 $19 7. Qa8+ Kb4 8. Qxc6 Qb1+ 9. Kf4 (9. Kd5 Qxf5+) 9... Rf2+ $19) 6... Rxh2 7. Qa8+ Kb4 8. Qxc6 Rh4+ 9. Kg5 Qxh5+ 10. Kf6 Qh6+ 11. Ke7 Qxe3+ 12. Kd8 Rh8+ 13. Kc7 Rh7+ 14. Kb8 $10) 1... e3 2. Kf3 Rc1 3. Rxc1 (3. g7 exd2 4. g8=Q Rf1+ 5. Kg2 d1=Q 6. Rfxf1 exf1=Q+ 7. Rxf1 Qe2+ 8. Kg3 Qe3+ $10) 3... exd2 { y ahora viene la maniobra de Prokes: } 4. Rc4+! bxc4 5. Kxe2 c3 { [%csl Gc3] } 6. Rf1 Rb1! 7. Rxb1 c2 8. Rb4+! { Se repite el tema } 8... Kxb4 9. Kxd2 $18 *
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 73 - Geir Sune Tallaksen 2018- Juegan blancas y ganan"]
+[Date "2025.06.12"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 73 - Geir Sune Tallaksen 2018- Juegan blancas y ganan"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/3J3QL4wY"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "6r1/8/3RPP2/P7/4K2k/6p1/b4p2/4R3 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.06.12"]
+[UTCTime "16:47:27"]
+[Orientation "white"]
+
+1. Rh1+ Kg4 2. f7 Ra8 3. Rd8! Rxd8 (3... g2 4. Rg8+) 4. e7 Rd4+! (4... Bd5+ 5. Ke3 Ra8 6. e8=Q Bxh1 7. Qxa8 Bxa8 8. f8=Q Bg2 9. Ke2 $7) 5. Kxd4 Bxf7 6. Ke3 g2 7. Rh4+! Kg3 8. Rg4+! Kxg4 9. Kxf2 Kf5 10. a6 Ke6 11. a7 $18 *
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 74 - Alexey Kotov y Leopold Mitrofanov 1976- Juegan blancas y entablan"]
+[Date "2025.06.13"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 74 - Alexey Kotov y Leopold Mitrofanov 1976- Juegan blancas y entablan"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/6KbzEp8k"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "3r2R1/1p4P1/1b6/8/B1P5/6p1/8/5k1K w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.06.13"]
+[UTCTime "21:57:06"]
+[Orientation "white"]
+
+1. Rf8+ Bf2 2. Bc6! { El blanco va a por el ahogado. Después de } (2. g8=Q Rxf8 3. Qg7 Rh8+ { sería mate en 3 jugadas más. }) 2... bxc6 (2... Rd1 3. g8=Q Ke2+ 4. Kg2 Rg1+ 5. Kh3) 3. g8=Q Rxf8 4. c5! { La clave de la entrega de Alfil en la segunda jugada: ahora la Dama no puede ser capturada por el ahogado. } 4... Rf7! 5. Qg7! { La Dama blanca sigue a la Torre. } 5... Rf6 { De nuevo el negro limita el campo a la Dama blanca } 6. Qg6 { Paso a paso vamos bajando por el tablero. } 6... Rf5 7. Qg5 Rf4 8. Qg4 { El final de la danza. Ahora el negro no tiene nada mejor que capturar la Dama y es ahogado. } *
+
+
+[Event "100 Endgame Studies you must know- Jan Timman: Nº 75 - Alexey Kotov 1975- Blancas juegan y ganan"]
+[Date "2025.06.19"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies you must know- Jan Timman"]
+[ChapterName "Nº 75 - Alexey Kotov 1975- Blancas juegan y ganan"]
+[ChapterURL "https://lichess.org/study/N5gFu6ML/IWs9znBb"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "6k1/5rP1/q2r1p2/5P1K/8/8/B7/Q7 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.06.19"]
+[UTCTime "15:22:39"]
+[Orientation "white"]
+
+1. Kg6 Re6! { La mejor manera de entregar la Torre. Después de } (1... Rd5 2. Bxd5 Qa2 3. Qe5! $18 { Las blancas ganan de corrido. }) 2. Bxe6 Qa2! { La danza comienza. Las negras protegen indirectamente la Torre y amenazan jaque en g2. } 3. Qb2! { Previniendo el jaque. } 3... Qb3! { Y ahora lo amenaza en g3. } 4. Qc3 Qc4 5. Qd4 { Llegando al centro. } 5... Qd5 { Intenta jaque en g2 por segunda vez. } 6. Qe4! { El octavo sacrificio de Dama. Las blancas llevan su Dama a la otra gran diagonal y así dominan por completo a la Dama negra. } 6... Qa2 7. Qa8+ { El sacrificio final de Dama. } 7... Qxa8 8. Bxf7# *
+
+
+[Event "100 Endgame Studies You Must Know (2): Nº76 - Leonard Katsnelson 1977- Juegan blancas y entablan"]
+[Date "2025.06.20"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies You Must Know (2)"]
+[ChapterName "Nº76 - Leonard Katsnelson 1977- Juegan blancas y entablan"]
+[ChapterURL "https://lichess.org/study/ySxCKKXp/yExyGMPr"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "3q4/1P3P1P/8/8/1p6/k7/pN6/K3b3 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.06.20"]
+[UTCTime "17:38:35"]
+[Orientation "white"]
+
+1. b8=Q! Qxb8 2. f8=Q Qxf8 (2... Bc3 3. Qf2) 3. h8=Q Bc3 4. Qf6! Qd6! 5. Qd4 Qa6 6. Qd3 Qb5 7. Qe2 $7 Qc4 8. Qd3 Qb5 9. Qe2 Qxe2 $10 *
+
+
+[Event "100 Endgame Studies You Must Know (2): Nº77 - Jan Rusinek 1971- Juegan blancas y consiguen tablas"]
+[Date "2025.06.24"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies You Must Know (2)"]
+[ChapterName "Nº77 - Jan Rusinek 1971- Juegan blancas y consiguen tablas"]
+[ChapterURL "https://lichess.org/study/ySxCKKXp/wb4Yx8pU"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "2K5/2Pnk1P1/PP6/8/2b5/2n5/8/8 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.06.24"]
+[UTCTime "15:33:37"]
+[Orientation "white"]
+
+1. a7 $7 { La única jugada. Si } (1. b7 Nb5 { ó }) (1. Kb7 Bd5+ 2. Kc8 Nb5) (1. g8=Q Bxg8) 1... Ba6+ (1... Nb5 2. Kb7 Nd6+ 3. Kc6 Nf6 4. b7 Bd5+ 5. Kb6 Bxb7 6. c8=Q Nxc8+ 7. Kxb7 $10) (1... Ne4 2. Kb7) 2. b7 $7 Ne4 { Amenaza mate en 1 } 3. g8=N+ $7 Ke8 4. Nf6+ { El Caballo coronado tiene que ser sacrificado para prevenir el mate inmediato. } 4... Nexf6 { Capturando así, el negro mantiene al Rey negro en c8. La amenaza es mate en 2. } 5. a8=B! { El blanco juega por el ahogado } (5. a8=Q Nd5 { O también } (5... Ng8 { y mate a la siguiente })) 5... Ne5 { Ahora el negro va a introducir un patrón de mate diferente en la posición. } 6. Kb8 $7 Nc6+ 7. Kc8 $7 Bf1 { El Alfil negro se prepara para atacar al Rey desde el otro flanco. } 8. b8=R! { La tercera promoción menor, de nuevo intentando conseguir el ahogado. } (8. b8=Q? { es insuficiente en vista de } 8... Ba6+ 9. Qb7 Ne4 10. Qxa6 Nd6# { El blanco también puede prevenir el mate coronando Caballo, pero luego de }) (8. b8=N? Ne7+ 9. Kb7 Bg2+ 10. Nc6 (10. Kb6 Nc8+ 11. Kc5 Bxa8) 10... Bxc6+ 11. Ka7 Bd7 12. Bb7 Be6 13. Kb8 Nd7+ 14. Ka7 Nc5 { se quedaría sin esperanzas. }) 8... Ba6+ 9. Rb7 Ne4 $10 *
+
+
+[Event "100 Endgame Studies You Must Know (2): Nº78 - Oleg Pervakov- juegan blancas y ganan"]
+[Date "2025.06.28"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies You Must Know (2)"]
+[ChapterName "Nº78 - Oleg Pervakov- juegan blancas y ganan"]
+[ChapterURL "https://lichess.org/study/ySxCKKXp/31keB6dY"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "2K1k2r/5p2/5P1p/P2p4/3PB1p1/3P4/4b2P/8 w k - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.06.28"]
+[UTCTime "23:01:04"]
+[Orientation "white"]
+
+{ Hay estudios que parecen resultar tan milagrosos que uno no puede imaginar a nadie capaz de inventarlos, pero Pervakov puede crear muchas cosas cuando se trata de estudios de final.
+El estudio entero aquí presentado se resuelve alrededor de si para el negro será posible llegar a enrocar. Las maniobras ocultas del Alfil en la posición son sublimes.
+El primer movimiento marca el tono: } 1. Bh7! { Con esta entrega de Alfil, el blanco demuestra que su peón a es fuerte solo si el negro no puede enrocar. El Rey negro es así mantenido en el centro. } 1... g3! { La única forma de crear algún contrajuego. Después de } (1... Rxh7 2. a6 { el peón blanco sigue su marcha a la coronación sin contratiempos, después de lo cual el Rey negro termina en red de mate. }) (1... Bxd3 { tampoco funciona después de } 2. Bxd3 O-O+ 3. Kb7 { Y el negro tendrá que dar su Torre por el peón a. }) 2. hxg3 Bh5 { La idea de la anterior jugada. El negro va a jugar su Alfil a g6. } 3. a6 Bg6 4. Bg8!! { n movimiento sensacional. El Alfil blanco se mete en medio de las líneas defensiva negras. Insuficiente en cambio hubiera sido } (4. a7? { debido a } 4... Bxh7 5. a8=Q O-O+ { y el negro gana. }) 4... Kf8 { Con la clara intención de tomar el Alfil y llevar luego su Rey a h7. Pero el blanco desbarata la idea con } 5. Bh7! { En la jerga de los compositores, este tipo de movimientos es llamado "switchback" (montaña rusa). El Alfil ha cumplido su labor en g8 y regresa para hacer inaccesible el cuadro h7 al Rey negro. } 5... Bxh7 { No hay nada que se pueda hacer. } 6. a7 Bf5+ 7. Kc7 Kg8 8. a8=Q+ Kh7 9. Qxd5 { etc. } *
+
+
+[Event "100 Endgame Studies You Must Know (2): Nº79 - Dragutin Djaja 1972- Juegan las blancas y hacen tablas"]
+[Date "2025.06.29"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies You Must Know (2)"]
+[ChapterName "Nº79 - Dragutin Djaja 1972- Juegan las blancas y hacen tablas"]
+[ChapterURL "https://lichess.org/study/ySxCKKXp/4kPuSF96"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "8/R2Pk3/Pr6/7P/4r3/p5N1/7K/8 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.06.29"]
+[UTCTime "22:04:52"]
+[Orientation "white"]
+
+1. Nf5+ $7 (1. Nxe4 Rb2+ 2. Kh3 a2 $19) 1... Kd8 2. Ra8+ { El blanco tiene que dar el peón d para potenciar su peligroso peón a. } 2... Kxd7 3. a7 Ra6 { Ahora es claro que el blanco tiene que mover su Torre, pero ¿ cuál es la casilla adecuada? } (3... Ra4 4. Rg8 Rba6 5. Nh6) 4. Rg8! { Sin duda la casilla que buscamos intuitivamente, aunque la razón real está muy escondida. } 4... Rea4 (4... Re8 5. Rg7+ Kc6 (5... Kd8 6. Nd6 { [%cal Gd6b7] }) 6. Rg6+ Kb7 7. Nd6+ $10) 5. Nh6!! { Este es el movimiento escondido, justo cuando los recursos del blanco parecían exhaustos. Al mover el Caballo a la banda el blanco gana el control de los cuadros f7-g8-f5 y g4. El control de estas casillas es necesario para poner en marcha el mecanismo de jaque perpetuo por la columna g. } { [%cal Gg8g1] } (5. h6 a2 6. h7 a1=Q 7. h8=Q Ra2+ { con rápido mate. }) 5... Rxa7 6. Rg7+ Ke6 7. Rg6+ Ke5 8. Rg5+ Kf4 9. Rg4+ Kf3 10. Rg3+ Kf2 11. Rg2+ Kf1 12. Rg1+ { 1/2-1/2 } *
+
+
+[Event "100 Endgame Studies You Must Know (2): Nº80- D Gurgenidze y L Mitrofanov 1981- Juegan blancas y ganan"]
+[Date "2025.07.08"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies You Must Know (2)"]
+[ChapterName "Nº80- D Gurgenidze y L Mitrofanov 1981- Juegan blancas y ganan"]
+[ChapterURL "https://lichess.org/study/ySxCKKXp/OI9tfHG5"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "8/2p5/8/7p/4K3/5N2/1P4pq/5Rbk w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.07.08"]
+[UTCTime "09:06:09"]
+[Orientation "white"]
+
+1. Rb1!! (1. Re1 c5 2. Kd5 c4 3. Kc6 h4 4. Kb7 c3 5. bxc3 h3 6. Ka8 Qb8+ 7. Kxb8 h2) 1... c5 { La única oportunidad. El negro juega por el ahogado. } (1... c6 2. b4! h4 3. Rc1 h3 4. Re1 c5 5. b5 c4 6. b6 c3 7. b7 c2 8. b8=Q $18) (1... h4 2. b4 h3 (2... c6 3. Rd1 (3. Re1 c5 4. b5 c4 5. b6 c3 6. b7 c2 7. b8=Q) 3... c5 4. b5 c4 5. b6 c3 6. b7 c2) 3. b5 c5 4. b6 c4 5. b7 c3 6. b8=Q) 2. Kd5! c4 3. Kc6 h4 4. Kb7 h3 5. Ka8! c3 6. bxc3 Qb8+ 7. Rxb8 h2 8. Rh8 *
+
+
+[Event "100 Endgame Studies You Must Know (2): Nº81- Y Afek 1974- Juegan blancas y ganan"]
+[Date "2025.07.08"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies You Must Know (2)"]
+[ChapterName "Nº81- Y Afek 1974- Juegan blancas y ganan"]
+[ChapterURL "https://lichess.org/study/ySxCKKXp/IahoB7YJ"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "8/3pp3/8/3P3p/P1P3p1/4K3/6Pk/8 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.07.08"]
+[UTCTime "20:30:12"]
+[Orientation "white"]
+
+1. a5 { El blanco tiene que empezar empujando su peón a. La alternativa es } (1. d6 { Para abrir la gran diagonal h1-a8, pero después de } 1... exd6 2. a5 Kxg2 3. a6 g3 (3... Kh2 4. a7 g3 5. a8=Q g2 { [%csl Gh5] } 6. Qa2 Kh1 7. Qa8) 4. a7 Kh2 5. a8=Q g2 6. Qa2 Kh1 $10 { el blanco no puede ganar. }) 1... h4 { El negro no puede perder ningún tiempo; en caso de } (1... Kxg2 2. a6 { El blanco gana la carrera de peones, con un conocido ataque final: } 2... g3 3. a7 Kh2 4. a8=Q g2 5. Qa2 Kh1 6. Qxg2+ Kxg2 7. c5 h4 8. c6 dxc6 9. dxc6 h3 10. c7 h2 11. c8=Q h1=Q 12. Qg4+ Kh2 (12... Kf1 13. Qe2+ Kg1 14. Qf2#) 13. Kf2 $18) 2. d6! { Ahora si! En caso de } (2. a6 h3 { el negro no tendría problemas. } 3. gxh3 (3. g3? Kxg3 4. a7 h2 5. a8=Q h1=Q $19) 3... g3 4. a7 g2 5. a8=Q g1=Q+ $10) 2... e5! (2... h3 3. gxh3 g3 4. dxe7 g2 5. e8=Q g1=Q+ 6. Ke2 Qg2+ (6... Qd4 7. Kf3 Qd3+ 8. Qe3 { y se acaban los jaques }) 7. Kd3 Qxh3+ 8. Qe3 Qf5+ 9. Kd4 Qxa5 10. Qe5+) (2... exd6 3. a6 h3 (3... Kxg2 4. a7 g3 5. a8=Q+ Kh2 6. Kf3 g2 7. Kf2 (7. Qa2 h3 8. Kg4 Kh1 9. Kxh3 g1=Q 10. Qa8+) 7... h3) 4. g3 Kg1 5. a7) 3. a6 h3 4. g3! { Una pequeña e importante jugada, que permite al blanco seguir ganando la carrera de peones } (4. gxh3 g3) 4... Kxg3 5. a7 { La posición crucial. El negro puede jugar para el ahogado de 2 maneras: } 5... e4 (5... h2 6. a8=B! (6. a8=Q? e4 { y el ahogado no se puede evitar } 7. Qxe4 h1=Q $10) 6... Kh3 7. Kf2 g3+ 8. Kf1 { Y el blanco ha parado los peones }) 6. a8=R { Ahora, si } (6. a8=B Kh2 { y gana el negro. }) (6. a8=Q h2 7. Qxe4 h1=Q $10) 6... h2 7. Rh8 { Parando el peón h y evitando los ahogados. El blanco gana fácil } 7... Kg2 8. Kxe4 g3 9. Kf4 Kf2 10. c5 g2 11. Rxh2 *
+
+
+[Event "100 Endgame Studies You Must Know (2): Nº82- Milan Vukcevich 1957- Juegan las blancas y hacen tablas"]
+[Date "2025.07.09"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies You Must Know (2)"]
+[ChapterName "Nº82- Milan Vukcevich 1957- Juegan las blancas y hacen tablas"]
+[ChapterURL "https://lichess.org/study/ySxCKKXp/ESTrUkSK"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "8/3B4/k7/4B3/7b/8/5pP1/7K w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.07.09"]
+[UTCTime "22:35:28"]
+[Orientation "white"]
+
+1. Bc8+ Kb5 2. Bd7+ Kc4 { La alternativa } (2... Kb4 { permite al blanco acelerar la ruta de tablas: } 3. Bd6+ Kc4 4. Be6+ Kd4 5. Be5+ Kd3 6. Bf5+ Ke3 7. Bf4+ { Y hemos llegado a la parte final del estudio en su línea principal, donde las blancas consiguen tablas de igual manera: } 7... Ke2 8. Bg4+ Ke1 9. Bg3! Bxg3 10. Be2!) 3. Be6+ Kd3 4. Bf5+ Ke2 5. Bg4+ Kd2 { La primera fase ha terminado. El blanco ya no tiene más jaques con su Alfil de casillas blancas y empieza a usar también el otro Alfil. } (5... Ke1 6. Bc3+) 6. Bf4+ Kd3 7. Bf5+ Kd4 8. Be5+ Kc4 { Ahora tenemos un nuevo patrón. El negro maniobra de tal modo que fuerza a dar jaques alternos con ambos Alfiles. } 9. Be6+ Kc5 10. Bd6+ Kb5 11. Bd7+ Kb6 12. Bc7+ Ka6 13. Bc8+ Ka7 14. Bb8+ Kb6 { Y llegamos a la fase final. De nuevo el negro obliga a dar jaque alternos a los Alfiles, intentando dejarlos exhaustos , sin jaques. } 15. Bc7+ Kb5 16. Bd7+ Kc5 17. Bd6+ Kc4 18. Be6+ Kd4 19. Be5+ Kd3 20. Bf5+ Ke3 21. Bf4+ Ke2 22. Bg4+ Ke1 { Da la impresión de que las largas maniobras han conseguido su objetivo. El blanco no tiene un jaque sensible, pero de pronto puede ahora jugar al ahogado entregando ambos Alfiles: } 23. Bg3! { La primera entrega. El negro tiene que aceptarla ya que peón está clavado. } 23... Bxg3 24. Be2! { Y la segunda entrega } 24... Kxe2 { Y el blanco queda ahogado } *
+
+
+[Event "100 Endgame Studies You Must Know (2): Nº 83- Yehuda Hoch 1994- Juegan blancas y ganan"]
+[Date "2025.07.11"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies You Must Know (2)"]
+[ChapterName "Nº 83- Yehuda Hoch 1994- Juegan blancas y ganan"]
+[ChapterURL "https://lichess.org/study/ySxCKKXp/WKCGmIXd"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "8/8/4P1R1/8/P1N1nrP1/8/8/5k1K w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.07.11"]
+[UTCTime "21:53:43"]
+[Orientation "white"]
+
+{ En la posición inicial, el blanco tiene 3 peones limpios de ventaja. Aún así, la victoria no es simple dada la posición insegura de su Rey. } 1. e7 { El negro por supuesto no puede parar el peón rey, pero tiene otras amenazas en la posición. } 1... Rf3 { Amenaza mate } 2. Nd2+! { Una entrega de Caballo para desviar el Caballo enemigo. La alternativa } (2. Kh2 { es insuficiente para ganar después de } 2... Rf2+ 3. Kh3 Rf3+ { y el blanco no puede subir con el Rey debido al mate: } 4. Kh4?? Kg2 $18 5. g5 Nf2 6. Ne3+ Rxe3) (2. Rh6 Nf2+ 3. Kh2 Nxg4+) 2... Nxd2 3. Rf6! { El segundo sacrificio, esta vez para desviar la Torre. } 3... Rxf6 4. e8=Q Rh6+ 5. Qh5 { Se ha evitado el mate, pero la lucha continúa. } 5... Ne4! { Bonita respuesta. } (5... Rxh5+ 6. gxh5) 6. Kh2 { Capturar la Torre llevaría inevitablemente a tablas después de } (6. Qxh6 Nf2+ 7. Kh2 Nxg4+ 8. Kh3 (8. Kh1 Nf2+) (8. Kg3 Nxh6 9. Kf4 Nf7 10. Ke4 Ke2 11. a5 Nd6+ 12. Kd5 Nc8 13. Kc6 Kd3 (13... Na7+ 14. Kb7 Nb5 15. Kb6 Nd6 16. a6 Nc8+ 17. Kb7 Nd6+ 18. Kb8 (18. Kc6 Nc8 19. Kc7 Na7 20. Kb7 Nb5 21. Kb6 Nd6) 18... Nb5) 14. Kc7 Na7 15. Kb7 Nb5 16. Kb6 Kc4) 8... Nxh6 9. a5 { [%csl Gc7,Gb6][%cal Gh6c6] } 9... Nf7 10. a6 Ng5+ 11. Kg4 Ne6 { y el Caballo lega a tiempo de parar el peón. } 12. Kf5 Nd4+ 13. Ke5 Nb5 { [%csl Gd6,Gd5,Gd4] } 14. Kd5) 6... Nf6 { Tratando de forzar al blanco a tomar la Torre, pero el hay una intermedia: } 7. Qh3+! { El climax del estudio. Las blancas fuerzan al Rey a colocarse en f2, con lo que ese cuadro será inaccesible al Caballo } 7... Kf2 (7... Ke2 8. g5 Rxh3+ 9. Kxh3 Ne4 10. g6 { etc. }) 8. Qxh6 (8. g5 Ng4+ 9. Kh1 Rxh3#) 8... Nxg4+ 9. Kh1! Nxh6 10. a5 $18 { [%cal Gh6f7,Gf7d8,Gd8e6,Ge6c7] } 10... Nf7 11. a6 Ne5 12. a7 Nd7 13. a8=Q *
+
+
+[Event "100 Endgame Studies You Must Know (2): Nº84- S. Zakharov y L. Katsnelson 1993- Juegan blancas y hacen tablas"]
+[Date "2025.07.13"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies You Must Know (2)"]
+[ChapterName "Nº84- S. Zakharov y L. Katsnelson 1993- Juegan blancas y hacen tablas"]
+[ChapterURL "https://lichess.org/study/ySxCKKXp/e8mVdo7Q"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "7B/3N4/8/4K3/3p4/5k2/8/b7 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.07.13"]
+[UTCTime "13:26:42"]
+[Orientation "white"]
+
+{ Casi todas las posiciones de Dama contra Alfil y Caballo son ganadoras para el bando con la Dama. Esto ya era conocido en el siglo 19. Pero en 1903, el compositor alemán de estudios de finales Mark Karstendt (1868-1945) descubrió que es posible crear una fortaleza con Caballo y Alfil.
+Más tarde, S. Zakharov (1952-2019) compuso algunos estudios que terminan en una fortaleza.
+El estudio aquí presente, en colaboración con L. Katsnelson, es uno de los más instructivos con el tema.
+La posición inicial es única. El peón pasado negro está solo en d4, pero no puede ser parado de ninguna manera. Por tanto está claro que va a aparecer un final de Dama vs. Alfil y caballo. } 1. Kf5! { La única jugada para el Rey. Después de } (1. Ke6 d3 2. Bxa1 d2 3. Bh8 d1=Q 4. Ne5+ Kf4 { La situación es sin esperanza para el blanco }) 1... d3 { El peón imparable empieza su marcha. } 2. Bxa1 d2 3. Bh8! { El Alfil regresa. Como podremos ver, el blanco tiene que preservar la casilla g7 para el Rey.
+Después de } (3. Bg7 d1=Q 4. Ne5+ Kg3 5. Kg6 Qc2+ 6. Kf7 (6. Kh6 Kf4 7. Ng6+ Kf5 8. Nh4+ Ke6) 6... Qh7 { No hay fortaleza. }) 3... d1=Q 4. Ne5+ Kg3 5. Kg6 { El Rey blanco corre hacia la esquina. } 5... Qh1 (5... Qc2+ 6. Kg7) 6. Kg7! { Un movimiento crucial. Después de } (6. Bg7 Kf4 (6... Qb1+) 7. Kf7 Qh7 { El negro gana (mate en 33) }) 6... Qa8 { La alternativa } (6... Kf4 { se encuentra con } 7. Kg8 Kf5 8. Bg7! { Y aquí hemos alcanzado la fortaleza de Karstedt. La posición central del Caballo-cubierta firmemente por el Alfil, mantiene al Rey negro a distancia. Las blancas no pueden ser puestas en zugzwang. }) 7. Kh7 { Justo a tiempo. } 7... Qe4+ 8. Kg8 Qd5+ 9. Kh7 Qe6 10. Bg7 { Y de nuevo se alcanza la fortaleza de Karstedt. } { [%csl Gg6,Gf7,Gf8,Gh6,Gf6] } *
+
+
+[Event "100 Endgame Studies You Must Know (2): Nº85- Vitaly Halberstadt 1937- Juegan blancas y ganan"]
+[Date "2025.07.14"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies You Must Know (2)"]
+[ChapterName "Nº85- Vitaly Halberstadt 1937- Juegan blancas y ganan"]
+[ChapterURL "https://lichess.org/study/ySxCKKXp/JY1OgRlC"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "4NN2/4P3/1k6/b7/2n5/8/K7/8 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.07.14"]
+[UTCTime "22:31:49"]
+[Orientation "white"]
+
+{ El primer movimiento es obvio } 1. Kb3 { Antes de mover uno de los Caballos, el blanco quita el acceso a la casilla b4 al Alfil y ataca al Caballo negro. } (1. Nd7+ Kc6 (1... Kb5 2. Nc7+) (1... Ka7 2. Kb3 Ne3 (2... Nd2+ 3. Ka4)) (1... Kb7 2. Nc5+ Kc6 3. Nf6 Nd6) 2. Ne5+) 1... Bb4! { De todos modos! El negro entrega el Alfil para llevar al blanco a una casilla peor. } (1... Kc5 { es insuficiente por varias razones. El blanco gana de manera simple con } 2. Nf6 Nd6 3. Ne4+) (1... Nd2+ 2. Ka4 Ne4 3. Nd7+ Kc6 4. Nef6 Nd6 5. Ne5+ Kc5 (5... Kc7 6. Kxa5 Nb7+ 7. Kb5 Nd6+ 8. Kb4) 6. Kxa5 Nb7+ 7. Ka6 Nd6 8. Nf7 Nb5 9. Ne4+ Kb4 (9... Kc6 10. e8=Q+) 10. Kb6) 2. Kxb4 Ne5 { Amenazando jaque en c6 } 3. Nd7+! { El blanco entrega uno de sus Caballos para llevar al Caballo negro a una casilla desfavorable. } 3... Nxd7 { Y aquí alcanzamos la posición original del estudio de Halberstadt. El final de Caballos parece simple, pero requiere de gran precisión del blanco. } 4. Ka3! { La primera retirada. El blanco selecciona una casilla para su Rey donde está a salvo de los jaques. La alternativa } (4. Kc3 { falla por } 4... Kc5 5. Nd6 (5. Kd3 Ne5+ 6. Ke4 Nc6) 5... Nf6 { Y el blanco no tiene jaque de Caballo en e4.
+Tampoco puede el blanco mover su Caballo. Si }) (4. Nc7 Nf6 { Y el blanco no tiene jaque en d5. }) 4... Kc6 { El negro se pone lo más cerca posible del peón pasado. } 5. Ka2! { De vuelta a la casilla de salido! Después de otros movimientos de Rey, el negro tendría un jaque salvador. Por ejemplo: } (5. Kb2 Ne5 6. Nf6 Nc4+ 7. Kc3 Nd6 $10) (5. Kb4 Nc5 6. Nf6 Na6+ 7. Kc4 Nc7 $10) 5... Kc5 { O } (5... Kb6 6. Nc7 Nf6 7. Nd5+! $18) 6. Nd6 Nf6 7. Ne4+! { Un eco de la variante anterior. } 7... Nxe4 8. e8=Q $18 *
+
+
+[Event "100 Endgame Studies You Must Know (2): Nº86- Gia Nadareishvili 1966- Juegan blancas y ganan"]
+[Date "2025.07.15"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies You Must Know (2)"]
+[ChapterName "Nº86- Gia Nadareishvili 1966- Juegan blancas y ganan"]
+[ChapterURL "https://lichess.org/study/ySxCKKXp/Jo8n1Tfe"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "8/3K1kp1/2B4p/4p1p1/3pP3/6P1/P6n/8 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.07.15"]
+[UTCTime "22:45:01"]
+[Orientation "white"]
+
+{ El estudio más brillante que termina con promoción de Torre, es el de Nadadeisvili. Desde una posición completamente natural, va surgiendo gradualmente la posibilidad de un ahogado por parte del negro. El blanco debe proceder con máxima sutileza para evitarlo.
+El estudio es una versión de Didukh. } 1. a4 { El peón torre, el gran enemigo del caballo, inicia su marcha. } (1. Bb5 h5 2. a4 h4 3. g4 (3. gxh4 gxh4 4. a5 h3 5. a6 Ng4 6. a7 h2 7. a8=Q h1=Q 8. Qe8+ Kf6 9. Qf8+ Kg5 10. Qf5+ Kh4 11. Qh7+ Nh6) 3... h3 4. a5 Nxg4 5. Bf1 h2 6. Bg2 d3) 1... d3 2. a5 d2 3. Ba4 { El blanco ha ganado fácilmente la carrera de peones. Parece que la lucha está decidida, pero ahora el negro empieza a trabajar en la construcción del ahogado. } 3... Ng4 4. Bd1! { Un movimiento importante. Si el blanco empujara enseguida el peón con } (4. a6 { el negro tendría éxito con su plan: } 4... Kg6 5. a7 Kh5 6. a8=Q g6 { seguido de la promoción del peón d, con ahogado. ¡Una salvación milagrosa! }) 4... Nf2 5. Bb3+ Kg6 6. a6 { La diferencia con la variante anterior, es que ahora el Alfil está en b3, y no en a4, lo cual es de una importancia crucial. } 6... Ng4 7. a7 Kh5 8. a8=R! { Gracias a esta promoción, el blanco evita el ahogado. } (8. a8=Q g6) 8... g6 9. Ra1 { Ahora se ve claro el motivo de 4.Ad1: la columna a quedó abierta para la futura Torre promocionada. } 9... d1=Q+ 10. Rxd1 $18 { Este es el estudio favorito de Botvinnik } *
+
+
+[Event "100 Endgame Studies You Must Know (2): Nº87- Vlacheslav Anufriev y Boris Gusev- Juegan las blancas y entablan."]
+[Date "2025.07.27"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies You Must Know (2)"]
+[ChapterName "Nº87- Vlacheslav Anufriev y Boris Gusev- Juegan las blancas y entablan."]
+[ChapterURL "https://lichess.org/study/ySxCKKXp/lbz6AfPk"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "8/6KP/6P1/8/3k4/8/p6B/b7 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.07.27"]
+[UTCTime "22:31:32"]
+[Orientation "white"]
+
+1. Kg8 (1. Kf7 Kd5 (1... Ke4 2. Kg8 Bb2 3. h8=Q Bxh8 4. Kxh8 a1=Q+ 5. g7 Qf6 6. Kh7 Qf5+ 7. Kh6 Qf7 8. Kh7 Kf5 9. Bd6 Qg6+ 10. Kh8 Qh6+) 2. g7 Bxg7 3. Kxg7 a1=Q+ 4. Kg8 Qa8+ 5. Kg7 Qb7+ 6. Kg6 (6. Kg8 Ke6) 6... Ke6 7. h8=Q Qg2+ 8. Kh7 Kf7) 1... Ke4 (1... Kd5 2. Bf4 Bb2 3. Bc1! Bc3 4. Bd2 Bh8 5. Kxh8 a1=Q+ 6. Kg8 Qa8+ 7. Kg7 Qb7+ 8. Kh6 Qb2 9. Bg5 (9. g7?? Qf6+ 10. Kh5 Qxg7) 9... Qe5 10. g7 Qe6+ 11. Kh5 Qh3+ $10) 2. Bd6! Kf5 (2... Bc3 3. Bb4 Bd4 4. Bc5 Be5 5. Bd6 Bh8 6. Bf8 a1=Q 7. g7) 3. Bf8! { Preparando una trampa de ahogado. } 3... Bh8! (3... Kxg6 4. h8=Q Bxh8 5. Bg7 $10) 4. g7 a1=Q 5. gxh8=N! (5. gxh8=Q? Qa2+ 6. Kg7 Qb2+ 7. Kg8 Qb3+ 8. Kg7 Qc3+ 9. Kg8 Qc4+ 10. Kg7 Qd4+ 11. Kg8 Qd5+ 12. Kg7 Qe5+ 13. Kg8 Qe6+ 14. Kg7 Qg6#) 5... Qa2+ 6. Nf7 Kg6 7. h8=N+! $10 *
+
+
+[Event "100 Endgame Studies You Must Know (2): Nº88- Alexander Kazantsev 1964 - Juegan blancas y ganan"]
+[Date "2025.07.29"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies You Must Know (2)"]
+[ChapterName "Nº88- Alexander Kazantsev 1964 - Juegan blancas y ganan"]
+[ChapterURL "https://lichess.org/study/ySxCKKXp/Ql2s0jbr"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "8/5pB1/7b/6qp/1RK2N1k/4P3/6PP/8 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.07.29"]
+[UTCTime "22:36:19"]
+[Orientation "white"]
+
+1. Bc3! { El blanco tiene que retroceder el Alfil } (1. Ng6+ { de inmediato no vale: } 1... Qxg6 2. Kd5+ Kg5 3. h4+ Kf5 4. g4+ Qxg4! (4... hxg4 5. Rf4+ (5. e4+ Kf4 6. Be5+) 5... Bxf4 6. e4#) 5. Rxg4 Kxg4 6. Bxh6 Kxh4 { Y el final es fácilmente sostenible para las negras: } 7. Ke4 Kg3 8. Kf5 h4 9. e4 Kg2 10. Bf4 Kf3 11. Bd6 h3 12. Bf4 Kg2 13. e5 (13. Kf6 Kf3) 13... Kf3 14. Kg5 Kg2 15. Kh4 h2 16. Bxh2 Kxh2 17. Kg4 Kg2 18. Kf5 Kf3 19. Kf6 Kf4) (1. Kb3 Qxg7 2. Nh3+ Qg4) 1... Qe7 { El mejor chance, el negro trata de crear espacio para sus piezas. Insuficiente es } (1... Kg4 { en vista de } 2. Kb3 { y no hay forma de escapar para el Rey negro. La Dama negra también `puede retroceder a g8: }) (1... Qg8 { Ahora no hay una victoria directa para las blancas, pero se las pueden arreglar para paralizar por completo al negro: } 2. Kd3 Qh7+ (2... Bxf4 3. Bf6+ (3. Rxf4+ Kg5 4. h4+ Kh6 5. Rf6+ Kh7)) 3. Kd2 Kg4 4. Nd5+ Kf5 5. Rb5 Ke6 6. Nf6 Qg6 7. Rb6+ Kf5 8. g3 Bg5 9. Bd4 (9. Ke2) 9... Bh6 10. Ke2 { Y no hay defensa contra la amenaza e4. }) 2. Ng6+! { El comienzo de una extraordinaria combinación de mate. } 2... fxg6 3. Bf6+! { Segundo sacrificio, con el mismo propósito que el primero. } 3... Qxf6 4. Kd5+ { La mejor descubierta, el blanco tiene que centralizar el Rey para que su combinación de mate tenga éxito. } 4... Kg5 5. h4+ Kf5 6. g4+! { Con esta entrega de peón el blanco fuerza un tercer auto bloqueo. } 6... hxg4 7. Rf4+ { Cuarto sacrificio y cuarto auto bloqueo } 7... Bxf4 8. e4# { Un mate impresionante. } *
+
+
+[Event "100 Endgame Studies You Must Know (2): Nº 89- David Gurgenidze 1979- Juegan blancas y ganan"]
+[Date "2025.07.30"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies You Must Know (2)"]
+[ChapterName "Nº 89- David Gurgenidze 1979- Juegan blancas y ganan"]
+[ChapterURL "https://lichess.org/study/ySxCKKXp/4BQKDGTC"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "3B3Q/k1P1P3/8/6r1/8/8/2p1p2K/3r4 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.07.30"]
+[UTCTime "21:52:47"]
+[Orientation "white"]
+
+{ Una posición de mate en la que los dos escapes para el Rey están ocupados por Damas coronadas. Gurgenitze logró componer un estudio con este desenlace. Esta es mi versión del estudio, con la que hay una variante extra en la que ambos bandos coronan Caballos. } 1. Qc3 { Absolutamente forzada. El blanco ha de tener controlados los peones negros antes de coronar. } (1. c8=N+ Ka8 2. Qc3 c1=Q { [%csl Gb1] } 3. Qxc1 Rxc1 4. e8=Q Rh5+ 5. Qxh5 e1=Q) 1... Rh5+ (1... e1=Q 2. c8=N+ Ka8 3. Qc6+ Kb8 4. Qb6+ Kxc8 5. Qc7#) (1... c1=Q 2. Qxc1 Rh5+ (2... Rxc1 3. e8=Q e1=Q 4. Qxe1 Rxe1 5. c8=Q Re2+ 6. Kh3 Re3+ 7. Kh4 { Y los jaques se terminan. } 7... Rge5 8. Qc7+ Ka8 9. Qc6+ Kb8 10. Bc7+) 3. Kg2 Rxc1 4. e8=Q e1=Q 5. Qxe1 Rhc5 6. Qe6 R5c3 7. Qf5 Rc5 8. Qe6 R5c3 9. Bg5 R1c2+ 10. Kf1 Rxc7 11. Bd2 Kb7 12. Ke2) 2. Kg2 Rg5+ 3. Kf3 { Ahora el negro puede sacrificar la Torre de 2 maneras: } 3... Rg3+ 4. Kxg3 Rd3+ 5. Qxd3 e1=Q+ 6. Kg2 c1=Q { El negro ha tenido éxito en promocionar sus 2 peones. Ahora viene una serie de jaques de dama que llevan sistemáticamente el Rey negro a una red de mate. } 7. Qd4+ Kb7 (7... Ka6 8. c8=Q+) 8. Qd5+ Ka7 9. Qa2+ Kb7 10. Qb3+ Kc8 (10... Ka6 11. c8=Q+ Qxc8 12. Qb6#) (10... Ka7 11. Qb8+ Ka6 12. c8=Q+) 11. Qb8+ Kd7 12. Qb5+ Kc8 (12... Kd6 13. Qd3+) 13. Qa6+ Kd7 14. Qa4+ Kc8 15. Qa8+ Kd7 16. c8=Q+! Qxc8 17. Qd5+ Ke8 18. Qg8+ Kd7 19. e8=Q+ Qxe8 20. Qd5# { Mate. Una maravillosa geometría. } *
+
+
+[Event "100 Endgame Studies You Must Know (2): Nº90 - Gijs Van Breukelen 1990- Blancas juegan y ganan"]
+[Date "2025.07.31"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies You Must Know (2)"]
+[ChapterName "Nº90 - Gijs Van Breukelen 1990- Blancas juegan y ganan"]
+[ChapterURL "https://lichess.org/study/ySxCKKXp/k0tFM2Mc"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "2K3nn/8/P6p/7k/8/2p1p1P1/2B5/8 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.07.31"]
+[UTCTime "22:24:11"]
+[Orientation "white"]
+
+1. a7 Ne7+ 2. Kd7 (2. Kc7 e2 (2... Nd5+ 3. Kc6 e2) 3. a8=Q e1=Q 4. Qf3+ Kg5 5. Qf4+ Kh5 6. Qh4#) 2... Nd5 3. a8=Q! (3. Be4 Nb6+ 4. Kc7 e2 5. Bf3+ Kg5 6. Bxe2 c2) (3. Ke6) 3... Nb6+ 4. Ke6 Nxa8 5. Kf5 e2 6. Be4 e1=N 7. Bd5 (7. Bc6? Nc7 8. Ba4 c2) 7... c2 (7... Nc7 8. Bc4) (7... Nb6 8. Bc6) 8. Bc4 c1=N 9. Bb5 Nc7 10. Ba4 Ne2 11. Bd1 Nf3 12. Bxe2 *
+
+
+[Event "100 Endgame Studies You Must Know (2): Nº91- Viktor Evreinov 1959- Juegan blancas y ganan"]
+[Date "2025.08.05"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies You Must Know (2)"]
+[ChapterName "Nº91- Viktor Evreinov 1959- Juegan blancas y ganan"]
+[ChapterURL "https://lichess.org/study/ySxCKKXp/bUr7dJy4"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "6bk/7p/2q1PP2/2Pp4/p2R4/5K2/8/B7 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.08.05"]
+[UTCTime "13:18:25"]
+[Orientation "white"]
+
+1. Re4!! { Un movimiento maravilloso. Con este sacrificio de Torre, el blanco cambia la intersección de ambas diagonales. } (1. f7 { Es insuficiente para ganar. Después de } 1... Bxf7 2. exf7 (2. Rg4+ d4+ 3. Kg3 Bg6 4. Rxd4 Kg8 5. Rd8+ (5. Rd6 Qc7 6. Kg4 Qe7 7. Rb6 Bf5+) 5... Be8) 2... Kg7 3. Rf4+ d4+ 4. Kf2 Kf8 5. Bxd4 Qg6 { El blanco no pude ganar; el peón de c5 estorba al Alfil }) 1... dxe4+ 2. Kg2! { El blanco mantiene el Rey en la gran diagonal. Después de otras retiradas, el negro tendría jaques muy molestos. } (2. Kg3 Qc7+ 3. Kg2 Bf7) (2. Kf4 Bf7) 2... e3+ (2... h5 3. f7+ Kh7 4. f8=Q e3+ 5. Kg1 Qb7 6. Qf5+ Kh6 7. Bf6 { [%cal Gf5g5,Gg5h5] }) 3. Kg1! Bf7 { Una medida de emergencia para mantener la diagonal cerrada. } 4. exf7 Qxc5 { Y ahora el último golpe: } 5. f8=Q+ Qxf8 6. f7+ { Finalmente la diagonal del Alfil quedó abierta. El negro tiene un último intento } 6... Qg7+ 7. Kh2 Qxa1 8. f8=Q# *
+
+
+[Event "100 Endgame Studies You Must Know (2): Nº92- Jan Rusinek 1971- Juegan blancas y ganan"]
+[Date "2025.08.06"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies You Must Know (2)"]
+[ChapterName "Nº92- Jan Rusinek 1971- Juegan blancas y ganan"]
+[ChapterURL "https://lichess.org/study/ySxCKKXp/mfPJgqEr"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "5Q2/3P4/rq3B2/6pp/6k1/4p3/1pP1p1PP/6K1 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.08.06"]
+[UTCTime "20:42:46"]
+[Orientation "white"]
+
+1. h3+ Kh4 (1... Kf5 2. Bxb2+ Ke6 3. Qe8+ Kf5 4. Qf7+ Ke4 (4... Qf6 5. Bxf6 e1=Q+ 6. Kh2 Rxf6 7. Qd5+ Kg6 8. d8=Q) 5. Qf3#) 2. Be5 { Un movimiento importante, asegurando a su Rey y restringiendo aún más al Rey negro. Se amenaza mate, empezando con g3+ } 2... e1=Q+ 3. Kh2 Qg1+ { El primer sacrificio de Dama } 4. Kxg1 e2+ 5. Kh2 Qg1+ { Y ahora el segundo sacrificio. } 6. Kxg1 Ra1+ (6... e1=Q+ 7. Qf1 Qxf1+ 8. Kh2 Qf2 9. d8=Q b1=Q 10. Qd4+ g4 (10... Qxd4 11. g3#) 11. Qd8+ Rf6 12. Bxf6+ Qxf6 13. Qxf6#) 7. Kh2 Rh1+ 8. Kxh1 e1=Q+ 9. Qf1! { El primer sacrificio de Dama del blanco. La Dama negra es obligada a mover a una casilla menos favorable. } 9... Qxf1+ (9... Qxe5 10. Qf2+ Qg3 11. Qd4+ Qf4 (11... Qg4 12. Kh2 Qf4+ 13. g3#) 12. Qxf4+ gxf4 13. d8=Q+) 10. Kh2 Qf2 11. d8=Q Qg1+ { Tercer sacrificio de Dama negra. } (11... b1=Q 12. Qd4+ g4 (12... Qf4+ 13. Qxf4+ gxf4 14. Bf6#) 13. Bf6+) 12. Kxg1 b1=Q+ 13. Qd1! { Y el segundo contra sacrificio. El blanco tiene que prevenir el ahogado que sigue luego de } (13. Kh2 Qg1+) 13... Qxd1+ 14. Kh2 { Una situación increíble. El blanco tiene 2 amenazas de mate y el negro no puede prevenir ambas. } 14... Qe1 (14... Qe2 15. Bg3#) 15. g3+ Qxg3+ 16. Bxg3# *
+
+
+[Event "100 Endgame Studies You Must Know (2): Nº93- Jan Timman 2019- Juegan blancas y ganan"]
+[Date "2025.08.07"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies You Must Know (2)"]
+[ChapterName "Nº93- Jan Timman 2019- Juegan blancas y ganan"]
+[ChapterURL "https://lichess.org/study/ySxCKKXp/Gtx6gjjP"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "7B/5p2/1p6/1P6/7p/b5k1/p1Pp4/4RK2 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.08.07"]
+[UTCTime "18:50:35"]
+[Orientation "white"]
+
+1. Rd1 { Un sobrio movimiento inicial. La alternativa } (1. Re3+ { para colocar la Torre en d3, es insuficiente para ganar porque permite al Alfil negro cubrir al peón "d" desde el otro lado de la diagonal c1-h6. El negro entrega un peón a tal fin: } 1... Kg4 2. Rd3 f6! 3. Bxf6 Be7 4. Ba1 Bg5 $10 { y el negro no tiene nada que temer. } 5. c4 h3 6. c5?? (6. Kf2 h2 7. Kg2 Kf5 8. c5 bxc5) 6... Be3 $19) 1... Bc1 2. Ke2 h3 3. Rg1+ { No } (3. c4 { en vista de } 3... Kg2 4. c5 Ba3! 5. c6 Bd6 { Y el blanco no puede ganar } 6. Rxd2 h2 7. Kd3+ Kf3 8. Rd1 Kg2 9. Kc3 h1=Q 10. Rxh1 Kxh1 11. Kb2 Kg2 12. Kxa2 f5 13. Kb3 Kf3 14. Bd4 Bc7 15. Kc4 Ke4) 3... Kh2 { Si el negro retrocede a la quinta línea, el blanco no tiene problema para controlar a los peones pasados. } (3... Kf4 4. Rf1+ Ke4 5. Rh1 (5. Rxf7 d1=Q+ 6. Kxd1 Bf4 7. Bb2 Kf3 8. Be5 Ke4 9. Ba1 (9. Rxf4+ Kxe5) 9... h2 10. Rh7 Kf3 11. Ke1 Kg2 12. Ke2 h1=Q 13. Rxh1 Kxh1 14. Kd3 Kg2 15. Kc4 Kf3 16. Kb3 Ke4 17. Kxa2 Kd5) 5... Kf5 6. Ba1 (6. Rxh3 f6 7. Rf3+ Ke4 8. Bxf6 d1=Q+ 9. Kxd1 Kxf3 10. Kxc1) 6... Kg4 7. Rg1+ Kf4 8. c4 Ba3 9. Rh1 Kg3 10. Be5+ Kg4 11. Kxd2 { [%csl Ga3] }) 4. Kf2 { El fin de la primera fase. El blanco introduce una amenaza de mate. El negro, por su parte, lucha por un ahogado. } 4... f6 { El primer sacrificio de peón. } 5. Bxf6 Bb2 { Y ahora una entrega de pieza. El estudio se acerca a su climax. } 6. c3!! { El blanco también sacrifica un peón, pero con una intención totalmente diferente. Para entender realmente la posición, hay que ver que ocurre en caso de la directa. Esta claro que el negro cederá sus peones "a" y "d". Esto se ve fácil } (6. Bxb2 d1=N+ 7. Rxd1 a1=Q { y si el blanco toma la Dama es ahogado. Pero el blanco aún tiene el fantástico golpe } 8. Rh1+ { Este jaque de Torre es conocido en una posición ligeramente distinta en un estudio de Makletvsov. Pero en esta ocasión no es suficiente para el triunfo porque después de } 8... Kxh1 9. Bxa1 h2 10. Kg3 Kg1 11. Bd4+ Kh1 12. Bc5 bxc5 13. Kf2 c4 14. b6 c3 { y la partida termina en empate por ahogado. Esta es la causa por la que el blanco entrega el peón c. } 15. b7) 6... Bxc3 7. Bxc3 d1=N+ { El negro también puede revertir el orden de la coronación, lo que da lugar a una segunda . variante principal, que sigue: } (7... a1=Q 8. Rxa1 { no } (8. Bxa1 { en vista de } 8... d1=N+ 9. Kf1 Ne3+ { y es tablas porque el blanco tiene que estar cubriendo de continuo su Torre }) 8... d1=N+ 9. Kf1 Nxc3 { y ahora el maravilloso sacrificio de Torre } 10. Ra5!! { Tenemos una posición de zugzwang mutuo. Si jugase el blanco, la Torre no podría mover pues está defendiendo el peón "b". Pero es el turno del negro. Si toma la Torre, el peón coronará. Mientras que si } 10... Nd5 (10... bxa5 11. b6 Kg3 12. b7 h2 13. b8=Q+ Kh3 14. Qc8+ Kh4 15. Kg2) 11. Ra3 { también termina ganando, pues se puede sostener el peón desde b3. } 11... Nc7 12. Rb3 Nd5 13. Kf2 Nf6 14. Rb4 Nd5 15. Rc4 Nf6 16. Rd4 Kh1 (16... Nh5 17. Rd6 Ng3 18. Rxb6 Ne4+ 19. Ke3 Nc3 20. Kf3 Kg1 21. Rg6+ Kf1 22. b6 h2 23. Rh6) 17. Kg3 Nh5+ 18. Kxh3) 8. Rxd1 a1=Q 9. Rh1+! { Ahora el sacrificio de Torre de Makletsov funciona } 9... Kxh1 10. Bxa1 h2 11. Kg3 Kg1 12. Bd4+ Kh1 13. Bc5! { Un eco de la entrega de la Torre en a5 en la segunda variante principal. } 13... bxc5 14. b6 c4 15. b7 { y gana. Con la entrega del peón c se ha evitado el ahogado } *
+
+
+[Event "100 Endgame Studies You Must Know (2): Nº94- Albert Belyavsky 2008- Juegan blancas y ganan"]
+[Date "2025.08.10"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies You Must Know (2)"]
+[ChapterName "Nº94- Albert Belyavsky 2008- Juegan blancas y ganan"]
+[ChapterURL "https://lichess.org/study/ySxCKKXp/yy80hWCV"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "3q1k2/3r1p1R/4n2K/N2rp3/8/1p3PP1/8/1Q1N4 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.08.10"]
+[UTCTime "13:41:32"]
+[Orientation "white"]
+
+{ El blanco empieza con un jaque } { [%csl Gd1] } 1. Rh8+ Ke7 2. Nc6+ { Y también este segundo jaque es obvio. } 2... Kf6 { ¿Y ahora qué? } (2... Kd6 3. Nxd8) 3. Rg8!! { Un movimiento absolutamente deslumbrante. Como el blanco amenaza mate en 2, el negro tiene que aceptar la entrega de Torre, pero entonces la Dama queda en una casilla desafortunada. En cambio es insuficiente tomar la Dama. Después de } (3. Rxd8 Nxd8 4. Ne3 Nxc6 5. Nxd5+ Rxd5 6. Qxb3 Rd2 { El blanco no tiene posibilidades realistas de ganar. Y } 7. Kh5 Rh2+ 8. Kg4 Rh6) (3. Nxd8 Rxd1 { y ganan. } { [%csl Gh2] }) (3. Qf5+ Kxf5 4. Ne3+ Kf6 5. Ng4+) 3... Qxg8 { Si el negro para el intento de mate de otra manera, el blanco puede capturar la Dama. Por ejemplo } (3... Rd3 4. Rxd8 Nxd8 (4... Rxd8 5. Nxd8 Rxd8 6. Kh5 { Y el blanco gana. }) 5. Nf2 { O } 5... R3d5 6. Ne4+) (3... Ng7 4. Rxd8 Rxd8 5. Nxd8 Rxd8 6. Kh7! Ne6 7. f4 { [%csl Gc5] } 7... exf4 8. gxf4 Nxf4 9. Qxb3 Ne6 10. Qc3+) 4. Qf5+!! { El maravilloso punto del movimiento anterior } 4... Kxf5 5. Ne7+! { El tercer y último sacrificio de pieza. Ahora el blanco remata } 5... Rxe7 (5... Kf6 6. Nxg8+ Kf5 7. Ne3#) 6. Ne3+ Kf6 { La deforestación empieza } 7. Nxd5+ Kf5 8. Nxe7+ Kf6 9. Nxg8+ { El blanco ha recuperado todo el material. Ahora el golpe final: } 9... Kf5 10. Ne7+ Kf6 11. Nd5+ Kf5 12. g4# *
+
+
+[Event "100 Endgame Studies You Must Know (2): Nº95- Ghenrikh Kasparian 1935- Juegan blancas y ganan"]
+[Date "2025.08.13"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies You Must Know (2)"]
+[ChapterName "Nº95- Ghenrikh Kasparian 1935- Juegan blancas y ganan"]
+[ChapterURL "https://lichess.org/study/ySxCKKXp/tp5E1pP3"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "2Bn2K1/5p2/4Pp1p/6pk/5P1P/6P1/7r/5r2 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.08.13"]
+[UTCTime "20:29:30"]
+[Orientation "white"]
+
+{ La primera jugada es obvia } 1. e7 Nb7 { Si el Caballo va a otra casilla, el blanco puede simplemente coronar Dama. Por ejemplo: } (1... Ne6 2. e8=Q Kg4 3. Kxf7 Kxg3 4. Qxe6 Rxh4 5. f5 Rhf4 6. Qxf6 { y el blanco gana fácil. }) 2. e8=N! { Aquí está el Caballo! En estas circunstancias, coronar Dama no es suficiente, por ejemplo } (2. e8=Q { el negro puede defender el peón con } 2... Nd6 { después de lo cual no tiene nada que temer. } 3. Qd7 Nxc8 4. Qxc8 Rf3 5. Qf5 Rxg3 6. hxg5 fxg5 7. Qxf7+ Kh4 8. fxg5 Rhg2 9. Qf6 Rxg5+ 10. Kh7 h5 11. Kh6 $10) 2... Kg6 { La única forma de impedir el mate inmediato. } 3. h5+! { Forzando al negro a tomar con la Torre, con lo que bloquea la casilla h5 para el Rey. } 3... Rxh5 (3... Kxh5 4. Ng7+ Kg6 5. Bf5#) 4. f5+! { La segunda entrega de peón, con el mismo proposito. } 4... Rxf5 5. g4 { La lucha por las casillas h5 y f5 continúa. } 5... Rf4 6. Bf5+! { Rl climax del estudio. } 6... Rxf5 7. Ng7 { El Caballo coronado tiene la última palabra. El negro tiene 2 Torres de ventaja, pero precisamente por eso, el mate es inevitable. } *
+
+
+[Event "100 Endgame Studies You Must Know (2): Nº95B- Kasparian- versión original"]
+[Date "2025.08.14"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies You Must Know (2)"]
+[ChapterName "Nº95B- Kasparian- versión original"]
+[ChapterURL "https://lichess.org/study/ySxCKKXp/qVbrKv33"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "2B3K1/8/3N1p1p/6pk/5P1P/6P1/7r/5r2 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.08.14"]
+[UTCTime "14:10:22"]
+[Orientation "white"]
+
+1. Ne8 Kg6 { Defensa única. Cualquiera de las capturas en f4 o h4 traspone a la variante principal } (1... Rxf4 2. Ng7+ Kg6 3. Bf5+ Rxf5 4. h5+ Rxh5 5. g4) 2. h5+! Rxh5 3. f5+! Rxf5 4. g4 Re5 5. Bf5+ Rxf5 6. Ng7 *
+
+
+[Event "100 Endgame Studies You Must Know (2): Nº96- Leopold Mitrofanov 1967- Juegan blancas y ganan"]
+[Date "1967.??.??"]
+[White "ESTUDIO de Leopold Mitrofanov"]
+[Black "Juegan blancas y ganan"]
+[Result "*"]
+[FEN "8/k7/P2b2P1/KP1Pn2P/4R3/4n2B/7p/8 w - - 0 0"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies You Must Know (2)"]
+[ChapterName "Nº96- Leopold Mitrofanov 1967- Juegan blancas y ganan"]
+[ChapterURL "https://lichess.org/study/ySxCKKXp/6OldykFK"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "8/k7/P2b2P1/KP1Pn2P/4R3/4n2B/7p/8 w - - 0 1"]
+[SetUp "1"]
+[Orientation "white"]
+
+{ Obviamente el blanco ha de empezar dando jaque: } 1. b6+ Ka8 2. Bg2! { Este sacrificio de Alfil es de mi invención (Timman). El blanco no puede ganar si intenta coronar directamente: } (2. g7 h1=Q 3. g8=Q+ Bb8 { El alcance de la Dama negra es muy largo. El sacrificio de Alfil es el preludio a otro de Torre; ambas entregas resultan en la limitación de maniobras de la Dama negra a punto de coronar. }) 2... Nxg2 3. Re1! Nxe1 4. g7 h1=Q 5. g8=Q+ Bb8 6. a7 { El resultado de los sacrificios blancos se hace claro: La Dama negra no tiene jaque en la primera fila dada la presencia de su Caballo en el camino. Pero el negro aún tiene un recurso: } 6... Nc6+! { La única chance. Después de } (6... Nd7 7. Qe6 { el mate llega pronto. }) 7. dxc6 Qxh5+ { Finalmente, el negro pudo dar un jaque con la Dama. } 8. Qg5!! { El magnifico climax del estudio. El blanco sacrifica su dama recién coronada para desviar a la Dama negra del camino de los jaques. Una entrega de desviación. De hecho, el estudio entero se resuelve alrededor de limitar el poder de la Dama negra. } 8... Qxg5+ 9. Ka6 Bxa7 10. c7! { Y la dama negra no tiene buenas casillas, haciendo que el mate sea inevitable. } 10... Qb5+ 11. Kxb5 Kb7 12. bxa7 *
+
+
+[Event "100 Endgame Studies You Must Know (2): Nº96B- Leopold Mitrofanov-original-"]
+[Date "????.??.??"]
+[White "Estudio de Mitrofanov origina"]
+[Result "*"]
+[FEN "8/k7/P2b2P1/KP1Pn2P/4R3/5n2/7p/8 w - - 0 0"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies You Must Know (2)"]
+[ChapterName "Nº96B- Leopold Mitrofanov-original-"]
+[ChapterURL "https://lichess.org/study/ySxCKKXp/48SZmrNZ"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "8/k7/P2b2P1/KP1Pn2P/4R3/5n2/7p/8 w - - 0 1"]
+[SetUp "1"]
+[Orientation "white"]
+
+1. b6+ Ka8 2. Re1!! { Esta parecía una fuerte jugada que obligaba a la captura, hasta que un día en 1970, el jugador A. Kuindsh halló y publicó en la revista 64 la demolición del estudio, tan efectiva como complicada. El soviético descubrió que la captura no era obligada y en su lugar las negras podían optar por la brillante combinación; } 2... Nxe1 (2... Nc4+! 3. Kb5 Nxb6 4. Kxb6 (4. Re8+ Ka7 $19) (4. g7 Ka7 5. g8=Q Nd4+ 6. Ka5 Nb3+ { Y tablas, el blanco no puede escapar del jaque perpetuo. }) 4... Nxe1 5. g7 h1=Q 6. g8=Q+ Bb8 7. a7 { En esta posición las negras parecen estar totalmente perdidas. Sin embargo, la posición encierra un recurso mágico de tipo Rayos X } (7. Qg7 Qg1+ (7... Qxd5? 8. Qb7+ Qxb7+ 9. axb7#) 8. Qxg1 Ba7+ 9. Kc7 Bxg1 10. d6 Nf3 11. d7 Ka7! 12. d8=Q Bb6+ 13. Kd7 Bxd8 14. Kxd8 Kxa6 15. h6 Ng5 16. Ke7 Nh7 $10) 7... Qg1+!! 8. Qxg1 Bxa7+ { y las blancas ya no pueden aspirar a la victoria. }) 3. g7 h1=Q 4. g8=Q+ Bb8 5. a7 Nc6+ 6. dxc6 Qxh5+ 7. Qg5!! Qxg5+ 8. Ka6 Bxa7 9. c7 *
+
+
+[Event "Juegan blancas y entablan"]
+[Date "????.??.??"]
+[White "Estudio de V. Korolkov y"]
+[Black "L. Mitrofanov- 1957"]
+[Result "1/2-1/2"]
+[FEN "1k6/2p5/K1p1P1P1/2p2P2/P1P1pQ2/4p3/3qp3/5n2 w - - 0 0"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies You Must Know (2)"]
+[ChapterName "Nº97- V. Korolkov y - L. Mitrofanov- 1957-Juegan blancas y tablas"]
+[ChapterURL "https://lichess.org/study/ySxCKKXp/RA2hGvPC"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "1k6/2p5/K1p1P1P1/2p2P2/P1P1pQ2/4p3/3qp3/5n2 w - - 0 1"]
+[SetUp "1"]
+[Orientation "white"]
+
+{ Tim Krabbé describió la escena, a principio de los años 70 en el Torneo
+Hoogovens, donde Lujubojevic mostró este estudio a los grandes maestros
+presentes. Esta es una coprodución de dos grandes compositores y creó furos
+con su multitud de sacrificios de Dama.   Para empezar una jugada tranquila: } 1. Qe5 { Amenazando mate. } (1. e7 Qd7 { [%cal Ge2e1,Gd7c8] } 2. Qh4 Qc8+ 3. Ka5 Nd2) 1... Qa5+ 2. Kxa5 Kb7 (2... e1=Q+ 3. Ka6 Qa5+ 4. Kxa5 Kb7 5. e7 Nd2 6. Qb2+ Ka7 7. Qb8+ Kxb8 8. Ka6) 3. Qb2+ (3. Qa1 e1=Q+ (3... Nd2 4. Qb2+ Ka7 5. Qb8+ Kxb8 6. Ka6) 4. Qxe1 Nd2) 3... Ka7 4. Qb8+! Kxb8 5. Ka6 e1=Q 6. g7 (6. e7 Qa5+ 7. Kxa5 Kb7 8. e8=Q e2 9. Qa8+ Kxa8 10. Ka6 e1=Q 11. g7 Qg3) 6... Qa5+ (6... Qg3 7. e7) 7. Kxa5 Kb7 8. g8=Q e2 9. Qa8+ (9. Qb8+?? Kxb8 10. Ka6 Kc8) 9... Kxa8 10. Ka6 e1=Q 11. e7 Qa5+ 12. Kxa5 Kb7 13. e8=Q Nd2 14. Qa8+ (14. Qb8+ Kxb8 15. Ka6 Nxc4 16. f6 Nd6 17. f7 Nxf7 18. a5 Kc8) 14... Kxa8 15. Ka6 Nxc4 16. f6 Ne5 17. f7 Nd7 18. f8=Q+ Nxf8 19. a5 { Y el ahogado es inevitable. } 1/2-1/2
+
+
+[Event "100 Endgame Studies You Must Know (2): Nº98- Steffen Slumstrup Nielsen 2018- Juegan blancas y entablan"]
+[Date "2025.08.22"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies You Must Know (2)"]
+[ChapterName "Nº98- Steffen Slumstrup Nielsen 2018- Juegan blancas y entablan"]
+[ChapterURL "https://lichess.org/study/ySxCKKXp/rciujfbB"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "1b1r4/2p5/4P2k/7p/4p3/4K1R1/Q7/2B2q2 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.08.22"]
+[UTCTime "13:09:55"]
+[Orientation "white"]
+
+1. Qa1! { La única manera de defender el Alfil. Si } (1. Qc2 Qe1+ 2. Kf4 c6+ 3. Kf5+ Kh7 { y el blanco se queda sin jaques. }) (1. Kxe4+ Qxc1) 1... Qe1+ { Previniendo una descubierta del blanco. } 2. Kf4 Rf8+ 3. Ke5+ e3 { Un movimiento sorpresa con un punto increible. } (3... Kh7 { Se encuentra con } 4. Rg7+ Kxg7 (4... Kh8 5. e7) 5. Bh6+ Kxh6 6. Qxe1) 4. Bxe3+ Rf4!! { Completamente inesperada. El negro teje una red de mate en la posición. } 5. Qb2!! { La única defensa. El blanco ataca el Alfil previniendo el mate. La Torre
+no puede capturar la Dama, pues si } (5. Qxe1 { viene } 5... c6#) 5... Qc3+! { Juego cortante! El negro entrega la Dama una vez más; incidentalmente,
+cualquier otra jugada pierde. } 6. Kxf4 { El blanco tiene que entregar la Dama. } 6... Qxb2 7. e7 { El punto del movimiento anterior; el peón e pasado asegura la salvación. } 7... Qh8 { El blanco también puede prevenir la coronación con } (7... Qb5 { pero entonces el blanco respondería con la simple } { [%cal Ge3h6] } 8. Rg8) 8. Kf5+ Kh7 9. Rg7+! { Una fineza importante. Después de } (9. Bd4 Qc8+ 10. Kf6 Qa6+ 11. Kf7 Qc4+ 12. Kf8 Qf1+ 13. Ke8 c5 { el negro ganaría fácilmente. }) 9... Kxg7 (9... Qxg7 10. e8=Q Qg4+ 11. Kf6) 10. Bd4+ Kf7 11. Bxh8 { Después de todas las salvajes complicaciones, el juego deriva en un
+final de Alfiles. El blanco tiene que seguir jugando con precisión. } 11... c5 12. Bf6 Bd6 13. Ke4 { Centralización. } (13. e8=Q+ Kxe8 14. Kg5 (14. Ke6 Bf8 (14... Bg3 15. Kd5 Bf2) 15. Kd5 Be7 16. Bd4)) 13... Bxe7 14. Bd4! { La última fineza. Después de
+otros movimientos, el juego estaría tecnicamente ganado para el negro. } 14... cxd4 { También después de } (14... c4 15. Kd5 h4 16. Kxc4 h3 17. Bg1 Ke6 18. Kd3 { El Rey blanco llega justo a tiempo. } 18... Kf5 19. Bh2 (19. Ke2 Bd6 20. Kf3) 19... Kg4 20. Ke2 Bh4 21. Kf1) 15. Kxd4 h4 16. Ke3 h3 17. Kf2 h2 18. Kg2 { 1/2-1/2  wins. } *
+
+
+[Event "100 Endgame Studies You Must Know (2): Nº99- Steffen Slumstrup Nielsen 2022- Blancas juegan y ganan"]
+[Date "2025.08.28"]
+[Result "1-0"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies You Must Know (2)"]
+[ChapterName "Nº99- Steffen Slumstrup Nielsen 2022- Blancas juegan y ganan"]
+[ChapterURL "https://lichess.org/study/ySxCKKXp/l4xUG7HN"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "1R5K/1p3k1n/5np1/p2P2P1/2p2B2/q5P1/Br6/Q7 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.08.28"]
+[UTCTime "13:22:18"]
+[Orientation "white"]
+
+1. Bxc4 { [%eval 4.76] } { La primera batería consiste en el peón d con el Alfil de blancas detrás de él. El blanco intenta mate en 2 empujando su peón d. } 1... Qc3 { [%eval 5.06] } { La primera contrabatería, ahora es el negro el que intenta dar mate. } (1... Qb4 2. d6+ Qxc4 3. Qxb2) 2. Qf1! { [%eval 5.17] } { El blanco aplica su segunda batería. Ahora el Caballo negro de f6 no puede dar un descubierto, pues entonces el blanco se cubre con Ae5 con un contra jaque. } (2. Qxb2 Qxb2 3. d6+ Nd5+) 2... Rh2 { [%eval 5.28] } { Aplicando una segunda contrabatería. Insuficiente es } (2... Nf8 { en vista de } 3. Bd2! { y se corta el camino de la Torre negra a h2 . } 3... Rxd2 4. Rxb7+ Ke8) 3. g4! { [%eval 5.93] } { Una tremenda jugada intermedia. Ahora el negro no tiene buenas casillas para la Torre. } 3... Nxg4+ { [%eval 6.57] } (3... Rh3 4. Qxh3 Qxh3 5. d6+) (3... Rh1 4. Bd2! Nxg5+ 5. Qxh1 Qxc4 6. Qh6 { [%csl Gf5,Gf6][%cal Gf6e6] } 6... Qxd5 7. Bxg5) (3... Rh4 4. Bg3) 4. Be5+ { [%eval 7.83] } { La contra batería entra en acción. } 4... Nhf6+ { [%eval 9.27] } { Una nueva batería que obliga al blanco a tomar la Torre. } 5. Bxh2 { [%eval 6.01] } 5... Nf2 { [%eval 6.62] } { La fase final se acerca. El negro intenta sellar la columna f con un sacrificio de caballo. } (5... Ke7 6. d6+ Kd7 7. Rxb7+ Kd8 8. gxf6) 6. Be5! { [%eval 6.99] } { Y el blanco reacciona sacrificando un Alfil; ninguno de los Caballos se puede capturar. } 6... Qxe5 { [%eval 6.66] } 7. Rf8+! { [%eval 8.84] } { Y la Torre también es entregada. El blanco tiene que crear un bloqueo en la última fila. } (7. Qxf2 Qxb8#) 7... Kxf8 { [%eval 8.2] } 8. Qxf2 { [%eval 6.28] } { El humo se ha disipado, las escaramuzas terminaron. } 8... b5 { [%eval 6.25] } { El último intento. } (8... Qxg5 9. Qc5+ Ke8 10. Qc8+ (10. Bb5+ Nd7 11. Qc8+ Qd8 12. Bxd7+ Ke7+) 10... Ke7 11. Qc7+ Nd7 12. d6+ Ke8 (12... Kf6 13. Qd8+ Kf5 14. Qxd7+) 13. Qc8+ Qd8 14. Bf7+) 9. Qxf6+ { [%eval 5.66] } { No } (9. Ba2 { en vista de } 9... Qxg5 10. Qc5+ Ke8 { y el blanco no puede ganar }) 9... Qxf6+ { [%eval 5.66] } 10. gxf6 { [%eval 6.61] } 10... bxc4 { [%eval 9.32] } (10... Kf7 11. d6+ Kxf6 12. Ba2 a4 13. Kg8 b4 14. Kf8 b3 15. d7 { etc. }) 11. d6 { [%eval 6.24] } { 1-0 } 11... Ke8 { [%eval 5.83] } 12. Kg8 { [%eval 5.59] } 1-0
+
+
+[Event "100 Endgame Studies You Must Know (2): Nº100- Oleg Pervakov 1987- Juegan blancas y ganan"]
+[Date "2025.08.31"]
+[Result "1-0"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies You Must Know (2)"]
+[ChapterName "Nº100- Oleg Pervakov 1987- Juegan blancas y ganan"]
+[ChapterURL "https://lichess.org/study/ySxCKKXp/UypT7fxK"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "8/RP1P4/4k3/3pnp1p/8/P7/P3pPKp/8 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.08.31"]
+[UTCTime "13:21:23"]
+[Orientation "white"]
+
+1. d8=N+! { El blanco tiene que coronar Caballo, pues si } (1. d8=Q h1=Q+ 2. Kxh1 e1=Q+ 3. Kg2 Qe4+ { el negro tiene jaque perpétuo. }) 1... Kf6 2. Ra6+ Kg5 { No } (2... Kg7 3. Ne6+ Kh7 (3... Kf7 4. Ng5+ Kg7 5. Ne6+ Kf7 6. Nd8+ Kg7 7. Ne6+ Kf7 8. Ng5+ Kg7 { [%cal Gg5e4] } 9. b8=Q h1=Q+ 10. Kxh1 e1=Q+ 11. Kg2) 4. Ng5+ Kg7 5. b8=Q { Y el blanco toma l control de la casilla e4 y gana. } 5... h1=Q+ 6. Kxh1 e1=Q+ 7. Kg2) (2... Ke7 3. Re6+ Kd7 4. Rxe5) 3. Nf7+! { Con este sacrificio de Caballo , el Rey negro es perseguido más allá } 3... Kh4 { El negro no puede aceptar el sacrificio, pues luego de } (3... Nxf7 4. Re6 { el blanco para al peón e negro }) (3... Kf4 4. Ra4+ Nc4 5. b8=Q+) 4. Ra4+ d4! { Solo esta entrega de peón permite al negro seguir en la lucha: va a intentar el ahogado. } (4... Ng4 5. Rxg4+ hxg4 6. b8=Q h1=Q+ 7. Kxh1 e1=Q+ 8. Kg2 Qe4+ 9. Kh2 Kh5 10. Qd6 { [%cal Gd6h6] } 10... g3+ 11. Qxg3 Qe7 12. Ne5 { [%cal Gg3g6] }) 5. Rxd4+ Ng4 { Ahora el negro ataca el peón de f2 e intenta h1=D+ seguido de e1=D. El blanco tiene que sacrificar la calidad. } 6. Rxg4+ fxg4 (6... hxg4 7. b8=Q h1=Q+ 8. Kxh1 e1=Q+ 9. Kg2 Qe4+ 10. Kh2) 7. b8=B! { La segunda fase es introducida con un sacrificio de Alfil. Con un par de claros trucos, el blanco consigue liquidar la lucha a un final ganador. En cambio, el blanco no podía coronar Dama, en vista de } (7. b8=Q h1=Q+ 8. Kxh1 e1=Q+ 9. Kg2 Qe4+ 10. Kh2 { Y el negro fuerza el ahogado con } (10. Kf1 Qh1+ 11. Ke2 Qf3+ 12. Kd2 Qxf2+) 10... Qf4+!) 7... h1=Q+ 8. Kxh1 e1=Q+ { Hay una segunda línea principal continuando como sigue } (8... Kh3 9. Ng5+ Kh4 10. Bg3+ Kxg5 11. f4+ gxf3 12. a4 Kf5 13. a5 Ke4 14. a6 Ke3 15. Kg1 Kd2 16. a7 e1=Q+ 17. Bxe1+ Kxe1 18. a8=Q f2+ 19. Kh2 f1=Q { y ahora el blanco tiene el movimiento ganador } 20. Qh1! { Con este movimiento largo de la Dama, el blanco liquida la posición a un final ganado de peones. }) 9. Kg2 Qe4+ (9... g3 10. Bxg3+ Kg4 11. f3+ Kf5 12. Bxe1) 10. Kh2 { amenazando mate. El negro aún tiene un recurso } 10... g3+ { librando la casilla g4 para el Rey. } 11. Bxg3+ Kg4 12. f3+! { Un conocido golpe: el jaque a la pareja real es ahora inevitable } 12... Kxf3 13. Ng5+ Ke3 { La tercera y última fase comienza: la conversión técnica. } 14. Bf2+!! { Un fantástico jaque intermedio, mejorando la posición del Alfil blanco. En cambio, después de } (14. Nxe4 Kxe4 15. a4 Kd5 16. a5 Kc6 17. a6 Kb6 { el Rey negro alcanza la esquina salvadora en a8 }) 14... Kd3 15. Nxe4 Kxe4 16. a4 Kd5 17. a5 Kc6 18. a6 Kc7 19. Ba7! { Esta es la diferencia: mirar también el estudio 5 } 19... Kc6 20. a4! { 1-0
+El postrero peón a tiene la última palabra. Curiosamente, ambas líneas principales de este estudio tienen 20 jugadas. } { [%cal Gh2h5,Gh5e8] } 20... Kc7 21. Kh3 Kc6 22. Kh4 Kc7 23. Kxh5 Kc6 24. Kg6 Kc7 25. Kf5 Kc6 26. Ke6 Kc7 27. Kd5 Kd7 28. Bb6 Kc8 29. Ba7 Kd7 30. Kc5 Kc7 31. Kb5 Kc8 32. Kc6 Kd8 33. Kb7 1-0
+
+
+[Event "100 Endgame Studies You Must Know (2): Nº1- Richard Reti 1921- Blancas entablan"]
+[Date "2025.10.07"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies You Must Know (2)"]
+[ChapterName "Nº1- Richard Reti 1921- Blancas entablan"]
+[ChapterURL "https://lichess.org/study/ySxCKKXp/iv2DL5YA"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "7K/8/k1P5/7p/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.10.07"]
+[UTCTime "14:01:28"]
+[Orientation "white"]
+
+1. Kg7 h4 2. Kf6 Kb6 (2... h3 3. Ke7) 3. Ke5! h3 (3... Kxc6 4. Kf4) 4. Kd6 *
+
+
+[Event "100 Endgame Studies You Must Know (2): Nª2- Herman Mattison 1918- Blancas entablan"]
+[Date "2025.10.07"]
+[Result "*"]
+[Variant "Standard"]
+[ECO "?"]
+[Opening "?"]
+[StudyName "100 Endgame Studies You Must Know (2)"]
+[ChapterName "Nª2- Herman Mattison 1918- Blancas entablan"]
+[ChapterURL "https://lichess.org/study/ySxCKKXp/6dJVYGn9"]
+[Annotator "https://lichess.org/@/dbali"]
+[FEN "8/5p2/7k/6p1/5P1P/8/8/7K w - - 0 1"]
+[SetUp "1"]
+[UTCDate "2025.10.07"]
+[UTCTime "14:14:14"]
+[Orientation "white"]
+
+1. hxg5+ { Jugada única } (1. fxg5+ Kh5 2. g6 fxg6 { Y el negro gana fácil. }) 1... Kh5 2. g6! { En realidad, no es una entrega de peón, pues el peón g va a caer en cualquier caso. } 2... fxg6 3. f5! (3. Kg1 { es insuficiente en vista de } 3... Kg4 4. f5 Kxf5! $19) 3... gxf5 4. Kg1! { Solo ahora, que el peón está en la quinta fila, el blanco puede hacer la oposición a distancia. } 4... Kg5 (4... Kg4 5. Kg2 Kf4 6. Kf2 $10) 5. Kf1 Kg4 6. Kg2 Kf4 7. Kf2 { y el negro no puede hacer más progresos. } *
+
+

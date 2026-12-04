@@ -13,6 +13,28 @@ const turnAt = p => ((S.mode === 'mg' && line().mg.t0 === 'b' ? 1 : 0) + p) % 2 
 function label(i){ const M = cur(); const base = S.mode === 'mg' ? (M.n0 - 1) * 2 + (M.t0 === 'b' ? 1 : 0) : 0; const a = base + i;
   return `${Math.floor(a/2)+1}${a%2===0?'.':'…'}`; }
 const sqName = (f, r) => 'abcdefgh'[f] + (r + 1);
+/* ---------- етюди (розділ 'studies'): позиція не з початку партії, білі починають ---------- */
+const isSt = () => !!line().st;
+const ST_GOAL = { win: 'Білі починають і виграють', draw: 'Білі починають і роблять нічию' };
+const ST_SHORT = { win: 'білі виграють', draw: 'нічия' };
+const fullFens = {};
+function lineFens(L){                    // повні FEN після кожного півходу лінії (з fen0 для етюду)
+  if (fullFens[L.id]) return fullFens[L.id];
+  const g = new Chess(L.fen0 || undefined), out = [g.fen()];
+  L.uci.forEach(u => { g.move({ from: u.slice(0,2), to: u.slice(2,4), promotion: u[4] || 'q' }); out.push(g.fen()); });
+  return fullFens[L.id] = out;
+}
+/* варіанти автора приходять текстом із ходами в ⟨…⟩: ⟨3.Kg7?⟩ ⟨Re8⟩ ⟨3…Rg8⟩ — малюємо їх фігурками */
+const vtxt = t => t.replace(/⟨(?:(\d+)(\.|…))?([^⟩]+)⟩/g, (m, n, sep, san) => `<b class="vm">${n ? n + sep : ''}${fig(san, sep === '.' ? 'w' : 'b')}</b>`);
+function stNotes(L, ply){                // коментар до ходу + варіанти автора замість цього ходу
+  const c = L.com[ply] || '', vs = (L.st && L.st.vars[ply]) || [];
+  return (c ? ' — ' + c : '') + vs.map(v => `<span class="stv">↳ ${vtxt(v.t)}</span>`).join('');
+}
+const PC_UA = { q: ['ферзь', 'ферзі', 'ферзів'], r: ['тура', 'тури', 'тур'], b: ['слон', 'слони', 'слонів'], n: ['кінь', 'коні', 'коней'], p: ['пішак', 'пішаки', 'пішаків'] };
+function material(fen, col){             // «король, тура, 2 пішаки»
+  const cnt = {}; for (const ch of fen.split(' ')[0]) if (/[a-z]/i.test(ch) && (ch === ch.toUpperCase()) === (col === 'w')) cnt[ch.toLowerCase()] = (cnt[ch.toLowerCase()] || 0) + 1;
+  return ['король'].concat('qrbnp'.split('').filter(k => cnt[k]).map(k => cnt[k] === 1 ? PC_UA[k][0] : `${cnt[k]} ${plural(cnt[k], ...PC_UA[k])}`)).join(', ');
+}
 
 function parseFen(fen){
   const b = {}; const rows = fen.split('/');
@@ -28,7 +50,7 @@ const doneIn = o => o.lines.filter(l => prog[l.id]).length;
 const thumbs = {};
 function thumb(l){                       // small board with the final position of the line
   if (thumbs[l.id]) return thumbs[l.id];
-  const pos = parseFen(l.fen[l.fen.length - 1]), fl = l.side === 'b'; let h = '';
+  const pos = parseFen(l.st ? l.fen[0] : l.fen[l.fen.length - 1]), fl = l.side === 'b'; let h = '';
   for (const sq in pos){ const f = 'abcdefgh'.indexOf(sq[0]), r = +sq[1] - 1, x = fl ? 7 - f : f, y = fl ? r : 7 - r;
     h += `<i class="pc ${pos[sq]}" style="transform:translate(${x*100}%,${y*100}%)"></i>`; }
   return thumbs[l.id] = `<span class="thumb" aria-hidden="true">${h}</span>`;
@@ -46,14 +68,14 @@ function renderTabs(force){
   $('tabs').innerHTML = DATA.map((o, i) => { const d = doneIn(o);
     return `<button class="tab ${i===S.lib?'on':''}" data-i="${i}" role="tab" aria-selected="${i===S.lib}">${o.name}<span class="cnt${d===o.lines.length?' full':''}">${d}/${o.lines.length}</span></button>`; }).join('');
   const O = DATA[S.lib], d = doneIn(O), n = O.lines.length;
-  $('secInfo').innerHTML = `<span>${O.eco ? O.eco + ' · ' : ''}${n} ${plural(n, 'лінія', 'лінії', 'ліній')}</span><span class="bar"><i style="width:${Math.round(100*d/n)}%"></i></span><span>${d}/${n}</span>`;
+  $('secInfo').innerHTML = `<span>${O.eco ? O.eco + ' · ' : ''}${n} ${O.id === 'studies' ? plural(n, 'етюд', 'етюди', 'етюдів') : plural(n, 'лінія', 'лінії', 'ліній')}</span><span class="bar"><i style="width:${Math.round(100*d/n)}%"></i></span><span>${d}/${n}</span>`;
   $('chips').innerHTML = O.lines.map((l, i) => {
     const p = prog[l.id], mg = prog[l.id + '#mg'], mv = Math.ceil(l.san.length/2);
     const st = p ? (p.best === 0 ? `<span class="bdg ok">${icon('check')}без помилок</span>` : `<span class="bdg go">${icon('star')}пройдено ×${p.runs}</span>`) : '<span class="bdg">нова</span>';
     const mgB = l.mg ? `<span class="bdg${mg ? ' ok' : ''}" title="${mg ? 'Мітельшпіль пройдено' : 'Є завдання з мітельшпілю'}">${icon(mg ? 'check' : 'puzzle')}мітельшпіль</span>` : '';
     const on = S.lib === S.op && i === S.ln;
     return `<button class="chip ${on?'on':''}" data-i="${i}"${on?' aria-current="true"':''}>${thumb(l)}<span class="ch-t"><span class="ch-name">${l.name}</span>`
-      + `<span class="ch-meta"><i class="disc ${l.side}"></i>за ${l.side==='w'?'білих':'чорних'} · ${mv} ${plural(mv, 'хід', 'ходи', 'ходів')}</span><span class="badges">${st}${mgB}</span></span></button>`;
+      + `<span class="ch-meta"><i class="disc ${l.side}"></i>${l.st ? ST_SHORT[l.st.goal] : `за ${l.side==='w'?'білих':'чорних'}`} · ${mv} ${plural(mv, 'хід', 'ходи', 'ходів')}</span><span class="badges">${st}${mgB}</span></span></button>`;
   }).join('');
 }
 function renderHead(){                   // header: overall progress; line bar: current line
@@ -61,7 +83,7 @@ function renderHead(){                   // header: overall progress; line bar: 
   $('progPill').innerHTML = `${icon('star')}${done}/${all} <small>пройдено</small>`;
   const L = line(), O0 = DATA[S.op], P = S.mode === 'play' && S.pl;
   const Z = S.mode === 'puz' && S.pz;
-  $('lbSec').textContent = Z ? 'Шахові задачі · Lichess' : P ? `Гра з комп'ютером · ти граєш ${sideName(P.side)}` : `${O0.name} · за ${L.side==='w'?'білих':'чорних'}`;
+  $('lbSec').textContent = Z ? 'Шахові задачі · Lichess' : P ? `Гра з комп'ютером · ти граєш ${sideName(P.side)}` : L.st ? `${O0.name} · ${ST_SHORT[L.st.goal]}` : `${O0.name} · за ${L.side==='w'?'білих':'чорних'}`;
   $('lbName').textContent = Z ? puzLabel() : P ? `Рівень ${P.level} «${LEVELS[P.level].name}» (${LEVELS[P.level].elo})` : L.name;
   $('lnPrev').disabled = S.op === 0 && S.ln === 0; $('lnNext').disabled = S.op === DATA.length - 1 && S.ln === DATA[S.op].lines.length - 1;
 }
@@ -112,8 +134,9 @@ function renderBoard(){
   add(S.sel, 'sel');
   if (best){ add(best.slice(0,2), 'bm'); add(best.slice(2,4), 'bm'); }
   if (A && S.sel && S.dests) for (const n in S.dests) add(n, pos[n] || S.dests[n].flags.includes('e') ? 'cap' : 'dot');
-  if (exp && S.hint >= 1) add(exp.slice(0,2), 'hint');
-  if (exp && S.hint >= 2) add(exp.slice(2,4), 'hint');
+  const hb = !A && S.mode === 'train' && isSt() ? 1 : 0;      // в етюді перша підказка — словами
+  if (exp && S.hint >= 1 + hb) add(exp.slice(0,2), 'hint');
+  if (exp && S.hint >= 2 + hb) add(exp.slice(2,4), 'hint');
   if (S.flash) add(S.flash.sq, S.flash.cls);
   for (const q of sqEls){ const c = mark[q.n] ? q.base + ' ' + mark[q.n] : q.base; if (q.el.className !== c) q.el.className = c; }
   $('board').classList.toggle('train', S.mode !== 'view'); $('board').classList.remove('nocoords');
@@ -378,7 +401,7 @@ const AN_KEY = 'openingTrainerAn';
 function anStore(){ try { return JSON.parse(localStorage.getItem(AN_KEY) || '{}') } catch(e){ return {} } }
 function anSave(){
   const N = S.an.nodes, paths = [];
-  N.forEach(n => { if (n && !n.main && !n.ch.some(c => N[c] && !N[c].main)) { const p = []; let x = n; while (x.p !== null){ p.unshift(x.uci); x = N[x.p]; } paths.push(p); } });
+  N.forEach(n => { if (n && !n.main && !n.book && !n.ch.some(c => N[c] && !N[c].main)) { const p = []; let x = n; while (x.p !== null){ p.unshift(x.uci); x = N[x.p]; } paths.push(p); } });
   const all = anStore(); if (paths.length) all[line().id] = paths; else delete all[line().id];
   try { localStorage.setItem(AN_KEY, JSON.stringify(all)) } catch(e){}
 }
@@ -397,10 +420,14 @@ function anPlay(pid, uci, main, com){
 }
 function anBuild(){
   const L = line(), M = L.mg && !L.mg.custom ? L.mg : null;
-  S.an = { nodes: [{ id: 0, p: null, san: '', uci: '', fen: new Chess().fen(), ch: [], main: true, com: '', d: 0 }], cur: 0, mainIds: [0] };
+  S.an = { nodes: [{ id: 0, p: null, san: '', uci: '', fen: L.fen0 || new Chess().fen(), ch: [], main: true, com: '', d: 0 }], cur: 0, mainIds: [0] };
   let id = 0;
   L.uci.forEach((u, i) => { id = anPlay(id, u, true, L.com[i+1]); S.an.mainIds.push(id); });
   if (M) M.uci.forEach((u, i) => { id = anPlay(id, u, true, M.why[i] ? '(мітельшпіль) ' + M.why[i] : '(мітельшпіль)'); S.an.mainIds.push(id); });
+  if (L.st){                              // варіанти автора етюду: у дереві, але не зберігаються й не видаляються
+    const add = (pid, t) => { const x = anPlay(pid, t[0], false, t[1]); if (x === null) return; S.an.nodes[x].book = true; t.slice(2).forEach(c => add(x, c)); };
+    L.st.alt.forEach(([b, t]) => add(S.an.mainIds[b], t));
+  }
   (anStore()[L.id] || []).forEach(path => { let x = 0; for (const u of path){ const y = anPlay(x, u, false); if (y === null) break; x = y; } });
 }
 function startAn(fromPly){
@@ -505,7 +532,8 @@ function anMsg(){
   else {
     let x = n; while (!N[x.p].main) x = N[x.p];
     const par = N[x.p], lineMv = par.ch.map(c => N[c]).find(c => c && c.main);
-    txt = ` — <span class="var-tag">варіант</span> ${lineMv ? `За лінією тут було <b>${mvText(anLabel(lineMv, true), lineMv.san)}</b>.` : 'Позиція вже за межами лінії.'}`;
+    txt = n.book ? ` — <span class="var-tag">варіант автора</span> ${n.com}`
+      : ` — <span class="var-tag">варіант</span> ${lineMv ? `За ${isSt() ? 'розв\'язком' : 'лінією'} тут було <b>${mvText(anLabel(lineMv, true), lineMv.san)}</b>.` : 'Позиція вже за межами лінії.'}`;
   }
   const why = explain(n);
   setMsg(`${head}${txt}${why ? '<br>' + why : ''}<br>${st} Ходи вільно за обидві сторони — кожен новий хід стає варіантом.`);
@@ -531,7 +559,7 @@ function anTap(sq){
   renderBoard();
 }
 function anDelete(){
-  const n = anNode(); if (n.main || n.p === null) return;
+  const n = anNode(); if (n.main || n.book || n.p === null) return;
   const N = S.an.nodes, kill = id => { N[id].ch.forEach(kill); N[id] = null; };
   const par = N[n.p]; par.ch = par.ch.filter(c => c !== n.id); kill(n.id); anSave(); anGo(par.id);
 }
@@ -739,7 +767,7 @@ function renderMoves(){
   const L = cur(), items = [], base = S.mode === 'mg' ? (L.n0 - 1) * 2 + (L.t0 === 'b' ? 1 : 0) : 0;
   L.san.forEach((s, i) => {
     if ((S.mode === 'train' || S.mode === 'mg') && !S.done && i >= S.ply) return;
-    const c = (S.mode === 'mg' ? L.why[i] : L.com[i+1]) ? ' c' : '';
+    const c = (S.mode === 'mg' ? L.why[i] : L.com[i+1] || (L.st && L.st.vars[i+1])) ? ' c' : '';
     items.push({ a: base + i, cell: `<span class="mv${S.ply===i+1?' cur':''}${c}" data-p="${i+1}">${fig(s, (base + i) % 2 ? 'b' : 'w')}</span>` });
   });
   $('moves').innerHTML = mvTable(items) || (S.mode!=='view' ? '<span class="mv-ph">Ходи зʼявлятимуться в міру тренування.</span>' : '');
@@ -753,6 +781,7 @@ function renderInfo(){
   const key = [S.op, S.ln, S.mode, JSON.stringify(prog[L.id + (S.mode === 'mg' ? '#mg' : '')] || 0)].join('|');
   if (key === infoKey) return; infoKey = key;
   $('lnTitle').textContent = L.name + (S.mode === 'mg' ? ' · мітельшпіль' : S.mode === 'an' ? ' · аналіз' : '');
+  if (L.st) return stInfo(O, L);
   $('lnSub').textContent = S.mode === 'an' ? 'Основна лінія звичайним шрифтом, твої варіанти — курсивом. Варіанти зберігаються в цьому браузері.'
     : S.mode === 'mg'
     ? `План: ${L.mg.goal}. Граєш за ${L.mg.side==='w'?'білих':'чорних'} · завдань: ${L.mg.kind.filter(k => k==='t').length}`
@@ -766,22 +795,38 @@ function renderInfo(){
   $('stats').innerHTML = icon('star') + (p ? `Пройдено ${p.runs} ${plural(p.runs, 'раз', 'рази', 'разів')}, найкращий результат: ${p.best === 0 ? 'без помилок' : `${p.best} ${plural(p.best, 'помилка', 'помилки', 'помилок')}`}.` : (S.mode === 'mg' ? 'Мітельшпіль цієї лінії ще не тренували.' : 'Цю лінію ще не тренували.'));
 }
 
+function stInfo(O, L){
+  const T = L.st, mv = Math.ceil(L.san.length/2);
+  $('lnSub').textContent = S.mode === 'an' ? 'Розв\'язок звичайним шрифтом, варіанти автора й твої — курсивом. Твої варіанти зберігаються в цьому браузері.'
+    : `${ST_GOAL[T.goal]} · розв'язок: ${mv} ${plural(mv, 'хід', 'ходи', 'ходів')}`;
+  $('hPlan').textContent = 'Про етюд'; $('hIntro').textContent = 'Про етюди';
+  $('plan').innerHTML = `<p><span class="lbl">Завдання:</span> ${ST_GOAL[T.goal]}.</p><p><span class="lbl">Автор:</span> ${T.author}${T.year ? ', ' + T.year : ''} · етюд №${T.num} зі збірки Тіммана</p>`
+    + `<p><span class="lbl"><i class="disc w"></i>Білі:</span> ${material(L.fen0, 'w')}</p><p><span class="lbl"><i class="disc b"></i>Чорні:</span> ${material(L.fen0, 'b')}</p>`
+    + (T.about ? `<p>${T.about}</p>` : '');
+  $('intro').textContent = O.intro;
+  const p = prog[L.id];
+  $('stats').innerHTML = icon('star') + (p ? `Розв'язано ${p.runs} ${plural(p.runs, 'раз', 'рази', 'разів')}, найкращий результат: ${p.best === 0 ? 'без помилок' : `${p.best} ${plural(p.best, 'помилка', 'помилки', 'помилок')}`}.` : 'Цей етюд ще не розв\'язували.');
+}
+
 function setMsg(html, err){ const m = $('msg'); m.innerHTML = html; m.classList.toggle('err', !!err); }
 
 function viewMsg(){
   const L = line();
-  if (S.ply === 0) { setMsg('Натисни ▶, щоб іти ходами. Коментарі зʼявлятимуться тут.'); return; }
+  if (S.ply === 0) { setMsg(L.st ? `<b>${ST_GOAL[L.st.goal]}.</b> Натисни ▶, щоб іти розв'язком; коментарі й варіанти автора зʼявлятимуться тут.` : 'Натисни ▶, щоб іти ходами. Коментарі зʼявлятимуться тут.'); return; }
+  if (L.st) { const i = S.ply - 1; setMsg(`<b>${mvText(label(i), L.san[i])}</b>${stNotes(L, S.ply)}${S.ply === L.san.length ? '<br><i>Кінець розв\'язку.</i>' : ''}`); return; }
   const i = S.ply - 1; const n = Math.floor(i/2)+1;
   const head = `<b>${n}${i%2===0?'.':'…'} ${fig(L.san[i], i % 2 ? 'b' : 'w')}</b>`;
   setMsg(L.com[S.ply] ? `${head} — ${L.com[S.ply]}` : head + (S.ply === L.san.length ? ' — кінець лінії. Подивись план праворуч.' : ''));
 }
 
 function render(){ const mgB = document.querySelector('#mode button[data-m="mg"]'); mgB.hidden = !line().mg; $('mode').classList.toggle('three', !line().mg);
-  renderTabs(); renderBoard(); renderMoves(); renderInfo(); engPanel(); $('ctrlView').hidden = S.mode!=='view'; $('ctrlTrain').hidden = S.mode!=='train' && S.mode!=='mg'; $('ctrlAn').hidden = S.mode!=='an'; $('ctrlPlay').hidden = S.mode!=='play'; $('ctrlPuz').hidden = S.mode!=='puz'; $('ctrlCoord').hidden = $('coTop').hidden = S.mode!=='coord'; $('bSide').hidden = S.mode==='mg';
+  renderTabs(); renderBoard(); renderMoves(); renderInfo(); engPanel(); $('ctrlView').hidden = S.mode!=='view'; $('ctrlTrain').hidden = S.mode!=='train' && S.mode!=='mg'; $('ctrlAn').hidden = S.mode!=='an'; $('ctrlPlay').hidden = S.mode!=='play'; $('ctrlPuz').hidden = S.mode!=='puz'; $('ctrlCoord').hidden = $('coTop').hidden = S.mode!=='coord'; $('bSide').hidden = S.mode==='mg' || isSt();
+  document.querySelector('#mode [data-m="view"] span').textContent = isSt() ? 'Розв\'язок' : 'Перегляд';
+  document.querySelector('#mode [data-m="train"] span').textContent = isSt() ? 'Розв\'язувати' : 'Тренування';
   $('bSide').textContent = 'Граю за: ' + (S.side==='w'?'білих':'чорних');
   document.querySelectorAll('#mode button').forEach(b => b.classList.toggle('on', b.dataset.m === S.mode));
   if (S.mode === 'an') { const n = anNode(); $('aPrev').disabled = $('aStart').disabled = n.p === null; $('aNext').disabled = $('aEnd').disabled = !n.ch.some(c => S.an.nodes[c]);
-    $('aDel').disabled = n.main; $('aLine').disabled = n.main; }
+    $('aDel').disabled = n.main || !!n.book; $('aLine').disabled = n.main; }
   const F = (S.mode === 'play' && !!S.pl) || S.mode === 'coord'; document.body.classList.toggle('focus', F); document.body.classList.toggle('coord', S.mode === 'coord');
   $('fbar').hidden = !F; $('mstrip').hidden = !F || S.mode !== 'play'; $('fEval').hidden = S.mode === 'coord';
   if (S.mode === 'coord') $('fTitle').textContent = 'Знайди поле · ' + (S.co.mode === 'time' ? 'на швидкість' : 'спокійно');
@@ -807,6 +852,7 @@ function selectLine(op, ln){
   if (S.mode === 'puz'){ leavePuz(); S.mode = 'view'; }
   if (S.mode === 'coord'){ leaveCoord(); S.mode = 'view'; }
   stopAuto(); stopTimers(); S.op = op; S.ln = ln; S.lib = op; (S.lastLn = S.lastLn || {})[op] = ln; S.side = line().side;
+  if (isSt() && S.mode === 'view') S.mode = 'train';       // етюд одразу розв'язуємо, а не дивимось розв'язок
   if (S.mode === 'mg' && !line().mg) S.mode = 'view';
   if (S.mode === 'train') startTrain(); else if (S.mode === 'mg') startMg(); else if (S.mode === 'an') startAn(0); else { S.flip = S.side === 'b'; go(0); }
 }
@@ -817,12 +863,13 @@ function startTrain(){
   S.ply = 0; S.lastMine = ''; S.sel = null; S.hint = 0; S.mistakes = 0; S.done = false; S.busy = false; S.flash = null;
   S.flip = S.side === 'b'; render();
   Coach.idle();
+  if (isSt()) { const T = line().st; setMsg(`<b>Етюд №${T.num} · ${T.author}${T.year ? ', ' + T.year : ''}.</b> ${ST_GOAL[T.goal]}. Знайди перший хід за білих.`); return; }
   if (turnAt(0) !== S.side) { setMsg('Суперник ходить першим…'); oppMove(); }
   else setMsg(`Твій хід за ${S.side==='w'?'білих':'чорних'}. Зіграй перший хід лінії «${line().name}».`);
 }
 
 /* pending opponent moves / middlegame steps must never leak into another line or mode */
-function stopTimers(){ if (promoDone) promoDone(null); clearTimeout(S.mgT); clearTimeout(S.oppT); clearTimeout(S.flashT); S.flash = null; S.busy = false; }
+function stopTimers(){ if (promoDone) promoDone(null); clearTimeout(S.stT); S.stTok = (S.stTok || 0) + 1; clearTimeout(S.mgT); clearTimeout(S.oppT); clearTimeout(S.flashT); S.flash = null; S.busy = false; }
 function oppMove(){
   S.busy = true;
   clearTimeout(S.oppT); S.oppT = setTimeout(() => { S.ply++; S.busy = false; afterMove(false); }, 900);
@@ -831,7 +878,7 @@ function oppMove(){
 function afterMove(mine){
   const L = line(); S.sel = null; S.hint = 0; render();
   const i = S.ply - 1; const n = Math.floor(i/2)+1; const mv = `${n}${i%2===0?'.':'…'} ${fig(L.san[i], i % 2 ? 'b' : 'w')}`;
-  const c = L.com[S.ply] ? ` — ${L.com[S.ply]}` : '';
+  const c = L.st ? stNotes(L, S.ply) : L.com[S.ply] ? ` — ${L.com[S.ply]}` : '';
   if (S.ply >= L.san.length) { finish(mine, mv + c); return; }
   if (mine) Coach.mine(L.san[i]); else Coach.opp(L.san[i]);
   if (mine) { S.lastMine = `<b>✓ ${mv}</b>${c}`; setMsg(S.lastMine); oppMove(); }
@@ -842,6 +889,8 @@ function finish(mine, last){
   S.done = true; const L = line();
   const p = prog[L.id] || { runs:0, best:99 }; p.runs++; p.best = Math.min(p.best, S.mistakes); prog[L.id] = p; store.set(prog);
   render(); Coach.finish(S.mistakes); Sound.play('win');
+  if (L.st){ setMsg(`<b>${last}</b><br><br>${S.mistakes === 0 ? '🎉 Етюд розв\'язано без помилок!' : `Етюд розв'язано. Помилок: ${S.mistakes}.`}`
+    + `<br>Увесь розв'язок з коментарями — у «Розв'язку», варіанти автора на дошці — в «Аналізі».`); return; }
   const res = S.mistakes === 0 ? '🎉 Лінію пройдено без помилок!' : `Лінію пройдено. Помилок: ${S.mistakes}. Спробуй ще раз без них.`;
   setMsg(`<b>${last}</b><br><br>${res}<br>Тепер прочитай план у мітельшпілі — саме заради нього ці ходи.`);
 }
@@ -858,11 +907,67 @@ function tap(n){
   if (pc && pc[0] === S.side) { S.sel = (S.sel === n ? null : n); renderBoard(); return; }
   if (!S.sel) return;
   const exp = L.uci[S.ply]; const tryMv = S.sel + n;
+  if (L.st) return stTry(tryMv, n);
   if (tryMv === exp.slice(0,4)) { S.ply++; afterMove(true); flash(n,'good'); }
   else {
     S.mistakes++; S.sel = null; flash(n,'bad'); Coach.wrong(S.mistakes);
     setMsg(`Не за лінією. Спробуй ще раз — або натисни «Підказка». Помилок: ${S.mistakes}.`, true);
   }
+}
+
+/* ---------- розв'язування етюду ----------
+   Хід перевіряється за розв'язком автора; пішак на останній горизонталі — з вибором фігури. Відомий хибний хід
+   (варіант автора з «?») — помилка зі спростуванням автора. Інший хід перевіряє рушій: якщо він теж веде до мети,
+   це не помилка, але просимо знайти задуманий автором хід; якщо ні — помилка й відповідь чорних. */
+function stTry(mv4, n){
+  const L = line(), g = new Chess(lineFens(L)[S.ply]);
+  const ms = g.moves({ square: mv4.slice(0,2), verbose: true }).filter(m => m.to === mv4.slice(2,4));
+  if (!ms.length){ S.sel = null; renderBoard(); return; }           // так фігура не ходить — просто знімаємо вибір
+  if (isPromo(ms[0])){
+    if (S.promo) return; S.promo = true; const ply = S.ply, id = L.id;
+    askPromotion(n, 'w').then(p => { S.promo = false;
+      if (!p || S.mode !== 'train' || line().id !== id || S.ply !== ply || S.done){ S.sel = null; renderBoard(); return; }
+      stJudge(mv4 + p, n); });
+    return;
+  }
+  stJudge(mv4, n);
+}
+function stJudge(u, n){
+  const L = line(), i = S.ply, T = L.st;
+  if (u === L.uci[i]){ S.ply++; afterMove(true); flash(n, 'good'); return; }
+  const g = new Chess(lineFens(L)[i]), m = g.move({ from: u.slice(0,2), to: u.slice(2,4), promotion: u[4] || 'q' });
+  const head = `<b>${mvText(label(i), m.san)}</b>`, known = (T.vars[i+1] || []).find(v => v.u === u);
+  S.sel = null;
+  const wrong = why => { S.mistakes++; flash(n, 'bad'); Coach.wrong(S.mistakes);
+    setMsg(`✗ ${head} ${why}<br><i>Спробуй інший хід — або «Підказка».</i> Помилок: ${S.mistakes}.`, true); };
+  if (known && /\?/.test(known.m)) return wrong(`— цей хід автор розібрав як хибний:<span class="stv">↳ ${vtxt(known.t)}</span>`);
+  const authorSays = known ? `<span class="stv">↳ Автор: ${vtxt(known.t)}</span>` : '';
+  const good = how => { renderBoard(); setMsg(`${head} — ${how}${authorSays}<br><i>Але в етюді є задуманий автором шлях — знайди його.</i>`); };
+  if (g.in_checkmate()) return good('мат! Теж перемога.');
+  if (g.game_over()) return T.goal === 'draw' ? good('нічия — теж мета.') : wrong(g.in_stalemate() ? '— пат, а треба виграти.' : '— нічия, а треба виграти.');
+  // невідомий хід: питаємо рушій (позиція після ходу; оцінка з боку білих)
+  const fen = g.fen(), tok = S.stTok = (S.stTok || 0) + 1, t0 = Date.now();
+  if (!Eng.req(fen, true)) return wrong('— не той хід, який задумав автор.');
+  S.busy = true; renderBoard(); setMsg(`${head} — перевіряю рушієм…`);
+  const poll = () => {
+    if (S.stTok !== tok || S.mode !== 'train' || line().id !== L.id || S.ply !== i) return;
+    const e = Eng.get(fen), dt = Date.now() - t0;
+    if (!(e && e.d >= 16) && !(dt > 3500 && e && e.d >= 10) && dt < 8000 && !Eng.failed()){ S.stT = setTimeout(poll, 150); return; }
+    S.busy = false;
+    if (!e) return wrong('— не той хід, який задумав автор.');
+    const v = evPawns(e), ok = T.goal === 'win' ? v >= 2 : v >= -1;
+    if (ok) return good(`рушій вважає, що цей хід теж ${T.goal === 'win' ? 'виграє' : 'тримає нічию'} (оцінка ${evText(e)}).`);
+    const reply = e.pv && e.pv.length ? pvSan(fen, e.pv, 3) : '';
+    wrong(`не досягає мети: рушій оцінює позицію ${evText(e)}${reply ? `, чорні відповідають <b>${reply}</b>` : ''}.`);
+  };
+  S.stT = setTimeout(poll, 300);
+}
+function stIdea(){                       // словесна підказка: яка фігура ходить і що це за хід — без поля
+  const L = line(), san = L.san[S.ply], s = san.replace(/[!?]+$/, ''), mark = san.slice(s.length);
+  const who = { K: 'король', Q: 'ферзь', R: 'тура', B: 'слон', N: 'кінь' }[s[0]] || (s.startsWith('O-O') ? 'король (рокіровка)' : 'пішак');
+  const kind = s.includes('#') ? 'і це мат!' : s.includes('=') ? (/=Q/.test(s) ? 'час перетворювати пішака.' : 'перетворення — але подумай, чи потрібен саме ферзь?')
+    : s.includes('x') && s.includes('+') ? 'взяття з шахом.' : s.includes('x') ? 'зі взяттям.' : s.includes('+') ? 'з шахом.' : 'тихий хід — без шаху й без взяття.';
+  return `Підказка: ходить <b>${who}</b>, ${kind}${mark.includes('!!') ? ' Хід дуже несподіваний.' : ''} Ще раз — підсвічу фігуру.`;
 }
 
 /* ---------- middlegame trainer ---------- */
@@ -1005,11 +1110,8 @@ const PLAY_KEY = 'openingTrainerPlay';
 let playSt = (() => { try { return JSON.parse(localStorage.getItem(PLAY_KEY) || '{}') } catch(e){ return {} } })();
 const playSave = () => { try { localStorage.setItem(PLAY_KEY, JSON.stringify(playSt)) } catch(e){} };
 const sideName = (s, gen) => s === 'w' ? (gen ? 'білих' : 'білими') : (gen ? 'чорних' : 'чорними');
-const endFens = {};
 function lineEndFen(){                   // line data keeps only piece placement: replay the moves for a full FEN
-  const L = line(); if (endFens[L.id]) return endFens[L.id];
-  const g = new Chess(); L.uci.forEach(u => g.move({ from: u.slice(0,2), to: u.slice(2,4), promotion: u[4] || 'q' }));
-  return endFens[L.id] = g.fen();
+  const f = lineFens(line()); return f[f.length - 1];
 }
 const lineEndOk = () => !new Chess(lineEndFen()).game_over();
 
@@ -1019,7 +1121,7 @@ const lineEndOk = () => !new Chess(lineEndFen()).game_over();
    out or the player leaves it, the computer goes on at the chosen level, and the player sees what the
    lines play in that position. */
 const START_FEN = new Chess().fen();
-const BOOK_SECTIONS = () => DATA.filter(o => o.id !== 'morphy' && o.id !== 'minis');
+const BOOK_SECTIONS = () => DATA.filter(o => o.id !== 'morphy' && o.id !== 'minis' && o.id !== 'studies');
 const badMark = san => /(\?\?|[^!]\?)$/.test(san);
 function bookLines(B){
   const O = B && B.sec && DATA.find(o => o.id === B.sec); if (!O) return [];
@@ -1757,8 +1859,10 @@ $('bAuto').onclick = () => {
   S.auto = setInterval(() => { if (S.ply >= line().san.length) { stopAuto(); return; } go(S.ply+1); }, 1600);
 };
 $('bSide').onclick = () => { S.side = S.side === 'w' ? 'b' : 'w'; startTrain(); };
-$('bHint').onclick = () => { if (S.done || S.busy || turnAt(S.ply) !== S.side || (S.mode === 'mg' && line().mg.kind[S.ply] !== 't')) return; S.hint = Math.min(2, S.hint+1); Coach.hint(S.hint);
-  setMsg(S.hint === 1 ? 'Підказка: підсвічено фігуру, якою треба ходити. Ще раз — і покажу поле.' : 'Підказка: показано і фігуру, і поле.'); renderBoard(); };
+$('bHint').onclick = () => { if (S.done || S.busy || turnAt(S.ply) !== S.side || (S.mode === 'mg' && line().mg.kind[S.ply] !== 't')) return;
+  const st = S.mode === 'train' && isSt(); S.hint = Math.min(st ? 3 : 2, S.hint + 1); Coach.hint(S.hint);
+  const h = S.hint - (st ? 1 : 0);              // в етюді спершу підказка словами, далі фігура й поле
+  setMsg(h === 0 ? stIdea() : h === 1 ? 'Підказка: підсвічено фігуру, якою треба ходити. Ще раз — і покажу поле.' : 'Підказка: показано і фігуру, і поле.'); renderBoard(); };
 $('bRestart').onclick = () => { stopTimers(); S.mode === 'mg' ? startMg() : startTrain(); };
 $('bRandom').onclick = () => { const ls = DATA[S.op].lines; let i = Math.floor(Math.random()*ls.length);
   if (ls.length > 1 && i === S.ln) i = (i+1) % ls.length; stopTimers(); S.ln = i; S.lib = S.op; (S.lastLn = S.lastLn || {})[S.op] = i;
