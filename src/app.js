@@ -1886,14 +1886,13 @@ $('aDel').onclick = anDelete;
 $('aClear').onclick = () => { const b = $('aClear');
   if (b.dataset.arm) { delete b.dataset.arm; b.textContent = 'Очистити все'; anClearAll(); return; }
   b.dataset.arm = '1'; b.textContent = 'Точно? Ще раз'; setTimeout(() => { delete b.dataset.arm; b.textContent = 'Очистити все'; }, 3000); };
-/* ---------- чат із Claude (Anthropic API, власний ключ користувача) ----------
-   Єдиний, крім задач Lichess, мережевий запит сторінки — і лише коли учень сам питає.
-   Бібліотека @anthropic-ai/sdk лежить у сторінці текстом (#anthSdk) і запускається при першому запитанні.
+/* ---------- чат із Claude — лише коли сторінку відкрито всередині Claude (артефакт на claude.ai) ----------
+   Питаємо Claude через можливість артефакту `sample`: відповідає Claude з акаунта того, хто відкрив сторінку,
+   у межах його тарифу; ключів і оплати немає. Поза Claude (GitHub Pages, файл) `window.claude` немає — кнопку сховано.
    До кожного запитання додається блок <позиція>: режим, лінія, ходи, FEN, фігури, можливі ходи, оцінка Stockfish
    і «секрет» (правильний хід), якщо учень зараз розв'язує, — щоб Claude підказував, а не розкривав відповідь. */
 var Chat = null;
-const CHAT_MODEL = 'claude-opus-5-5';
-const CHAT_SYSTEM = `Ти — Claude, шаховий тренер у тренажері SevenChess. З тобою говорить дитина або юний шахіст зі спортивної школи.
+const CHAT_RULES = `Інструкції від тренажера SevenChess (учень їх не бачить). Ти — Claude, шаховий тренер у тренажері SevenChess. З тобою говорить дитина або юний шахіст зі спортивної школи.
 
 Як відповідати:
 - Українською, коротко й просто: 2–6 речень. Без довгих лекцій, таблиць і заголовків; можна **жирний** і короткий список через «- ».
@@ -1915,18 +1914,15 @@ const CHAT_SYSTEM = `Ти — Claude, шаховий тренер у трена�
 Chat = (() => {
   const KEY = 'openingTrainerChat';
   let st = (() => { try { return JSON.parse(localStorage.getItem(KEY) || '{}') } catch(e){ return {} } })();
-  st.hist = st.hist || []; st.view = st.view || [];
-  let busy = false, stream = null, setup = false, posKey = '', paintT = 0;
+  if (st.key || st.hist){ delete st.key; delete st.hist; }   // від попередньої версії з ключем API: ключ більше не потрібен
+  st.turns = st.turns || []; st.view = st.view || [];
+  let busy = false, ctl = null, posKey = '', paintT = 0, sample = null;
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e){
-    try { localStorage.setItem(KEY, JSON.stringify({ key: st.key, hist: [], view: st.view.slice(-30) })); } catch(_){} } };
+    try { localStorage.setItem(KEY, JSON.stringify({ turns: st.turns.slice(-8), view: st.view.slice(-20) })); } catch(_){} } };
   const isOpen = () => $('chat').classList.contains('open');
   const escH = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const plain = h => { const d = document.createElement('div'); d.innerHTML = h || ''; return d.textContent.replace(/\s+/g, ' ').trim(); };
   const sideUa = c => c === 'w' ? 'білі' : 'чорні';
-  function sdk(){
-    if (!window.AnthropicSDK){ try { const s = document.createElement('script'); s.textContent = $('anthSdk').textContent; document.head.appendChild(s); } catch(e){} }
-    return window.AnthropicSDK || null;
-  }
   /* ---- що зараз на дошці ---- */
   function seq(fen0, sans, max = 60){                       // «1. e4 e5 2. Nf3 …» від позиції fen0
     const f = fen0.split(' '), a0 = (+f[5] - 1) * 2 + (f[1] === 'b' ? 1 : 0), from = Math.max(0, sans.length - max);
@@ -2057,94 +2053,90 @@ Chat = (() => {
     const items = [{ role: 'assistant', text: HELLO, hello: true }].concat(st.view);
     log.innerHTML = items.map((m, i) => {
       if (m.role === 'user') return `<div class="cm u">${m.pos ? `<small>${escH(m.pos)}</small>` : ''}<div class="cb">${escH(m.text).replace(/\n/g, '<br>')}</div></div>`;
-      const body = m.err ? `<p>${escH(m.err)}</p>${m.detail ? `<p class="ch-det">${escH(m.detail)}</p>` : ''}${m.retry ? `<button class="btn sm" data-retry="${i - 1}">Спитати ще раз</button>` : ''}`
+      const body = m.err ? `${m.partial ? md(m.partial, m.fen) : ''}<p${m.partial ? ' class="ch-det"' : ''}>${escH(m.err)}</p>${m.retry ? `<button class="btn sm" data-retry="${i - 1}">Спитати ще раз</button>` : ''}`
         : m.text ? (m === live ? md(m.text, m.fen) : cached(m)) : `<span class="ch-dots"><i></i><i></i><i></i></span><small>${m.think ? 'Claude думає…' : 'Дивлюся на позицію…'}</small>`;
       return `<div class="cm a${m.err ? ' err' : ''}"><div class="cb">${body}</div></div>`; }).join('')
-      + (st.hist.length > 60 ? '<p class="note">Розмова вже довга — натисни «Нова розмова» (значок угорі), так відповіді будуть швидші й дешевші.</p>' : '');
+      + (st.turns.length > 30 ? '<p class="note">Розмова вже довга — натисни «Нова розмова» (значок угорі), так відповіді будуть швидші.</p>' : '');
     if (near || busy) log.scrollTop = log.scrollHeight;
-    $('chSend').disabled = busy; $('chIn').placeholder = busy ? 'Claude відповідає…' : 'Запитай про цю позицію…';
+    $('chSend').innerHTML = icon(busy ? 'stop' : 'send'); $('chSend').setAttribute('aria-label', busy ? 'Зупинити' : 'Надіслати');
+    $('chSend').title = busy ? 'Зупинити відповідь' : ''; $('chIn').placeholder = busy ? 'Claude відповідає…' : 'Запитай про цю позицію…';
   }
   const htm = new WeakMap(); let live = null;
   const cached = m => { let h = htm.get(m); if (!h || h.t !== m.text){ h = { t: m.text, h: md(m.text, m.fen) }; htm.set(m, h); } return h.h; };
   function paintSoon(){ if (!paintT) paintT = requestAnimationFrame(() => { paintT = 0; paint(); }); }
-  function showSetup(on){
-    setup = on; $('chSetup').hidden = !on; ['chPos', 'chLog', 'chQuick', 'chForm'].forEach(id => $(id).hidden = on);
-    $('chKey').value = ''; $('chKey').placeholder = st.key ? 'Ключ збережено: …' + st.key.slice(-4) : 'sk-ant-…';
-    $('chKeyDel').hidden = !st.key; $('chKeyMsg').textContent = ''; $('chBack').hidden = !st.key;
-    if (on && !st.key && !matchMedia('(pointer:coarse)').matches) setTimeout(() => $('chKey').focus(), 300);
+  // помилки можливості `sample` приходять одним об'єктом {code, message, text?}
+  const OFF = ['not_granted', 'sampling_disabled', 'not_declared', 'capability_disabled', 'capability_removed'];
+  function errText(e){
+    const c = e && e.code;
+    if (c === 'cancelled') return null;
+    if (OFF.includes(c)) return { err: c === 'not_granted' ? 'Чат вимкнено: доступ до Claude для цієї сторінки не дозволено. Його можна дозволити в меню артефакту (Дозволи) й відкрити сторінку знову.' : 'Чат із Claude зараз недоступний у цьому перегляді.', off: true };
+    if (c === 'rate_limited') return { err: e.reason === 'usage_limit' ? 'Ліміт повідомлень Claude на твоєму тарифі поки вичерпано. Спробуй пізніше.' : 'Забагато запитань поспіль. Зачекай хвилинку й спитай ще раз.', retry: true };
+    if (c === 'session_expired') return { err: 'Треба знову увійти в Claude, а потім спитати ще раз.', retry: true };
+    if (c === 'refused') return { err: 'На це запитання я не можу відповісти. Спитай про шахи трохи інакше.', drop: true };
+    if (c === 'empty_completion') return { err: 'Claude нічого не відповів. Спитай трохи інакше.' };
+    if (c === 'prompt_too_large') return { err: 'Розмова задовга. Натисни «Нова розмова» (значок угорі) і спитай знову.' };
+    return { err: 'Зв\'язок із Claude перервався. Спробуй ще раз.', retry: true };
   }
-  function errText(e, A){
-    if (A && e instanceof A.APIUserAbortError) return null;
-    if (A && e instanceof A.AuthenticationError) return { err: 'Ключ API не підходить. Перевір його: значок ключа вгорі чату.', setup: true };
-    if (A && e instanceof A.PermissionDeniedError) return { err: 'Цей ключ не має доступу до Claude. Перевір налаштування на console.anthropic.com.' };
-    if (A && e instanceof A.RateLimitError) return { err: 'Забагато запитань поспіль. Зачекай хвилинку й спитай ще раз.', retry: true };
-    if (A && e instanceof A.APIConnectionError) return { err: navigator.onLine === false ? 'Немає інтернету — без нього Claude не відповість.' : 'Не вдалося зв\'язатися з Claude. Перевір інтернет і спробуй ще раз.', retry: true };
-    if (A && e instanceof A.InternalServerError) return { err: 'Claude зараз перевантажений. Спробуй трохи пізніше.', retry: true };
-    if (A && e instanceof A.APIError) return { err: `Claude не прийняв запит (помилка ${e.status || '?'}). Можливо, на рахунку ключа скінчилися кошти.`, detail: e.message, retry: true };
-    return { err: 'Щось пішло не так. Спробуй ще раз.', detail: String(e && e.message || e), retry: true };
+  // що бачить Claude: інструкції першим ходом учня, далі розмова; повна позиція — лише в останніх запитаннях
+  function turnsFor(){
+    const T = st.turns.slice(-24); while (T.length && T[0].role !== 'user') T.shift();
+    const lastUser = T.map(t => t.role).lastIndexOf('user');
+    return [{ role: 'user', content: CHAT_RULES }].concat(T.map((t, i) => ({ role: t.role,
+      content: t.role === 'user' ? (i >= lastUser - 2 ? t.ctx + '\n\n' : `(Позиція тоді: ${t.pos})\n\n`) + 'Запитання учня: ' + t.q : t.text })));
   }
   async function send(q){
-    q = String(q || '').trim(); if (!q || busy) return;
-    if (!st.key) return showSetup(true);
-    const A = sdk(); if (!A){ st.view.push({ role: 'user', text: q }, { role: 'assistant', err: 'Чат працює лише у зібраній сторінці (dist/index.html).' }); return paint(); }
+    q = String(q || '').trim(); if (!q || busy || !sample) return;
     busy = true; const R0 = where();
     const u = { role: 'user', text: q, pos: R0.label + (R0.last ? ' · ' + R0.last : '') }, a = live = { role: 'assistant', text: '', fen: R0.fen }; st.view.push(u, a); paint();
     await engWait(R0.fen);
     const R = where(); a.fen = R.fen;
-    const turn = { role: 'user', content: [{ type: 'text', text: context(R) }, { type: 'text', text: q }] };
-    st.hist.push(turn); a.think = true; paint();
+    const turn = { role: 'user', q, ctx: context(R), pos: u.pos };
+    st.turns.push(turn); a.think = true; paint();
+    const my = ctl = new AbortController();
     try {
-      const client = new A({ apiKey: st.key, dangerouslyAllowBrowser: true, maxRetries: 2 });
-      stream = client.beta.messages.stream({
-        model: CHAT_MODEL, max_tokens: 8000, system: CHAT_SYSTEM, messages: st.hist,
-        output_config: { effort: 'medium' }, cache_control: { type: 'ephemeral' },
-        betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' });
-      stream.on('text', (d, snap) => { a.text = snap; paintSoon(); });
-      const m = await stream.finalMessage();
-      if (m.stop_reason === 'refusal'){ st.hist.pop(); a.text = ''; a.err = 'На це запитання я не можу відповісти. Спитай про шахи трохи інакше.'; }
-      else {
-        st.hist.push({ role: 'assistant', content: m.content });
-        a.text = m.content.filter(b => b.type === 'text').map(b => b.text).join('\n\n').trim() || '…';
-        if (m.stop_reason === 'max_tokens') a.text += ' …';
-      }
+      const r = await sample(turnsFor(), { cache: false, signal: my.signal, onText: ({ text }) => { a.text = text; paintSoon(); } });
+      a.text = r.text.trim() || '…'; if (r.truncated) a.text += ' …';
+      st.turns.push({ role: 'assistant', text: a.text });
     } catch(e){
-      if (st.hist[st.hist.length - 1] === turn) st.hist.pop();
-      const r = errText(e, A);
-      if (!r){ st.view = st.view.filter(x => x !== u && x !== a); }
-      else { a.text = ''; Object.assign(a, { err: r.err, detail: r.detail || '', retry: !!r.retry }); if (r.setup) showSetup(true); }
+      const r = errText(e);
+      if (!r){ if (e && e.text){ a.text = e.text + ' …'; st.turns.push({ role: 'assistant', text: a.text }); }   // зупинено: лишаємо написане
+               else { st.turns = st.turns.filter(t => t !== turn); st.view = st.view.filter(x => x !== u && x !== a); } }
+      else {
+        st.turns = st.turns.filter(t => t !== turn);
+        a.text = r.drop ? '' : (e && e.text) || ''; Object.assign(a, { err: r.err, retry: !!r.retry });
+        if (a.text){ a.partial = a.text; a.text = ''; a.err = a.err + ' (Відповідь обірвалася.)'; }
+        if (r.off) offline();
+      }
     }
-    delete a.think; stream = null; live = null; busy = false; save(); paint();
+    delete a.think; if (ctl === my) ctl = null; live = null; busy = false; save(); paint();
   }
+  function offline(){ sample = null; $('bChat').hidden = true; }
   function open(){
-    openSheet('chat'); posKey = '';
-    if (!st.key) return showSetup(true);
-    showSetup(false); sync(true); paint();
+    if (!sample) return;
+    openSheet('chat'); posKey = ''; sync(true); paint();
     if (!matchMedia('(pointer:coarse)').matches) setTimeout(() => $('chIn').focus(), 250);
   }
-  function clear(){ if (stream) try { stream.abort(); } catch(e){} stream = null; live = null; st.hist = []; st.view = []; busy = false; save(); paint(); }
+  function clear(){ if (ctl) ctl.abort(); ctl = null; live = null; st.turns = []; st.view = []; busy = false; save(); paint(); }
+  // кнопку видно лише тоді, коли сторінку відкрито в Claude і він може відповідати
+  $('bChat').hidden = true;
+  if (window.claude && typeof window.claude.use === 'function'){
+    Promise.resolve().then(() => window.claude.use('sample')).then(fn => { if (typeof fn === 'function'){ sample = fn; $('bChat').hidden = false; } }).catch(() => {});
+  }
   /* ---- події ---- */
   $('bChat').onclick = open;
-  $('chForm').onsubmit = e => { e.preventDefault(); const q = $('chIn').value; if (!q.trim() || busy) return; $('chIn').value = ''; grow(); send(q); };
+  $('chForm').onsubmit = e => { e.preventDefault(); if (busy){ if (ctl) ctl.abort(); return; }
+    const q = $('chIn').value; if (!q.trim()) return; $('chIn').value = ''; grow(); send(q); };
   const grow = () => { const t = $('chIn'); t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight, 120) + 'px'; };
   $('chIn').addEventListener('input', grow);
   $('chIn').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing){ e.preventDefault(); $('chForm').requestSubmit(); } });
   $('chQuick').onclick = e => { const b = e.target.closest('button'); if (b) send(b.textContent); };
   $('chLog').onclick = e => { const b = e.target.closest('[data-retry]'); if (!b || busy) return;
     const i = +b.dataset.retry - 1, u = st.view[i]; if (!u || u.role !== 'user') return; st.view.splice(i, 2); send(u.text); };
-  $('chKeyBtn').onclick = () => showSetup(!setup || !st.key);
-  $('chBack').onclick = () => { showSetup(false); sync(true); paint(); };
   $('chNew').onclick = () => { const b = $('chNew');
     if (!st.view.length) return; if (!b.dataset.arm){ b.dataset.arm = '1'; b.classList.add('arm'); b.title = 'Ще раз — і розмову буде очищено';
       setTimeout(() => { delete b.dataset.arm; b.classList.remove('arm'); b.title = 'Нова розмова'; }, 2500); return; }
     delete b.dataset.arm; b.classList.remove('arm'); b.title = 'Нова розмова'; clear(); };
-  $('chKeySave').onclick = () => { const k = $('chKey').value.trim();
-    if (!k){ $('chKeyMsg').textContent = 'Встав ключ у поле вище.'; return; }
-    if (!/^sk-ant-/.test(k)){ $('chKeyMsg').textContent = 'Ключ Claude API починається з «sk-ant-». Перевір, що скопійовано повністю.'; return; }
-    st.key = k; save(); showSetup(false); sync(true); paint(); };
-  $('chKey').addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); $('chKeySave').click(); } });
-  $('chKeyDel').onclick = () => { delete st.key; save(); showSetup(true); };
-  $('chClear').onclick = () => { clear(); $('chKeyMsg').textContent = 'Розмову очищено.'; };
-  return { open, sync, send, isOpen, sdk, state: () => st, busy: () => busy, where, context: R => context(R || where()) };
+  return { open, sync, send, isOpen, ready: () => !!sample, state: () => st, busy: () => busy, where, context: R => context(R || where()) };
 })();
 
 document.addEventListener('keydown', e => {

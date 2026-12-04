@@ -600,18 +600,9 @@ body.coord .askbtn{display:none}
 .ch-quick button:hover{background:var(--acc2)}
 .ch-form{display:flex;gap:8px;align-items:flex-end;flex:0 0 auto}
 .ch-form textarea{flex:1;min-width:0;height:46px;resize:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:11px 12px;font:inherit;font-size:16px;line-height:1.35;max-height:120px}
-.ch-form textarea:focus,.ch-key:focus{outline:2px solid var(--acc);outline-offset:-1px}
+.ch-form textarea:focus{outline:2px solid var(--acc);outline-offset:-1px}
 .ch-form .btn{flex:0 0 48px;min-height:46px;padding:0}
 .ch-form .btn .ic{width:21px;height:21px}
-.ch-setup{flex:1 1 auto;overflow-y:auto;min-height:0}
-.ch-setup p{font-size:14.5px;line-height:1.5;margin:0 0 6px}
-.ch-setup .note{font-size:12.5px}
-.ch-steps{margin:0;padding-left:22px;font-size:14px;line-height:1.5}
-.ch-steps li{margin:3px 0}
-.ch-key{width:100%;margin-top:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:13px;padding:12px;font-size:16px;font-family:ui-monospace,Menlo,Consolas,monospace}
-.ch-kmsg{min-height:1em;font-size:13px!important;color:var(--bad);margin:6px 2px 0!important}
-.ch-row{display:flex;gap:8px;margin-top:10px}
-.ch-row .btn{flex:1 1 0}
 @media(min-width:900px){
   .sheet.chat,.sheet.chat.open{background:none;pointer-events:none;justify-content:flex-end;align-items:stretch;padding:74px 14px 14px}
   .sheet.chat .sheet-panel{pointer-events:auto;max-width:390px;height:auto;max-height:none;border:1px solid var(--line);box-shadow:0 12px 40px rgba(0,0,0,.22);transform:translateX(24px)}

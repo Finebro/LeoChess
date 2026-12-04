@@ -64,8 +64,6 @@ def main():
         '/* @@STYLES@@ */': read('src', 'styles.css').rstrip('\n'),
         '/* @@SF19@@ */': sf19_worker(),
         '/* @@SF10@@ */': read('vendor', 'stockfish', 'stockfish-10.asm.js'),
-        # official Anthropic SDK for the chat with Claude; kept as text and started on the first question
-        '/* @@ANTHROPIC@@ */': read('vendor', 'anthropic-sdk.js').rstrip('\n'),
         '/* @@CHESSJS@@ */': '/* chess.js 0.10.3 — (c) Jeff Hlywa, BSD-2-Clause */\n' + read('vendor', 'chess.js'),
         '/* @@APP@@ */': read('src', 'app.js').rstrip('\n'),
     }
