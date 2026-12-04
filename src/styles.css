@@ -203,6 +203,8 @@ input:focus-visible+.tog{outline:2px solid var(--acc);outline-offset:2px}
 .coach[hidden]+.msg::before{display:none}
 .msg.err{background:color-mix(in srgb,var(--bad) 14%,var(--card));color:var(--ink)}
 .msg b{color:var(--acc)}
+.stv{display:block;margin-top:5px;padding-left:2px;font-size:13.5px;line-height:1.5;color:var(--mut)}
+.stv .vm,.msg .stv b.vm{color:var(--ink);font-weight:600}
 
 /* ---------- engine panel ---------- */
 .eng{margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--bg)}
