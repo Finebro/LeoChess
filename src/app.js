@@ -57,6 +57,9 @@ function thumb(l){                       // small board with the final position 
 }
 let libKey = '', headKey = '';
 const WIDE = window.matchMedia('(min-width:1180px)');      // the library is a sidebar here, a sheet below
+const DOCK = window.matchMedia('(min-width:900px)');      // чат із Claude тут — панель збоку, дошка лишається доступною
+// чи відкрита шторка, що закриває сторінку (бічна панель чату на широкому екрані не закриває)
+const modalOpen = () => [...document.querySelectorAll('.sheet.open')].some(s => !(s.id === 'chat' && DOCK.matches));
 const libShown = () => WIDE.matches || $('lib').classList.contains('open');
 function renderTabs(force){
   if (S.lib === undefined) S.lib = S.op;
@@ -97,10 +100,10 @@ function stepLine(d){                    // previous / next line through all sec
 (WIDE.addEventListener ? WIDE.addEventListener('change', () => renderTabs(true)) : WIDE.addListener(() => renderTabs(true)));
 
 /* ---------- sheets (library on narrow screens, settings) ---------- */
-function openSheet(id){ if (id === 'lib'){ S.lib = S.op; renderTabs(true); } $(id).classList.add('open'); document.body.classList.add('lock');
+function openSheet(id){ if (id === 'lib'){ S.lib = S.op; renderTabs(true); } $(id).classList.add('open'); document.body.classList.toggle('lock', modalOpen());
   if (id === 'lib'){ const c = document.querySelector('#chips .chip.on'), t = document.querySelector('#tabs .tab.on');
     if (c) c.scrollIntoView({ block: 'nearest' }); if (t) t.scrollIntoView({ block: 'nearest', inline: 'center' }); } }
-function closeSheet(id){ $(id).classList.remove('open'); if (!document.querySelector('.sheet.open')) document.body.classList.remove('lock'); }
+function closeSheet(id){ $(id).classList.remove('open'); document.body.classList.toggle('lock', modalOpen()); }
 document.querySelectorAll('.sheet').forEach(sh => sh.addEventListener('click', e => {
   if (e.target === sh || e.target.closest('[data-close]')) closeSheet(sh.id); }));
 
@@ -340,7 +343,7 @@ const Raster = (() => {
 })();
 function applyStyle(){
   const pcs = prefs.pieces || 'classic', th = prefs.board || 'wood';
-  ['board', 'lib', 'moves', 'msg', 'clkTop', 'clkBot'].forEach(id => { const el = $(id);
+  ['board', 'lib', 'moves', 'msg', 'clkTop', 'clkBot', 'chat'].forEach(id => { const el = $(id);
     el.className = el.className.split(' ').filter(c => c && !/^(th|pt)-/.test(c)).join(' ');
     el.classList.add('th-' + th); if (pcs !== 'classic') el.classList.add('pt-' + pcs); });
   document.querySelectorAll('[data-pieces]').forEach(b => b.classList.toggle('on', b.dataset.pieces === pcs));
@@ -837,6 +840,7 @@ function render(){ const mgB = document.querySelector('#mode button[data-m="mg"]
   if (S.mode === 'play') playButtons();
   if (S.mode === 'puz') puzButtons();
   if (S.mode === 'view') { $('bPrev').disabled = $('bStart').disabled = S.ply===0; $('bNext').disabled = $('bEnd').disabled = S.ply===line().san.length; }
+  if (Chat) Chat.sync();
 }
 
 function setAuto(on){ $('bAuto').innerHTML = icon(on ? 'pause' : 'play') + `<span>${on ? 'Стоп' : 'Авто'}</span>`; }
@@ -1882,9 +1886,270 @@ $('aDel').onclick = anDelete;
 $('aClear').onclick = () => { const b = $('aClear');
   if (b.dataset.arm) { delete b.dataset.arm; b.textContent = 'Очистити все'; anClearAll(); return; }
   b.dataset.arm = '1'; b.textContent = 'Точно? Ще раз'; setTimeout(() => { delete b.dataset.arm; b.textContent = 'Очистити все'; }, 3000); };
+/* ---------- чат із Claude (Anthropic API, власний ключ користувача) ----------
+   Єдиний, крім задач Lichess, мережевий запит сторінки — і лише коли учень сам питає.
+   Бібліотека @anthropic-ai/sdk лежить у сторінці текстом (#anthSdk) і запускається при першому запитанні.
+   До кожного запитання додається блок <позиція>: режим, лінія, ходи, FEN, фігури, можливі ходи, оцінка Stockfish
+   і «секрет» (правильний хід), якщо учень зараз розв'язує, — щоб Claude підказував, а не розкривав відповідь. */
+var Chat = null;
+const CHAT_MODEL = 'claude-opus-5-5';
+const CHAT_SYSTEM = `Ти — Claude, шаховий тренер у тренажері SevenChess. З тобою говорить дитина або юний шахіст зі спортивної школи.
+
+Як відповідати:
+- Українською, коротко й просто: 2–6 речень. Без довгих лекцій, таблиць і заголовків; можна **жирний** і короткий список через «- ».
+- Ходи пиши латинською нотацією SAN (Nf3, O-O, Bxf7+, exd5); ходи чорних — із трикрапкою: 10…h6. Поля — латиницею (e4, f7).
+- Пояснюй навіщо хід: загрози, слабкі поля, розвиток, безпека короля, план. Добрі запитання хвали, помилки пояснюй спокійно й по-доброму.
+
+Позиція:
+- До кожного запитання тренажер додає блок <позиція> — це правда про дошку зараз. Спирайся на нього: не вигадуй фігур, яких немає, і пропонуй лише ходи зі списку «Можливі ходи». Учень цей блок не бачить — не цитуй його дослівно.
+- Оцінку Stockfish пояснюй словами: +1 — приблизно пішак переваги білих, −1 — чорних, «#3» — мат за 3 ходи.
+- Якщо не впевнений у варіанті — так і скажи й порадь перевірити в режимі «Аналіз».
+
+Коли учень розв'язує (у блоці є рядок «Секрет»):
+- Не називай правильний хід одразу. Спершу навідна підказка: яку фігуру помітити, яка слабкість чи загроза, яке поле важливе.
+- Назви хід, лише коли учень прямо просить відповідь або каже, що здається. Після відповіді поясни ідею.
+- У грі з комп'ютером під час партії радь ідеї й плани; конкретний найкращий хід — лише на пряме прохання.
+
+Інше:
+- Говори лише про шахи й навчання; на інші теми лагідно поверни розмову до шахів. Не питай особистих даних.`;
+Chat = (() => {
+  const KEY = 'openingTrainerChat';
+  let st = (() => { try { return JSON.parse(localStorage.getItem(KEY) || '{}') } catch(e){ return {} } })();
+  st.hist = st.hist || []; st.view = st.view || [];
+  let busy = false, stream = null, setup = false, posKey = '', paintT = 0;
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e){
+    try { localStorage.setItem(KEY, JSON.stringify({ key: st.key, hist: [], view: st.view.slice(-30) })); } catch(_){} } };
+  const isOpen = () => $('chat').classList.contains('open');
+  const escH = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const plain = h => { const d = document.createElement('div'); d.innerHTML = h || ''; return d.textContent.replace(/\s+/g, ' ').trim(); };
+  const sideUa = c => c === 'w' ? 'білі' : 'чорні';
+  function sdk(){
+    if (!window.AnthropicSDK){ try { const s = document.createElement('script'); s.textContent = $('anthSdk').textContent; document.head.appendChild(s); } catch(e){} }
+    return window.AnthropicSDK || null;
+  }
+  /* ---- що зараз на дошці ---- */
+  function seq(fen0, sans, max = 60){                       // «1. e4 e5 2. Nf3 …» від позиції fen0
+    const f = fen0.split(' '), a0 = (+f[5] - 1) * 2 + (f[1] === 'b' ? 1 : 0), from = Math.max(0, sans.length - max);
+    return (from ? '… ' : '') + sans.slice(from).map((s, j) => { const i = from + j, a = a0 + i;
+      return a % 2 === 0 ? `${a / 2 + 1}. ${s}` : (i === from ? `${Math.floor(a / 2) + 1}… ${s}` : s); }).join(' ');
+  }
+  function lastMv(fen0, sans){                              // «після 12… Nf6»
+    if (!sans.length) return ''; const f = fen0.split(' '), a = (+f[5] - 1) * 2 + (f[1] === 'b' ? 1 : 0) + sans.length - 1;
+    return `після ${Math.floor(a / 2) + 1}${a % 2 ? '…' : '.'} ${sans[sans.length - 1]}`;
+  }
+  function pieces(fen){
+    const pos = parseFen(fen.split(' ')[0]), by = { w: [], b: [] }, ord = 'kqrbnp';
+    Object.keys(pos).sort((x, y) => ord.indexOf(pos[x][1]) - ord.indexOf(pos[y][1]) || x.localeCompare(y)).forEach(sq => {
+      const c = pos[sq][0], p = pos[sq][1]; by[c].push(p === 'p' ? sq : p.toUpperCase() + sq); });
+    return `Білі: ${by.w.join(' ')}. Чорні: ${by.b.join(' ')}.`;
+  }
+  function sanLine(fen, ucis){ const g = new Chess(fen), out = [];
+    for (const u of ucis){ const m = g.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || 'q' }); if (!m) break; out.push(m.san); } return out; }
+  function where(){                                         // { fen, label, mode, moves, solving, secret, extra[], flip }
+    const L = line(), O = DATA[S.op], R = { extra: [], flip: S.flip };
+    if (S.mode === 'puz' && !(S.pz && S.pz.sol && S.pz.sol.length)) return Object.assign(R, { fen: null, label: 'Задача завантажується', mode: 'Задачі Lichess: задача ще завантажується' });
+    if (S.mode === 'coord') return Object.assign(R, { fen: null, label: 'Гра «Знайди поле»', mode: 'Гра «Знайди поле»: учень вчить назви полів дошки' });
+    if (S.mode === 'play' && S.pl){ const P = S.pl;
+      R.fen = P.g.fen(); R.label = `Гра з комп'ютером · рівень ${P.level}`; R.moves = seq(P.fen0, P.sans); R.last = lastMv(P.fen0, P.sans);
+      R.mode = `Гра з комп'ютером: рівень ${P.level} «${LEVELS[P.level].name}» (${LEVELS[P.level].elo}), учень грає ${P.side === 'w' ? 'білими' : 'чорними'}` + (P.over ? '; партію закінчено' : '');
+      R.solving = !P.over; if (P.fen0 !== START_FEN) R.extra.push('Партію почато не з початкової позиції: ' + P.fen0);
+      return R; }
+    if (S.mode === 'puz' && S.pz && S.pz.sol && S.pz.sol.length){ const P = S.pz;
+      R.fen = P.g.fen(); R.label = `Задача · рейтинг ${P.rating}`; R.moves = seq(START_FEN, P.g.history(), 30); R.last = lastMv(START_FEN, P.g.history());
+      const th = P.themes.map(t => THEME_UA[t]).filter(Boolean);
+      R.mode = `Задача Lichess (рейтинг ${P.rating}${th.length ? ', теми: ' + th.join(', ') : ''}): учень грає ${P.side === 'w' ? 'білими' : 'чорними'}, шукає найкраще продовження`;
+      if (!P.done && P.g.turn() === P.side && P.sol[P.i]){ const ss = sanLine(R.fen, P.sol.slice(P.i)); R.solving = true;
+        R.secret = ss[0] + (ss.length > 1 ? ` (увесь розв'язок: ${ss.join(' ')})` : ''); }
+      if (P.done) R.extra.push('Задачу вже розв\'язано' + (P.failed ? ' (з помилками)' : '') + '.');
+      return R; }
+    if (S.mode === 'an'){ const path = []; for (let n = anNode(); n && n.p !== null; n = S.an.nodes[n.p]) path.unshift(n.san);
+      R.fen = anNode().fen; R.moves = seq(S.an.nodes[0].fen, path); R.last = lastMv(S.an.nodes[0].fen, path); R.mode = `Аналіз: учень сам пробує ходи й варіанти (розділ «${O.name}», лінія «${L.name}»)`;
+      R.label = `Аналіз · ${L.name}`; return R; }
+    if (S.mode === 'mg' && L.mg){ const M = L.mg, t = turnAt(S.ply);
+      R.fen = `${M.fen[S.ply]} ${t} - - 0 ${M.n0 + Math.floor(((M.t0 === 'b' ? 1 : 0) + S.ply) / 2)}`;
+      R.moves = (M.custom ? '' : seq(START_FEN, L.san) + ' | далі мітельшпіль: ') + M.san.slice(0, S.ply).join(' ');
+      R.mode = `Мітельшпіль після лінії «${L.name}» (розділ «${O.name}»): учень грає за ${sideUa(M.side)}, мета — ${M.goal}`;
+      R.label = `Мітельшпіль · ${L.name}`; if (S.ply) R.last = `після ${label(S.ply - 1)} ${M.san[S.ply - 1]}`;
+      if (S.ply < M.uci.length && M.kind[S.ply] === 't'){ R.solving = true; R.secret = M.san[S.ply]; if (M.q[S.ply]) R.extra.push('Питання завдання: ' + plain(M.q[S.ply])); }
+      return R; }
+    const fens = lineFens(L); R.fen = fens[S.ply]; R.moves = seq(fens[0], L.san.slice(0, S.ply)); R.last = lastMv(fens[0], L.san.slice(0, S.ply));
+    const last = S.ply ? L.com[S.ply - 1] : '';
+    if (L.st){ const T = L.st;
+      R.label = `Етюд №${T.num} · ${T.author}`;
+      R.mode = `Етюд №${T.num} (${T.author}${T.year ? ', ' + T.year : ''}, збірка Тіммана): ${ST_GOAL[T.goal].toLowerCase()}. ` + (S.mode === 'train' ? 'Учень розв\'язує етюд.' : 'Учень дивиться розв\'язок автора.');
+      if (T.about) R.extra.push('Вступ автора: ' + plain(T.about));
+    } else {
+      R.label = L.name;
+      R.mode = (S.mode === 'train' ? `Тренування: учень відтворює лінію за ${S.side === 'w' ? 'білих' : 'чорних'} з пам'яті` : 'Перегляд лінії') + ` — розділ «${O.name}», лінія «${L.name}»`;
+      const plan = L.plan && (L.plan[L.side] || L.plan.w); if (plan) R.extra.push('План із тренажера: ' + plain(plan));
+    }
+    if (last) R.extra.push(`Коментар тренажера до останнього ходу (${L.san[S.ply - 1]}): ${plain(last)}`);
+    if (S.mode === 'train' && !S.done && S.ply < L.uci.length && turnAt(S.ply) === (L.st ? 'w' : S.side)){ R.solving = true; R.secret = L.san[S.ply]; }
+    return R;
+  }
+  function context(R){
+    const out = ['<позиція>', 'Режим: ' + R.mode];
+    if (R.fen){
+      const g = new Chess(R.fen), t = g.turn(), mv = g.moves();
+      if (R.moves) out.push('Ходи: ' + R.moves);
+      out.push('FEN: ' + R.fen, pieces(R.fen), 'Хід ' + (t === 'w' ? 'білих' : 'чорних') + (g.in_check() ? ' (шах!)' : '') + '.');
+      if (g.in_checkmate()) out.push('Мат — партію закінчено.'); else if (g.in_stalemate()) out.push('Пат — нічия.'); else if (g.in_draw()) out.push('Нічия.');
+      else out.push('Можливі ходи: ' + mv.join(' '));
+      const e = engOn() ? Eng.get(R.fen) : null;
+      if (e && e.d >= 10) out.push(`Оцінка Stockfish (глибина ${e.d}, з боку білих): ${evText(e)}; найкраще продовження: ${pvSan(R.fen, e.pv || [], 6)}` + (R.solving ? ' — це теж секрет' : ''));
+    }
+    R.extra.forEach(x => out.push(x));
+    const msg = $('msg') ? plain($('msg').innerHTML) : ''; if (msg && S.mode !== 'coord') out.push('Тренажер зараз показує учневі: ' + msg);
+    if (R.solving && R.secret) out.push('Секрет (не розкривай одразу): правильний хід зараз — ' + R.secret);
+    else if (R.solving) out.push('Учень зараз думає над ходом — підказуй, а не називай найкращий хід одразу.');
+    out.push('</позиція>');
+    return out.join('\n');
+  }
+  async function engWait(fen){                              // свіжа оцінка Stockfish, але не довше ~2,5 с
+    if (!fen || !engOn() || Eng.failed()) return; const g = new Chess(fen); if (g.game_over()) return;
+    const ok = () => { const e = Eng.get(fen); return e && (e.d >= 16 || e.full); };
+    if (ok() || !Eng.req(fen, true)) return;
+    for (let i = 0; i < 25 && !ok(); i++) await new Promise(r => setTimeout(r, 100));
+  }
+  /* ---- малюємо ---- */
+  const SANRE = /(^|[\s(«"'—–*-])((\d{1,3})(\.{3}|…|\.)\s?)?(O-O-O|O-O|[KQRBN][a-h]?[1-8]?x?[a-h][1-8]|[a-h]x[a-h][1-8](?:=[QRBN])?|[a-h][1-8]=[QRBN]|[a-h][1-8])([+#]?[!?]{0,2})(?=$|[\s,.;:!?)»"'—–*])/g;
+  function moves(t, fen){                                   // ходи в тексті Claude — фігурками
+    let g = null; try { g = fen ? new Chess(fen) : null; } catch(e){}
+    const col = san => { if (!g) return 'w'; const m = g.move(san); if (m){ g.undo(); return m.color; } return g.turn() === 'w' ? 'b' : 'w'; };
+    return t.replace(SANRE, (m, pre, num, n, sep, san, suf) => {
+      if (!num && /^[a-h][1-8]$/.test(san)) return m;      // «e4» без номера — це, мабуть, назва поля
+      const c = num ? (sep === '.' ? 'w' : 'b') : col(san);
+      return `${pre}<b class="vm">${num ? n + (sep === '.' ? '.' : '…') : ''}${fig(san, c)}${suf}</b>`; });
+  }
+  function md(text, fen){                                   // безпечний мінімальний markdown
+    const inl = s => moves(escH(s), fen).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/`([^`]+)`/g, '<code>$1</code>');
+    const out = []; let list = null;
+    String(text).replace(/\r/g, '').split('\n').forEach(l => {
+      const li = l.match(/^\s*(?:[-*•]|\d+[.)])\s+(.*)$/);
+      if (li){ (list = list || []).push(`<li>${inl(li[1])}</li>`); return; }
+      if (list){ out.push(`<ul>${list.join('')}</ul>`); list = null; }
+      if (l.trim()) out.push(`<p>${inl(l.replace(/^#+\s*/, ''))}</p>`);
+    });
+    if (list) out.push(`<ul>${list.join('')}</ul>`);
+    return out.join('');
+  }
+  function mini(fen, flip){
+    const pos = parseFen(fen.split(' ')[0]); let h = '';
+    for (const sq in pos){ const f = 'abcdefgh'.indexOf(sq[0]), r = +sq[1] - 1, x = flip ? 7 - f : f, y = flip ? r : 7 - r;
+      h += `<i class="pc ${pos[sq]}" style="transform:translate(${x * 100}%,${y * 100}%)"></i>`; }
+    return `<span class="thumb ch-thumb" aria-hidden="true">${h}</span>`;
+  }
+  function sync(force){                                     // рядок «питаю про…» і швидкі запитання
+    if (!isOpen() && !force) return;
+    const R = where(), k = [R.fen, R.label, !!R.solving, S.mode].join('|');
+    const lm = R.last ? escH(R.last).replace(/ ([^ ]+)$/, (m, s) => ' ' + fig(s, R.last.includes('…') ? 'b' : 'w')) + ' · ' : '';
+    if (k === posKey && !force) return; posKey = k;
+    $('chPos').innerHTML = (R.fen ? mini(R.fen, R.flip) : '') + `<span class="ch-pt"><small>Claude бачить</small><b>${escH(R.label)}</b><small>${lm}${R.fen ? 'хід ' + (R.fen.split(' ')[1] === 'w' ? 'білих' : 'чорних') : ''}</small></span>`;
+    const Q = S.mode === 'coord' ? ['Як швидко запам\'ятати назви полів?', 'Навіщо шахістам назви полів?']
+      : R.solving && S.mode === 'play' ? ['Що мені робити далі?', 'Чи є в суперника загрози?', 'Поясни хід комп\'ютера']
+      : R.solving ? ['Дай підказку', 'Що тут головне?', 'Чому мій хід був поганий?']
+      : ['Поясни останній хід', 'Який тут план?', 'Хто краще стоїть і чому?'];
+    $('chQuick').innerHTML = Q.map(q => `<button type="button">${escH(q)}</button>`).join('');
+  }
+  const HELLO = 'Привіт! Я **Claude**. Я бачу позицію на дошці й оцінку Stockfish. Спитай мене про хід, план чи помилку — поясню простими словами.';
+  function paint(){
+    const log = $('chLog'), near = log.scrollHeight - log.scrollTop - log.clientHeight < 80;
+    const items = [{ role: 'assistant', text: HELLO, hello: true }].concat(st.view);
+    log.innerHTML = items.map((m, i) => {
+      if (m.role === 'user') return `<div class="cm u">${m.pos ? `<small>${escH(m.pos)}</small>` : ''}<div class="cb">${escH(m.text).replace(/\n/g, '<br>')}</div></div>`;
+      const body = m.err ? `<p>${escH(m.err)}</p>${m.detail ? `<p class="ch-det">${escH(m.detail)}</p>` : ''}${m.retry ? `<button class="btn sm" data-retry="${i - 1}">Спитати ще раз</button>` : ''}`
+        : m.text ? (m === live ? md(m.text, m.fen) : cached(m)) : `<span class="ch-dots"><i></i><i></i><i></i></span><small>${m.think ? 'Claude думає…' : 'Дивлюся на позицію…'}</small>`;
+      return `<div class="cm a${m.err ? ' err' : ''}"><div class="cb">${body}</div></div>`; }).join('')
+      + (st.hist.length > 60 ? '<p class="note">Розмова вже довга — натисни «Нова розмова» (значок угорі), так відповіді будуть швидші й дешевші.</p>' : '');
+    if (near || busy) log.scrollTop = log.scrollHeight;
+    $('chSend').disabled = busy; $('chIn').placeholder = busy ? 'Claude відповідає…' : 'Запитай про цю позицію…';
+  }
+  const htm = new WeakMap(); let live = null;
+  const cached = m => { let h = htm.get(m); if (!h || h.t !== m.text){ h = { t: m.text, h: md(m.text, m.fen) }; htm.set(m, h); } return h.h; };
+  function paintSoon(){ if (!paintT) paintT = requestAnimationFrame(() => { paintT = 0; paint(); }); }
+  function showSetup(on){
+    setup = on; $('chSetup').hidden = !on; ['chPos', 'chLog', 'chQuick', 'chForm'].forEach(id => $(id).hidden = on);
+    $('chKey').value = ''; $('chKey').placeholder = st.key ? 'Ключ збережено: …' + st.key.slice(-4) : 'sk-ant-…';
+    $('chKeyDel').hidden = !st.key; $('chKeyMsg').textContent = ''; $('chBack').hidden = !st.key;
+    if (on && !st.key && !matchMedia('(pointer:coarse)').matches) setTimeout(() => $('chKey').focus(), 300);
+  }
+  function errText(e, A){
+    if (A && e instanceof A.APIUserAbortError) return null;
+    if (A && e instanceof A.AuthenticationError) return { err: 'Ключ API не підходить. Перевір його: значок ключа вгорі чату.', setup: true };
+    if (A && e instanceof A.PermissionDeniedError) return { err: 'Цей ключ не має доступу до Claude. Перевір налаштування на console.anthropic.com.' };
+    if (A && e instanceof A.RateLimitError) return { err: 'Забагато запитань поспіль. Зачекай хвилинку й спитай ще раз.', retry: true };
+    if (A && e instanceof A.APIConnectionError) return { err: navigator.onLine === false ? 'Немає інтернету — без нього Claude не відповість.' : 'Не вдалося зв\'язатися з Claude. Перевір інтернет і спробуй ще раз.', retry: true };
+    if (A && e instanceof A.InternalServerError) return { err: 'Claude зараз перевантажений. Спробуй трохи пізніше.', retry: true };
+    if (A && e instanceof A.APIError) return { err: `Claude не прийняв запит (помилка ${e.status || '?'}). Можливо, на рахунку ключа скінчилися кошти.`, detail: e.message, retry: true };
+    return { err: 'Щось пішло не так. Спробуй ще раз.', detail: String(e && e.message || e), retry: true };
+  }
+  async function send(q){
+    q = String(q || '').trim(); if (!q || busy) return;
+    if (!st.key) return showSetup(true);
+    const A = sdk(); if (!A){ st.view.push({ role: 'user', text: q }, { role: 'assistant', err: 'Чат працює лише у зібраній сторінці (dist/index.html).' }); return paint(); }
+    busy = true; const R0 = where();
+    const u = { role: 'user', text: q, pos: R0.label + (R0.last ? ' · ' + R0.last : '') }, a = live = { role: 'assistant', text: '', fen: R0.fen }; st.view.push(u, a); paint();
+    await engWait(R0.fen);
+    const R = where(); a.fen = R.fen;
+    const turn = { role: 'user', content: [{ type: 'text', text: context(R) }, { type: 'text', text: q }] };
+    st.hist.push(turn); a.think = true; paint();
+    try {
+      const client = new A({ apiKey: st.key, dangerouslyAllowBrowser: true, maxRetries: 2 });
+      stream = client.beta.messages.stream({
+        model: CHAT_MODEL, max_tokens: 8000, system: CHAT_SYSTEM, messages: st.hist,
+        output_config: { effort: 'medium' }, cache_control: { type: 'ephemeral' },
+        betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' });
+      stream.on('text', (d, snap) => { a.text = snap; paintSoon(); });
+      const m = await stream.finalMessage();
+      if (m.stop_reason === 'refusal'){ st.hist.pop(); a.text = ''; a.err = 'На це запитання я не можу відповісти. Спитай про шахи трохи інакше.'; }
+      else {
+        st.hist.push({ role: 'assistant', content: m.content });
+        a.text = m.content.filter(b => b.type === 'text').map(b => b.text).join('\n\n').trim() || '…';
+        if (m.stop_reason === 'max_tokens') a.text += ' …';
+      }
+    } catch(e){
+      if (st.hist[st.hist.length - 1] === turn) st.hist.pop();
+      const r = errText(e, A);
+      if (!r){ st.view = st.view.filter(x => x !== u && x !== a); }
+      else { a.text = ''; Object.assign(a, { err: r.err, detail: r.detail || '', retry: !!r.retry }); if (r.setup) showSetup(true); }
+    }
+    delete a.think; stream = null; live = null; busy = false; save(); paint();
+  }
+  function open(){
+    openSheet('chat'); posKey = '';
+    if (!st.key) return showSetup(true);
+    showSetup(false); sync(true); paint();
+    if (!matchMedia('(pointer:coarse)').matches) setTimeout(() => $('chIn').focus(), 250);
+  }
+  function clear(){ if (stream) try { stream.abort(); } catch(e){} stream = null; live = null; st.hist = []; st.view = []; busy = false; save(); paint(); }
+  /* ---- події ---- */
+  $('bChat').onclick = open;
+  $('chForm').onsubmit = e => { e.preventDefault(); const q = $('chIn').value; if (!q.trim() || busy) return; $('chIn').value = ''; grow(); send(q); };
+  const grow = () => { const t = $('chIn'); t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight, 120) + 'px'; };
+  $('chIn').addEventListener('input', grow);
+  $('chIn').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing){ e.preventDefault(); $('chForm').requestSubmit(); } });
+  $('chQuick').onclick = e => { const b = e.target.closest('button'); if (b) send(b.textContent); };
+  $('chLog').onclick = e => { const b = e.target.closest('[data-retry]'); if (!b || busy) return;
+    const i = +b.dataset.retry - 1, u = st.view[i]; if (!u || u.role !== 'user') return; st.view.splice(i, 2); send(u.text); };
+  $('chKeyBtn').onclick = () => showSetup(!setup || !st.key);
+  $('chBack').onclick = () => { showSetup(false); sync(true); paint(); };
+  $('chNew').onclick = () => { const b = $('chNew');
+    if (!st.view.length) return; if (!b.dataset.arm){ b.dataset.arm = '1'; b.classList.add('arm'); b.title = 'Ще раз — і розмову буде очищено';
+      setTimeout(() => { delete b.dataset.arm; b.classList.remove('arm'); b.title = 'Нова розмова'; }, 2500); return; }
+    delete b.dataset.arm; b.classList.remove('arm'); b.title = 'Нова розмова'; clear(); };
+  $('chKeySave').onclick = () => { const k = $('chKey').value.trim();
+    if (!k){ $('chKeyMsg').textContent = 'Встав ключ у поле вище.'; return; }
+    if (!/^sk-ant-/.test(k)){ $('chKeyMsg').textContent = 'Ключ Claude API починається з «sk-ant-». Перевір, що скопійовано повністю.'; return; }
+    st.key = k; save(); showSetup(false); sync(true); paint(); };
+  $('chKey').addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); $('chKeySave').click(); } });
+  $('chKeyDel').onclick = () => { delete st.key; save(); showSetup(true); };
+  $('chClear').onclick = () => { clear(); $('chKeyMsg').textContent = 'Розмову очищено.'; };
+  return { open, sync, send, isOpen, sdk, state: () => st, busy: () => busy, where, context: R => context(R || where()) };
+})();
+
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape'){ document.querySelectorAll('.sheet.open').forEach(x => closeSheet(x.id)); return; }
-  if (document.querySelector('.sheet.open')) return;
+  if (modalOpen() || (e.target.closest && e.target.closest('input,textarea'))) return;
   if (S.mode === 'an') { if (e.key === 'ArrowLeft') $('aPrev').click(); else if (e.key === 'ArrowRight') $('aNext').click(); return; }
   if (S.mode !== 'view') return;
   if (e.key === 'ArrowRight') { stopAuto(); go(S.ply+1); } else if (e.key === 'ArrowLeft') { stopAuto(); go(S.ply-1); } });
