@@ -68,6 +68,18 @@ def parse_mg(L, m, lid):
     return G
 
 
+def _com(node):
+    '''Comment after a move: python-chess 1.x has node.comment, 2.x a list node.comments.'''
+    c = getattr(node, 'comments', None)
+    return ' '.join(c) if c is not None else node.comment
+
+
+def _scom(node):
+    '''Comment before a variation\'s first move (starting_comment in 1.x, starting_comments in 2.x).'''
+    c = getattr(node, 'starting_comments', None)
+    return ' '.join(c) if c is not None else node.starting_comment
+
+
 def _ua(text, where):
     '''Spanish comment from the study PGN -> its Ukrainian translation (data/studies_ua.py).'''
     c = re.sub(r'\s+', ' ', re.sub(r'\[%[^\]]*\]', '', text or '')).strip()
@@ -92,9 +104,9 @@ def _var_text(v, where):
     parts, force, x = [], True, v
     def one(node):
         nonlocal force
-        if node.starting_comment: parts.append(_ua(node.starting_comment, where)); force = True
+        if _scom(node): parts.append(_ua(_scom(node), where)); force = True
         parts.append(_mv(node, force)); force = False
-        c = _ua(node.comment, where)
+        c = _ua(_com(node), where)
         if c: parts.append(c); force = True
     one(x)
     while x.variations:
@@ -107,7 +119,7 @@ def _var_text(v, where):
 
 def _var_tree(v, where):
     '''The variation as a tree for the analysis board: [uci, comment, child, child, …], main child first.'''
-    return [v.move.uci(), _ua(v.comment, where)] + [_var_tree(ch, where) for ch in v.variations]
+    return [v.move.uci(), _ua(_com(v), where)] + [_var_tree(ch, where) for ch in v.variations]
 
 
 def parse_studies():
@@ -137,7 +149,7 @@ def parse_studies():
             mark = ''.join(NAG_MARK[x] for x in sorted(nxt.nags) if x in NAG_MARK)
             san.append(b.san(nxt.move) + mark); uci.append(nxt.move.uci())
             fen.append(nxt.board().fen().split(' ')[0])
-            c = ' '.join(t for t in (_ua(nxt.starting_comment, where), _ua(nxt.comment, where)) if t)
+            c = ' '.join(t for t in (_ua(_scom(nxt), where), _ua(_com(nxt), where)) if t)
             if c: com[ply] = c
             for a in node.variations[1:]:
                 am = ''.join(NAG_MARK[x] for x in sorted(a.nags) if x in NAG_MARK)
@@ -148,7 +160,7 @@ def parse_studies():
         author = STUDY_AUTHORS[num]
         lines.append(dict(id=f'st-{num}', name=f'№{num} {author}' + (f', {year}' if year else ''), side='w',
                           plan={'w': '', 'b': ''}, san=san, uci=uci, fen=fen, com=com, fen0=b0.fen(),
-                          st=dict(num=num, author=author, year=year, goal=goal, about=_ua(g.comment, where),
+                          st=dict(num=num, author=author, year=year, goal=goal, about=_ua(_com(g), where),
                                   vars=vars_, alt=alt)))
     lines.sort(key=lambda L: L['st']['num'])
     return {'id': 'studies', 'name': 'Етюди', 'eco': '', 'intro': STUDIES_INTRO, 'lines': lines}
