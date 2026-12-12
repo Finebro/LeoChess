@@ -18,3 +18,4 @@ python3 test_moves.py
 python3 test_coords.py
 python3 test_studies.py
 python3 test_chat.py
+python3 test_kids.py
