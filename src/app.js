@@ -342,14 +342,14 @@ const Raster = (() => {
   return { make, async all(){ PIECES.forEach(([k]) => k !== 'classic' && vector(k)); for (const [k] of PIECES) await make(k); } };
 })();
 function applyStyle(){
-  const pcs = prefs.pieces || 'classic', th = prefs.board || 'wood';
+  const kid = prefs.kids === 'on', pcs = kid ? 'classic' : prefs.pieces || 'classic', th = kid ? (prefs.kidTheme === 'wolf' ? 'kwolf' : 'kleo') : prefs.board || 'wood';
   ['board', 'lib', 'moves', 'msg', 'clkTop', 'clkBot', 'chat'].forEach(id => { const el = $(id);
     el.className = el.className.split(' ').filter(c => c && !/^(th|pt)-/.test(c)).join(' ');
     el.classList.add('th-' + th); if (pcs !== 'classic') el.classList.add('pt-' + pcs); });
   document.querySelectorAll('[data-pieces]').forEach(b => b.classList.toggle('on', b.dataset.pieces === pcs));
   document.querySelectorAll('[data-board]').forEach(b => b.classList.toggle('on', b.dataset.board === th));
   $('coach').hidden = !COACH_ON || prefs.coach === 'off'; $('optSound').checked = prefs.sound !== 'off';
-  applyTheme();
+  applyTheme(); Kids.apply();
   Raster.make(pcs);
 }
 // Оформлення: 'light' | 'dark' | 'auto' (як у системі). Ранній скрипт у <head> ставить тему до першого кадру.
@@ -367,6 +367,103 @@ $('settings').addEventListener('click', e => { const b = e.target.closest('.opt'
   savePrefs(); applyStyle(); });
 $('optSound').onchange = e => { prefs.sound = e.target.checked ? 'on' : 'off'; savePrefs(); if (e.target.checked) Sound.play('move'); };
 $('bSettings').onclick = () => { openSheet('settings'); setTimeout(Raster.all, 350); };   // swatches too, after the sheet slid in
+
+/* ---------- дитяча версія: фото тварин, тренер біля дошки, колекція фотокарток ----------
+   prefs.kids = 'on' | 'off', prefs.kidTheme = 'leo' | 'wolf'. Уся різниця у вигляді — CSS за html[data-kids]
+   (ранній скрипт у <head> ставить його до першого кадру); тут — тексти, фото й нагороди. Шахова логіка та сама. */
+const KID_IMG = /* @@KIDS@@ */null;      // { 'leo-hero': 'data:image/webp;base64,…', … } з assets/kids (вбудовує build.py)
+const KID = { name: 'Ліза', voc: 'Лізо' };   // для кого версія: ім'я й кличний відмінок
+const KID_THEMES = {
+  leo:  { hero: 'leo-hero', heroAlt: 'Леопард відпочиває на гілці акації в савані', av: 'cub-av', coach: 'Леопардик Лео', board: 'kleo', color: '#f4ebda' },
+  wolf: { hero: 'wolf-hero', heroAlt: 'Сірий вовк на сніговому пагорбі в сосновому лісі', av: 'wolf-face-av', coach: 'Вовчик Вітер', board: 'kwolf', color: '#0f1b2a' }
+};
+// фотокартки відкриваються за пройдені лінії (як у шапці: лінія пройдена хоч раз)
+const KID_CARDS = [
+  { img: 'cub-card', name: 'Леопардик', need: 1, fact: 'Леопардята народжуються сліпими й розплющують очі приблизно через тиждень.' },
+  { img: 'wolf-face-card', name: 'Сірий вовк', need: 3, fact: 'Вовки живуть родинами — зграями — і разом доглядають вовченят.' },
+  { img: 'leo-hero', name: 'Леопард на акації', need: 6, fact: 'Леопард чудово лазить по деревах і навіть затягує туди свою здобич.' },
+  { img: 'wolf-hero', name: 'Вовк у зимовому лісі', need: 10, fact: 'Густе зимове хутро гріє вовка навіть у сильний мороз.' }
+];
+const Kids = (() => {
+  const on = () => prefs.kids === 'on';
+  const theme = () => prefs.kidTheme === 'wolf' ? 'wolf' : 'leo';
+  const img = k => (KID_IMG && KID_IMG[k]) || '';
+  const done = () => DATA.reduce((a, o) => a + doneIn(o), 0);
+  const opened = n => KID_CARDS.filter(c => n >= c.need).length;
+  let fonts = false, heroKey = '';
+  function loadFonts(){                 // м'які округлі шрифти; без інтернету лишаються системні
+    if (fonts) return; fonts = true;
+    const l = document.createElement('link'); l.rel = 'stylesheet';
+    l.href = 'https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=Rubik:wght@500;600;700;800&display=swap';
+    document.head.appendChild(l);
+  }
+  function apply(){
+    const root = document.documentElement, T = KID_THEMES[theme()];
+    if (on()){ root.dataset.kids = theme(); loadFonts(); } else delete root.dataset.kids;
+    document.querySelectorAll('[data-kid-img]').forEach(e => { const s = img(e.dataset.kidImg); if (s && e.getAttribute('src') !== s) e.src = s; });
+    const h = $('khImg'), hs = img(T.hero); if (hs && h.getAttribute('src') !== hs) h.src = hs; h.alt = T.heroAlt; h.hidden = !hs;
+    const a = $('kidAv'), as = img(T.av); if (as && a.getAttribute('src') !== as) a.src = as; a.alt = T.coach; a.title = T.coach;
+    document.querySelectorAll('[data-kid-theme]').forEach(b => { const s = b.dataset.kidTheme === theme(); b.classList.toggle('on', s); if (b.getAttribute('role') === 'radio') b.setAttribute('aria-checked', s); });
+    document.querySelectorAll('[data-ver]').forEach(b => b.classList.toggle('on', b.dataset.ver === (on() ? 'on' : 'off')));
+    $('kidOpts').hidden = !on(); $('lookOpts').hidden = on();
+    const k = $('bKids'); k.setAttribute('aria-pressed', on()); k.classList.toggle('on', on());
+    k.title = on() ? 'Повернутися до звичайної версії' : 'Дитяча версія'; k.setAttribute('aria-label', on() ? 'Повернутися до звичайної версії' : 'Увімкнути дитячу версію');
+    document.querySelector('.brand-t small').textContent = on() ? 'дитяча версія' : 'шаховий тренажер';
+    document.querySelector('#lib .sheet-head h2').textContent = on() ? 'Мої пригоди' : 'Що тренуємо?';
+    document.querySelectorAll('meta[name=theme-color]').forEach(m => { if (on()) m.content = T.color; });
+    heroKey = '';
+  }
+  function set(v){ prefs.kids = v ? 'on' : 'off'; savePrefs(); applyStyle(); render(); }
+  function setTheme(t){ prefs.kidTheme = t; savePrefs(); applyStyle(); render(); }
+  // банер над дошкою: що зараз відбувається, простими словами
+  function hero(){
+    if (!on()) return;
+    const n = done(), next = KID_CARDS.find(c => n < c.need), L = line(), O = DATA[S.op];
+    const key = [S.op, S.ln, S.mode, n, S.mode === 'puz' && S.pz ? S.pz.id : '', S.side, theme()].join('|');
+    if (key === heroKey) return; heroKey = key;
+    const left = next ? next.need - n : 0, toCard = next ? `Ще ${left} ${plural(left, 'лінія', 'лінії', 'ліній')} — і відкриється нова фотокартка.` : 'Усі фотокартки вже твої!';
+    let kick, title, sub;
+    if (S.mode === 'puz'){ kick = 'Шахові задачки'; title = 'Знайди найкращий хід!'; sub = 'Задачки з реальних партій. Не поспішай — подумай, що загрожує королю.'; }
+    else {
+      kick = `${O.name} · ${L.st ? 'етюд' : 'лінія'} ${S.ln + 1} з ${O.lines.length}`; title = L.name;
+      sub = L.st ? `${ST_GOAL[L.st.goal]}. Шукай найсильніший хід.`
+        : S.mode === 'train' ? `Граєш за ${S.side === 'w' ? 'білих' : 'чорних'}. ${toCard}`
+        : S.mode === 'mg' ? 'Задачки: знайди хід за планом.'
+        : S.mode === 'an' ? 'Досліджуй: роби будь-які ходи за обидві сторони.'
+        : 'Дивись, як ідуть ходи, і читай підказки тренера.';
+    }
+    $('khKick').textContent = kick; $('khTitle').textContent = title; $('khSub').textContent = sub;
+    $('khColN').textContent = `${opened(n)}/${KID_CARDS.length}`;
+    const kn = $('kidNext'); kn.hidden = !next;          // тизер наступної картки над інфокарткою
+    if (next){ const s = img(next.img); if ($('knImg').getAttribute('src') !== s) $('knImg').src = s;
+      $('knTxt').textContent = `Пройди ще ${left} ${plural(left, 'лінію', 'лінії', 'ліній')} — і вона твоя`; }
+  }
+  function collection(){
+    const n = done(), next = KID_CARDS.find(c => n < c.need);
+    $('kcNote').textContent = next ? `Пройдено ${n} ${plural(n, 'лінію', 'лінії', 'ліній')}. Наступна картка відкриється, коли пройдеш ${next.need}.` : `Усі ${KID_CARDS.length} фотокартки зібрано, ${KID.voc}!`;
+    $('kcGrid').innerHTML = KID_CARDS.map(c => n >= c.need
+      ? `<figure class="kc open"><img src="${img(c.img)}" alt="${c.name}"><figcaption><b>${c.name}</b><span>${c.fact}</span></figcaption></figure>`
+      : `<figure class="kc shut"><img src="${img(c.img)}" alt=""><span class="kc-lock">${icon('lock')}<b>Таємна картка</b><small>ще ${c.need - n} ${plural(c.need - n, 'лінія', 'лінії', 'ліній')}</small></span></figure>`).join('');
+    openSheet('kidCol');
+  }
+  // після пройденої лінії: якщо відкрилась нова картка — святкуємо
+  function reward(before, mistakes){
+    const after = done(); if (!on() || opened(after) <= opened(before)) return false;
+    const c = KID_CARDS[opened(after) - 1];
+    $('kwTitle').textContent = mistakes === 0 ? `Ти впоралась, ${KID.voc}!` : `Лінію пройдено, ${KID.voc}!`;
+    $('kwSub').textContent = `«${line().name}» — ${mistakes === 0 ? 'без жодної помилки' : `помилок: ${mistakes}`}. За це — нова фотокартка!`;
+    $('kwImg').src = img(c.img); $('kwImg').alt = c.name; $('kwName').textContent = c.name; $('kwFact').textContent = c.fact;
+    $('kwTag').textContent = `Нова картка · ${opened(after)} з ${KID_CARDS.length}`;
+    setTimeout(() => openSheet('kidWin'), 700);
+    return true;
+  }
+  $('bKids').onclick = () => set(!on());
+  document.querySelectorAll('[data-ver]').forEach(b => b.onclick = () => set(b.dataset.ver === 'on'));
+  document.querySelectorAll('[data-kid-theme]').forEach(b => b.onclick = () => setTheme(b.dataset.kidTheme));
+  $('khCol').onclick = $('kidNext').onclick = collection;
+  $('kwCol').onclick = () => { closeSheet('kidWin'); collection(); };
+  return { on, theme, apply, hero, reward, collection, done, opened, set, board: () => KID_THEMES[theme()].board, coach: () => KID_THEMES[theme()].coach };
+})();
 
 /* ---------- leopard coach: mime only ---------- */
 const COACH_ON = false;                 // hidden for now at the author's request; true brings the leopard back (also restore #optCoach in index.html)
@@ -824,8 +921,9 @@ function viewMsg(){
 
 function render(){ const mgB = document.querySelector('#mode button[data-m="mg"]'); mgB.hidden = !line().mg; $('mode').classList.toggle('three', !line().mg);
   renderTabs(); renderBoard(); renderMoves(); renderInfo(); engPanel(); $('ctrlView').hidden = S.mode!=='view'; $('ctrlTrain').hidden = S.mode!=='train' && S.mode!=='mg'; $('ctrlAn').hidden = S.mode!=='an'; $('ctrlPlay').hidden = S.mode!=='play'; $('ctrlPuz').hidden = S.mode!=='puz'; $('ctrlCoord').hidden = $('coTop').hidden = S.mode!=='coord'; $('bSide').hidden = S.mode==='mg' || isSt();
-  document.querySelector('#mode [data-m="view"] span').textContent = isSt() ? 'Розв\'язок' : 'Перегляд';
-  document.querySelector('#mode [data-m="train"] span').textContent = isSt() ? 'Розв\'язувати' : 'Тренування';
+  const kid = Kids.on(), lbl = (m, t) => { document.querySelector(`#mode [data-m="${m}"] span`).textContent = t; };
+  lbl('view', isSt() ? 'Розв\'язок' : kid ? 'Дивлюсь' : 'Перегляд'); lbl('train', isSt() ? 'Розв\'язувати' : kid ? 'Граю' : 'Тренування');
+  lbl('mg', kid ? 'Задачки' : 'Мітельшпіль'); lbl('an', kid ? 'Досліджую' : 'Аналіз'); Kids.hero();
   $('bSide').textContent = 'Граю за: ' + (S.side==='w'?'білих':'чорних');
   document.querySelectorAll('#mode button').forEach(b => b.classList.toggle('on', b.dataset.m === S.mode));
   if (S.mode === 'an') { const n = anNode(); $('aPrev').disabled = $('aStart').disabled = n.p === null; $('aNext').disabled = $('aEnd').disabled = !n.ch.some(c => S.an.nodes[c]);
@@ -891,8 +989,8 @@ function afterMove(mine){
 
 function finish(mine, last){
   S.done = true; const L = line();
-  const p = prog[L.id] || { runs:0, best:99 }; p.runs++; p.best = Math.min(p.best, S.mistakes); prog[L.id] = p; store.set(prog);
-  render(); Coach.finish(S.mistakes); Sound.play('win');
+  const before = Kids.done(), p = prog[L.id] || { runs:0, best:99 }; p.runs++; p.best = Math.min(p.best, S.mistakes); prog[L.id] = p; store.set(prog);
+  render(); Coach.finish(S.mistakes); Sound.play('win'); Kids.reward(before, S.mistakes);
   if (L.st){ setMsg(`<b>${last}</b><br><br>${S.mistakes === 0 ? '🎉 Етюд розв\'язано без помилок!' : `Етюд розв'язано. Помилок: ${S.mistakes}.`}`
     + `<br>Увесь розв'язок з коментарями — у «Розв'язку», варіанти автора на дошці — в «Аналізі».`); return; }
   const res = S.mistakes === 0 ? '🎉 Лінію пройдено без помилок!' : `Лінію пройдено. Помилок: ${S.mistakes}. Спробуй ще раз без них.`;

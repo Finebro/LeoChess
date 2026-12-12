@@ -54,6 +54,15 @@ def sounds():
     return json.dumps(out, separators=(',', ':'))
 
 
+def kids():
+    """Photos for the children's version (assets/kids, see its README): webp as data URIs, keyed by file name."""
+    out = {}
+    for f in sorted(os.listdir(P('assets', 'kids'))):
+        if f.endswith('.webp'):
+            out[f[:-5]] = 'data:image/webp;base64,' + base64.b64encode(open(P('assets', 'kids', f), 'rb').read()).decode()
+    return json.dumps(out, separators=(',', ':'))
+
+
 def main():
     if '--page' not in sys.argv:
         subprocess.run([sys.executable, P('scripts', 'build_data.py')], check=True)
@@ -78,6 +87,9 @@ def main():
     # src/app.js has `/* @@SOUNDS@@ */null` so the source also runs unbuilt (no samples -> synthesized knock)
     if html.count('/* @@SOUNDS@@ */null') != 1: raise SystemExit('placeholder /* @@SOUNDS@@ */null must appear exactly once (src/app.js)')
     html = html.replace('/* @@SOUNDS@@ */null', sounds(), 1)
+    # photos of the children's version; `/* @@KIDS@@ */null` lets the unbuilt source run without them
+    if html.count('/* @@KIDS@@ */null') != 1: raise SystemExit('placeholder /* @@KIDS@@ */null must appear exactly once (src/app.js)')
+    html = html.replace('/* @@KIDS@@ */null', kids(), 1)
     html = html.replace('/* @@PIECES@@ */', read('build', 'pieces.css'), 1)
     # themed piece sets: raw SVG as JSON, turned into CSS only for the set in use (see PieceSets in app.js)
     sets = read('build', 'pieces.json').replace('</', '<\\/')
