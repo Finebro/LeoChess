@@ -4,6 +4,7 @@ import { bareSan } from '@sevenchess/content';
 import { legalUcis, replayUcis, START_FEN } from '@sevenchess/core';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useProgress } from '../../app/services';
+import { sound } from '../../app/sound';
 import { Board } from '../../components/Board';
 import { t } from '../../i18n';
 import {
@@ -69,6 +70,7 @@ export function LineTrainer({ section, line, next, onView, onNext, back }: Props
   useEffect(() => {
     if (!s.done || recorded.current) return;
     recorded.current = true;
+    window.setTimeout(() => sound.play('win'), 250);
     const service = useProgress.getState().service;
     if (!service) return;
     void service
@@ -93,6 +95,7 @@ export function LineTrainer({ section, line, next, onView, onNext, back }: Props
     setS(r.session);
     setFlash({ sq: to, kind: r.result === 'right' ? 'good' : 'bad' });
     setNote(r.result === 'wrong' ? 'wrong' : 'turn');
+    if (r.result === 'wrong') sound.play('error');
   };
 
   const onSquare = (sq: Square) => {

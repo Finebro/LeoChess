@@ -3,7 +3,17 @@ import type { Color } from '@sevenchess/core';
 import type { Stats } from '@sevenchess/progress';
 import { create } from 'zustand';
 import { useProgress } from '../../app/services';
-import { type CoordsMode, type CoordsRound, newRound, type TapResult, TIME_MS, tap, timeUp } from './rules';
+import { sound } from '../../app/sound';
+import {
+  type CoordsMode,
+  type CoordsRound,
+  newRound,
+  stars,
+  type TapResult,
+  TIME_MS,
+  tap,
+  timeUp,
+} from './rules';
 
 export type SidePref = Color | 'random';
 export type Phase = 'setup' | 'countdown' | 'live' | 'over';
@@ -69,6 +79,7 @@ export const useCoords = create<CoordsState>((set, get) => {
     const s = get();
     const now = performance.now();
     set({ round, phase: 'over', finishedAt: now });
+    sound.play(stars(round) > 0 ? 'win' : 'end');
     const service = useProgress.getState().service;
     void service?.record('coords.played', {
       mode: round.mode,
@@ -113,6 +124,7 @@ export const useCoords = create<CoordsState>((set, get) => {
       const step = (n: number) => {
         if (get().phase !== 'countdown') return;
         set({ count: n });
+        sound.play(n > 0 ? 'move' : 'go');
         if (n > 0) later(() => step(n - 1), 650);
         else
           later(() => {
@@ -127,6 +139,7 @@ export const useCoords = create<CoordsState>((set, get) => {
       const { phase, round } = get();
       if (phase !== 'live' || !round) return;
       const r = tap(round, sq);
+      if (r.result !== 'ignored') sound.play(r.result === 'hit' ? 'ok' : 'error');
       set({ last: { sq, result: r.result, at: performance.now() } });
       if (r.round.done) finish(r.round);
       else set({ round: r.round });

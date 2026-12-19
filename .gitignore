@@ -13,4 +13,5 @@ playwright-report/
 test-results/
 apps/web/public/engine/
 apps/web/public/content/
+apps/web/public/sounds/
 apps/web/src/generated/

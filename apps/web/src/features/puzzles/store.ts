@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { useProgress } from '../../app/services';
+import { sound } from '../../app/sound';
 import { type Difficulty, fetchPuzzle, type Query } from './lichess';
 import {
   clean,
@@ -81,6 +82,7 @@ export const usePuzzles = create<PuzzlesState>((set, get) => {
   };
 
   const record = (p: Puzzle, s: Solving) => {
+    window.setTimeout(() => sound.play(s.solved && clean(s) ? 'win' : 'end'), 250);
     void useProgress.getState().service?.record('puzzle.attempted', {
       puzzleId: p.id,
       rating: p.rating,
@@ -145,7 +147,10 @@ export const usePuzzles = create<PuzzlesState>((set, get) => {
       const r = tryMove(puzzle, s, uci);
       if (r.result === 'ignored') return;
       set({ s: r.s, last: { sq: uci.slice(2, 4), result: r.result, at: Date.now() } });
-      if (r.result === 'wrong') return set({ note: 'wrong' });
+      if (r.result === 'wrong') {
+        sound.play('error');
+        return set({ note: 'wrong' });
+      }
       if (r.s.done) {
         set({ phase: 'done', note: 'done' });
         record(puzzle, r.s);
