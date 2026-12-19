@@ -1,0 +1,16 @@
+{
+  "name": "@sevenchess/core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Pure chess domain logic: rules helpers, move classification, rating. No DOM.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "chess.js": "1.4.0"
+  }
+}
