@@ -4,6 +4,7 @@ import { type BotLevel, type PlyReview, reviewMoves, terminalScore } from '@seve
 import { Chess, type Move } from 'chess.js';
 import { create } from 'zustand';
 import { analyzer, bot, useContent, useProgress } from '../../app/services';
+import { sound } from '../../app/sound';
 
 export type SidePref = Color | 'random';
 export type Result = '1-0' | '0-1' | '1/2-1/2';
@@ -148,7 +149,10 @@ export const usePlay = create<PlayState>((set, get) => {
   const finish = () => {
     const g = get().game;
     const svc = useProgress.getState().service;
-    if (!g?.result || !svc) return;
+    if (!g?.result) return;
+    const won = g.result === (g.side === 'w' ? '1-0' : '0-1');
+    window.setTimeout(() => sound.play(won ? 'win' : 'end'), 300);
+    if (!svc) return;
     // Labels of the learner's own moves; accuracy if the review is complete enough.
     const mine = get().review.filter((r): r is PlyReview => !!r && r.mover === g.side);
     const labels: Partial<Record<MoveLabel, number>> = {};

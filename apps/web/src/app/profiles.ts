@@ -21,10 +21,13 @@ interface ProfilesState {
   profiles: Profile[];
   activeId: string;
   theme: ThemePref;
+  /** Sounds of moves and results (on by default). */
+  sound: boolean;
   add(name: string, kind: ProfileKind): void;
   update(id: string, patch: Partial<Omit<Profile, 'id'>>): void;
   select(id: string): void;
   setTheme(t: ThemePref): void;
+  setSound(on: boolean): void;
 }
 
 const KEY = 'sevenchess.profiles';
@@ -45,7 +48,7 @@ function write(key: string, v: unknown): void {
   }
 }
 
-function initial(): Pick<ProfilesState, 'profiles' | 'activeId' | 'theme'> {
+function initial(): Pick<ProfilesState, 'profiles' | 'activeId' | 'theme' | 'sound'> {
   const saved = read<{ profiles: Profile[]; activeId: string }>(KEY);
   const profiles = saved.profiles?.length
     ? saved.profiles
@@ -53,8 +56,8 @@ function initial(): Pick<ProfilesState, 'profiles' | 'activeId' | 'theme'> {
   const activeId = profiles.some((p) => p.id === saved.activeId)
     ? (saved.activeId as string)
     : (profiles[0] as Profile).id;
-  const theme = read<{ theme: ThemePref }>(UI_KEY).theme ?? 'auto';
-  return { profiles, activeId, theme };
+  const ui = read<{ theme: ThemePref; sound: boolean }>(UI_KEY);
+  return { profiles, activeId, theme: ui.theme ?? 'auto', sound: ui.sound ?? true };
 }
 
 export const useProfiles = create<ProfilesState>((set, get) => ({
@@ -72,11 +75,14 @@ export const useProfiles = create<ProfilesState>((set, get) => ({
   setTheme(theme) {
     set({ theme });
   },
+  setSound(sound) {
+    set({ sound });
+  },
 }));
 
 const persist = (s: ProfilesState) => {
   write(KEY, { profiles: s.profiles, activeId: s.activeId });
-  write(UI_KEY, { theme: s.theme });
+  write(UI_KEY, { theme: s.theme, sound: s.sound });
 };
 // Saved at once too: a first-visit profile must keep its id, or its progress would be orphaned on reload.
 persist(useProfiles.getState());

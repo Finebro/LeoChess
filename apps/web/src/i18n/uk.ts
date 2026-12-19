@@ -242,6 +242,7 @@ export const uk = {
   'profile.theme.auto': 'Як у системі',
   'profile.theme.light': 'Світле',
   'profile.theme.dark': 'Темне',
+  'profile.sound': '🔊 Звук ходів',
   'profile.add': 'Додати профіль',
   'profile.switch': 'Профілі',
   'profile.rating.game': 'Рейтинг у грі',

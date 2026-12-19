@@ -2,6 +2,7 @@ import { type BoardEvents, type BoardState, BoardView } from '@sevenchess/board'
 import { useEffect, useRef } from 'react';
 import '@sevenchess/board/board.css';
 import '../generated/pieces.css';
+import { sound } from '../app/sound';
 
 type Props = Partial<BoardState> & BoardEvents & { label?: string };
 
@@ -21,7 +22,8 @@ export function Board(props: Props) {
       onSquare: (sq) => latest.current.onSquare?.(sq),
       onDrop: (from, to) => latest.current.onDrop?.(from, to),
       canDrag: (sq, piece) => latest.current.canDrag?.(sq, piece) ?? true,
-      onMoveSound: (s) => latest.current.onMoveSound?.(s),
+      // Every board sounds its moves; a screen may take the sound over with its own handler.
+      onMoveSound: (s) => (latest.current.onMoveSound ?? sound.play)(s),
     });
     view.current = v;
     return () => {

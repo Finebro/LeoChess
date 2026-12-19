@@ -3,6 +3,7 @@ import { currentStreak, localDay } from '@sevenchess/progress';
 import { useState } from 'react';
 import { activeProfile, type ProfileKind, type ThemePref, useProfiles } from '../../app/profiles';
 import { analyzer, importLegacy, useProgress } from '../../app/services';
+import { sound } from '../../app/sound';
 import { t } from '../../i18n';
 
 export function ProfileScreen() {
@@ -58,6 +59,18 @@ export function ProfileScreen() {
             ))}
           </div>
         </div>
+        <label className="toggle">
+          <input
+            id="profile-sound"
+            type="checkbox"
+            checked={p.sound}
+            onChange={(e) => {
+              p.setSound(e.target.checked);
+              if (e.target.checked) sound.play('move');
+            }}
+          />
+          {t('profile.sound')}
+        </label>
       </div>
 
       {r && st && (
