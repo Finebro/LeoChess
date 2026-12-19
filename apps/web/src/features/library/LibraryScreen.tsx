@@ -8,6 +8,8 @@ import { Board } from '../../components/Board';
 import { t } from '../../i18n';
 import { MiddlegameTrainer } from '../middlegame/MiddlegameTrainer';
 import { hasMiddlegame } from '../middlegame/session';
+import { StudySolver } from '../studies/StudySolver';
+import { isStudy } from '../studies/solve';
 import { LineTrainer } from '../train/LineTrainer';
 import { trainable } from '../train/session';
 import { useLibraryNav } from './nav';
@@ -40,6 +42,10 @@ export function LibraryScreen() {
         />
       );
     }
+    if (mode === 'train' && isStudy(line))
+      return (
+        <StudySolver key={line.id} section={section} line={line} back={back} onView={() => setMode('view')} />
+      );
     if (mode === 'mg' && line.mg && hasMiddlegame(line))
       return (
         <MiddlegameTrainer
@@ -184,6 +190,11 @@ function LineViewer({
         {trainable(line) && (
           <button type="button" className="primary wide" onClick={train}>
             🎯 {t('library.train')}
+          </button>
+        )}
+        {isStudy(line) && (
+          <button type="button" className="primary wide" onClick={train}>
+            🧩 {t('library.solve')}
           </button>
         )}
         {hasMiddlegame(line) && (

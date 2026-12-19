@@ -841,3 +841,11 @@ input {
 .player-bar .clock.low.run {
   background: #c0392b;
 }
+
+/* Studies: the author's variations under a move */
+.stv {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.95em;
+  opacity: 0.9;
+}
