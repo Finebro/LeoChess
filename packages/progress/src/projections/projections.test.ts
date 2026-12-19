@@ -50,6 +50,8 @@ describe('stats', () => {
       attempted: 2,
       solved: 1,
       clean: 1,
+      streak: 0,
+      bestStreak: 1,
       byTheme: { mateIn2: { attempted: 2, solved: 1 } },
     });
     expect(s.games).toMatchObject({ played: 1, won: 1, byLevel: { 2: { won: 1, drawn: 0, lost: 0 } } });

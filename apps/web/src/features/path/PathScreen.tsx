@@ -7,6 +7,19 @@ import { t } from '../../i18n';
 import { useCoords } from '../coords/game';
 import { useDrills } from '../drills/drills';
 import { useLibraryNav } from '../library/nav';
+import { usePuzzles } from '../puzzles/store';
+
+/** Opens puzzles of the task's theme, the easiest first, and loads the first one. */
+function solvePuzzles(task: TaskSpec) {
+  const z = usePuzzles.getState();
+  z.setPrefs({
+    difficulty: 'easiest',
+    theme: typeof task.params.theme === 'string' ? task.params.theme : '',
+  });
+  useDrills.getState().open('puzzles');
+  location.hash = 'drills';
+  void z.next();
+}
 
 /** Opens «Знайди поле» in the mode the task asks for. */
 function playCoords(task: TaskSpec) {
@@ -47,7 +60,9 @@ function howTo(task: TaskSpec, lib: Library | null): string {
         }),
       });
     case 'puzzles':
-      return t('path.howto.puzzles');
+      return p.theme
+        ? t('path.howto.puzzles', { n: Number(p.count ?? 1), theme: t(`theme.${p.theme}`) })
+        : t('path.howto.puzzlesAny', { n: Number(p.count ?? 1) });
     case 'game':
       return t('path.howto.game', { level: t(LEVELS[(p.minLevel as 1) ?? 1]?.name ?? '') });
     default:
@@ -107,6 +122,15 @@ export function PathScreen() {
                       <small className="progress">
                         {t('path.progress', { done: n.progress.done, total: n.progress.total })}
                       </small>
+                      {n.node.task.type === 'puzzles' && (
+                        <button
+                          type="button"
+                          className="primary node-go"
+                          onClick={() => solvePuzzles(n.node.task)}
+                        >
+                          🧩 {t('path.puzzles')}
+                        </button>
+                      )}
                       {n.node.task.type === 'coords' && (
                         <button
                           type="button"

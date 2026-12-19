@@ -1,11 +1,11 @@
 import type { Arrow, Square } from '@sevenchess/board';
 import { type Color, moveNumberLabel } from '@sevenchess/core';
 import { BOT_LEVELS, LEVELS, type PlyReview } from '@sevenchess/engine';
-import { Chess } from 'chess.js';
 import { useMemo } from 'react';
 import { activeProfile, useProfiles } from '../../app/profiles';
 import { analyzer } from '../../app/services';
 import { Board } from '../../components/Board';
+import { checkSquare } from '../../components/check';
 import { t } from '../../i18n';
 import { movesFrom, usePlay } from './game';
 
@@ -19,15 +19,6 @@ export const LABEL_MARK: Record<PlyReview['label'], string> = {
   mistake: '?',
   blunder: '??',
 };
-
-function checkSquare(fen: string): Square | null {
-  const g = new Chess(fen);
-  if (!g.inCheck()) return null;
-  const turn = g.turn();
-  for (const row of g.board())
-    for (const p of row) if (p && p.type === 'k' && p.color === turn) return p.square;
-  return null;
-}
 
 export function PlayScreen() {
   const s = usePlay();
