@@ -1,0 +1,19 @@
+{
+  "name": "@sevenchess/content",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Typed, validated learning content: opening library, tags, audience filters, opening book and learning paths.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@sevenchess/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@sevenchess/progress": "workspace:*"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "@sevenchess/progress",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Learner progress as an append-only event log: events, stores, projections, path tasks, legacy import.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@sevenchess/core": "workspace:*"
+  },
+  "devDependencies": {
+    "fake-indexeddb": "6.2.9"
+  }
+}

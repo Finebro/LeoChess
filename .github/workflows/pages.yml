@@ -24,6 +24,15 @@ jobs:
           python-version: '3.12'
       - run: pip install "chess>=1.10"
       - run: python scripts/build.py
+      # The new app (apps/web) goes next to the old page: /LeoChess/next/
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @sevenchess/web build
+      - run: cp -r apps/web/dist dist/next
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

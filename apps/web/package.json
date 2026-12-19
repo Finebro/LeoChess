@@ -1,0 +1,33 @@
+{
+  "name": "@sevenchess/web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SevenChess web app (React + Vite); the same build runs in Capacitor on iOS and Android.",
+  "type": "module",
+  "scripts": {
+    "prepare-assets": "node scripts/prepare-assets.mjs",
+    "dev": "node scripts/prepare-assets.mjs && vite",
+    "build": "node scripts/prepare-assets.mjs && vite build",
+    "preview": "vite preview --port 4173 --strictPort",
+    "typecheck": "tsc -p tsconfig.json",
+    "e2e": "playwright test --trace off"
+  },
+  "dependencies": {
+    "@sevenchess/board": "workspace:*",
+    "@sevenchess/content": "workspace:*",
+    "@sevenchess/core": "workspace:*",
+    "@sevenchess/engine": "workspace:*",
+    "@sevenchess/progress": "workspace:*",
+    "chess.js": "1.4.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zustand": "5.1.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "vite": "8.4.4"
+  }
+}

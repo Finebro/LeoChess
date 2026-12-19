@@ -1,0 +1,68 @@
+/*
+  Design tokens. Every colour and radius the app uses is a token; themes only redefine tokens:
+  light (default), dark (system or chosen), and the kids profile (warmer, rounder, bigger touch targets).
+  Dark is written twice — for the system setting and for an explicit choice — keep both in step.
+*/
+:root {
+  --bg: #f6f3ec;
+  --surface: #ffffff;
+  --surface-2: #efe9dd;
+  --ink: #1d2320;
+  --ink-2: #5d655f;
+  --line: #ddd5c6;
+  --accent: #1f6f54;
+  --accent-ink: #ffffff;
+  --gold: #e3a92b;
+  --danger: #c2412d;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --tap: 44px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --label-book: #a07a4b;
+  --label-best: #2e9b5f;
+  --label-excellent: #3aa66c;
+  --label-good: #6b9b7c;
+  --label-inaccuracy: #d9a21b;
+  --label-mistake: #e07b20;
+  --label-blunder: #d9452b;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141816;
+    --surface: #1e2421;
+    --surface-2: #28302c;
+    --ink: #eef1ee;
+    --ink-2: #a5ada8;
+    --line: #333c37;
+    --accent: #3fae84;
+    --accent-ink: #08150f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141816;
+  --surface: #1e2421;
+  --surface-2: #28302c;
+  --ink: #eef1ee;
+  --ink-2: #a5ada8;
+  --line: #333c37;
+  --accent: #3fae84;
+  --accent-ink: #08150f;
+  color-scheme: dark;
+}
+
+/* Kids profile: friendly, round, large. Colours stay readable in both themes. */
+:root[data-profile="kid"] {
+  --accent: #f08a24;
+  --accent-ink: #ffffff;
+  --radius: 22px;
+  --radius-sm: 16px;
+  --tap: 52px;
+  --font: "Nunito", ui-rounded, system-ui, sans-serif;
+}
+:root[data-profile="kid"] .sc-board {
+  --sc-light: #fbe7c6;
+  --sc-dark: #d99a5b;
+}

@@ -5,3 +5,12 @@ __pycache__/
 *.pyc
 .DS_Store
 node_modules/
+coverage/
+apps/*/dist/
+packages/*/dist/
+*.tsbuildinfo
+playwright-report/
+test-results/
+apps/web/public/engine/
+apps/web/public/content/
+apps/web/src/generated/
