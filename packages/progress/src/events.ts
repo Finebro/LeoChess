@@ -34,7 +34,15 @@ export interface EventPayloads {
     labels?: Partial<Record<MoveLabel, number>>;
   };
   /** A round of «Find the square». */
-  'coords.played': { mode: 'time' | 'calm'; score: number; misses: number };
+  'coords.played': {
+    mode: 'time' | 'calm';
+    score: number;
+    misses: number;
+    /** From whose side the board was seen (absent in events imported from the old version). */
+    side?: 'w' | 'b';
+    /** How long the round took, ms («calm» rounds are timed for records). */
+    ms?: number;
+  };
   /** A short lesson watched and its questions answered. */
   'lesson.done': { lessonId: string };
   /** Crystals and experience given once for something (a path node, a chest, a streak). */

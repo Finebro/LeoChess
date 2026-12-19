@@ -28,7 +28,12 @@ export interface Stats {
     byLevel: Record<number, { won: number; drawn: number; lost: number }>;
     labels: Record<MoveLabel, number>;
   };
-  coords: { rounds: number; best: { time: number; calm: number } };
+  coords: {
+    rounds: number;
+    best: { time: number; calm: number };
+    /** Records by «mode|side»: most squares in 30 s («time|w»), or the fastest calm round in ms («calm|b»). */
+    records: Record<string, number>;
+  };
   lessons: Record<string, number>;
   /** Days with any activity, as YYYY-MM-DD in the learner's time zone, ascending. */
   days: string[];
@@ -72,7 +77,7 @@ export function statsProjection(dayOf: (at: number) => string = localDay): Proje
         byLevel: {},
         labels: Object.fromEntries(MOVE_LABELS.map((l) => [l, 0])) as Record<MoveLabel, number>,
       },
-      coords: { rounds: 0, best: { time: 0, calm: 0 } },
+      coords: { rounds: 0, best: { time: 0, calm: 0 }, records: {} },
       lessons: {},
       days: [],
     }),
@@ -123,6 +128,14 @@ export function statsProjection(dayOf: (at: number) => string = localDay): Proje
           s.coords.rounds++;
           const b = s.coords.best;
           b[e.payload.mode] = Math.max(b[e.payload.mode], e.payload.score);
+          const { mode, side, ms, score } = e.payload;
+          if (side) {
+            const k = `${mode}|${side}`;
+            const old = s.coords.records[k];
+            if (mode === 'time' && score > 0 && (old === undefined || score > old))
+              s.coords.records[k] = score;
+            if (mode === 'calm' && ms && (old === undefined || ms < old)) s.coords.records[k] = ms;
+          }
           break;
         }
         case 'lesson.done':

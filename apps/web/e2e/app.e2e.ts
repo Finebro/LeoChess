@@ -38,7 +38,7 @@ test('kids library shows 1.e4 only, and a line can be stepped through', async ({
 });
 
 test('a game against the computer: theory label, bot answers with Stockfish 19', async ({ page }) => {
-  await page.getByRole('button', { name: /Грати/ }).click();
+  await page.locator('nav.tabs').getByRole('button', { name: /Грати/ }).click();
   await page.getByRole('button', { name: /Пішак/ }).click();
   await page.getByRole('button', { name: 'білими' }).click();
   await page.getByRole('button', { name: 'Почати партію' }).click();
@@ -60,7 +60,7 @@ test('a game against the computer: theory label, bot answers with Stockfish 19',
 });
 
 test('resigning records the game in the profile', async ({ page }) => {
-  await page.getByRole('button', { name: /Грати/ }).click();
+  await page.locator('nav.tabs').getByRole('button', { name: /Грати/ }).click();
   await page.getByRole('button', { name: 'Почати партію' }).click();
   await page.getByRole('button', { name: 'Здатися' }).click();
   await expect(page.getByText('Поразка')).toBeVisible();
@@ -87,7 +87,7 @@ test('progress from the old version comes over once', async ({ page }) => {
 
 test('dragging a piece makes the move', async ({ page, isMobile }) => {
   test.skip(isMobile, 'mouse drag on desktop; touch is covered by the board unit tests');
-  await page.getByRole('button', { name: /Грати/ }).click();
+  await page.locator('nav.tabs').getByRole('button', { name: /Грати/ }).click();
   await page.getByRole('button', { name: 'білими' }).click();
   await page.getByRole('button', { name: 'Почати партію' }).click();
   const from = await page.locator('.sq[data-sq="g1"]').boundingBox();
