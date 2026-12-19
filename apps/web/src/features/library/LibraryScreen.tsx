@@ -3,43 +3,82 @@ import { forAudience, type Line, type Section } from '@sevenchess/content';
 import { moveNumberLabel, replayUcis, START_FEN } from '@sevenchess/core';
 import { useEffect, useMemo, useState } from 'react';
 import { activeProfile, audienceOf, useProfiles } from '../../app/profiles';
-import { useContent } from '../../app/services';
+import { useContent, useProgress } from '../../app/services';
 import { Board } from '../../components/Board';
 import { t } from '../../i18n';
+import { LineTrainer } from '../train/LineTrainer';
+import { trainable } from '../train/session';
+import { useLibraryNav } from './nav';
 
 /** Opening library: sections → lines → a line viewer. The kids profile sees 1.e4 only. */
 export function LibraryScreen() {
   const lib = useContent((s) => s.library);
   const profile = useProfiles(activeProfile);
   const shown = useMemo(() => (lib ? forAudience(lib, audienceOf(profile)) : []), [lib, profile]);
-  const [sectionId, setSectionId] = useState<string | null>(null);
-  const [lineId, setLineId] = useState<string | null>(null);
+  const { sectionId, lineId, mode, openSection, openLine, setMode } = useLibraryNav();
+  const runs = useProgress((s) => s.snap?.stats.lines);
   const section = shown.find((s) => s.id === sectionId) ?? null;
   const line = section?.lines.find((l) => l.id === lineId) ?? null;
 
   if (!lib) return <p className="card">{t('app.loading')}</p>;
-  if (line && section)
-    return <LineViewer key={line.id} section={section} line={line} back={() => setLineId(null)} />;
+  if (line && section) {
+    const back = () => openLine(null);
+    if (mode === 'train' && trainable(line)) {
+      const at = section.lines.indexOf(line);
+      const next = section.lines.slice(at + 1).find(trainable) ?? null;
+      return (
+        <LineTrainer
+          key={line.id}
+          section={section}
+          line={line}
+          next={next}
+          back={back}
+          onView={() => setMode('view')}
+          onNext={() => next && openLine(next.id, 'train')}
+        />
+      );
+    }
+    return (
+      <LineViewer key={line.id} section={section} line={line} back={back} train={() => setMode('train')} />
+    );
+  }
   if (section)
     return (
       <section className="library">
-        <button type="button" className="ghost back" onClick={() => setSectionId(null)}>
+        <button type="button" className="ghost back" onClick={() => openSection(null)}>
           ← {t('library.back')}
         </button>
         <h1>{section.name}</h1>
         <p className="muted">{section.eco}</p>
         <ul className="cards">
-          {section.lines.map((l) => (
-            <li key={l.id}>
-              <button type="button" className="card line-card" onClick={() => setLineId(l.id)}>
-                <b>{l.name}</b>
-                <small>
-                  {t('library.side', { side: t(l.side === 'w' ? 'play.white' : 'play.black') })} ·{' '}
-                  {l.san.length} ½
-                </small>
-              </button>
-            </li>
-          ))}
+          {section.lines.map((l) => {
+            const r = runs?.[l.id];
+            return (
+              <li key={l.id}>
+                <button
+                  type="button"
+                  className={`card line-card${r ? (r.best === 0 ? ' clean' : ' trained') : ''}`}
+                  onClick={() => openLine(l.id)}
+                >
+                  <b>
+                    {r && <span aria-hidden="true">{r.best === 0 ? '⭐ ' : '✓ '}</span>}
+                    {l.name}
+                  </b>
+                  <small>
+                    {t('library.side', { side: t(l.side === 'w' ? 'play.white' : 'play.black') })} ·{' '}
+                    {l.san.length} ½
+                  </small>
+                  {r && (
+                    <small className="runs">
+                      {r.best === 0
+                        ? t('library.runsClean', { n: r.runs })
+                        : t('library.runs', { n: r.runs, best: r.best })}
+                    </small>
+                  )}
+                </button>
+              </li>
+            );
+          })}
         </ul>
       </section>
     );
@@ -50,7 +89,7 @@ export function LibraryScreen() {
       <ul className="cards">
         {shown.map((s) => (
           <li key={s.id}>
-            <button type="button" className="card section-card" onClick={() => setSectionId(s.id)}>
+            <button type="button" className="card section-card" onClick={() => openSection(s.id)}>
               <b>{s.name}</b>
               <small>
                 {s.eco} · {t('library.lines', { n: s.lines.length })}
@@ -63,7 +102,17 @@ export function LibraryScreen() {
   );
 }
 
-function LineViewer({ section, line, back }: { section: Section; line: Line; back: () => void }) {
+function LineViewer({
+  section,
+  line,
+  back,
+  train,
+}: {
+  section: Section;
+  line: Line;
+  back: () => void;
+  train: () => void;
+}) {
   const fens = useMemo(() => replayUcis(line.fen0 ?? START_FEN, line.uci), [line]);
   const [ply, setPly] = useState(0);
   const go = (p: number) => setPly(Math.max(0, Math.min(line.uci.length, p)));
@@ -111,6 +160,11 @@ function LineViewer({ section, line, back }: { section: Section; line: Line; bac
           ← {section.name}
         </button>
         <h1>{line.name}</h1>
+        {trainable(line) && (
+          <button type="button" className="primary wide" onClick={train}>
+            🎯 {t('library.train')}
+          </button>
+        )}
         <div className="card comment" aria-live="polite">
           {comment ?? (ply === 0 ? line.plan[line.side] : '…')}
         </div>
