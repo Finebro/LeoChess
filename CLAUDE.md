@@ -16,6 +16,22 @@
 - Лапки «ялинки», тире —. Коментарі до ходів короткі (1–2 речення), пояснюють *навіщо* хід.
 - Мобільна версія — головна: перевіряй ширину 390 px, жодного горизонтального прокручування.
 
+## Дві версії: стара (працює) і новий фундамент (будується)
+
+- **Стара** — однофайлова сторінка (`src/`, `scripts/build.py`, `tests/*.py`), живе на https://finebro.github.io/LeoChess/.
+  Усе, що нижче про `src/app.js`, — про неї. Нові великі функції в неї не додаємо, лише виправлення.
+- **Нова** — монорепо TypeScript (pnpm): `packages/{core,content,progress,engine,board}` + `apps/web` (React + Vite,
+  потім Capacitor для iOS/Android). Публікується на `/LeoChess/next/`. Опис — `docs/architecture.md`, рішення — `docs/adr/`.
+  Команди: `pnpm install`, `python3 scripts/build.py` (дає `build/data.json` і фігури й для нової), `pnpm dev`,
+  `pnpm check` (Biome + типи + Vitest), `pnpm --filter @sevenchess/web build`, `pnpm e2e` (Playwright 1.63 — під
+  встановлений chromium; не оновлюй версію без потреби).
+- Правила нової версії: залежності пакетів лише вниз (web → content/progress/engine/board → core); прогрес — лише
+  подіями через `ProgressService` (журнал у IndexedDB, ключі `sevenchess.*` у localStorage); тексти — ключами з
+  `apps/web/src/i18n/uk.ts`; нова функція — папка `apps/web/src/features/<назва>`; новий вид завдань шляху — тип у
+  `progress/src/tasks/builtin.ts`; дитячий шлях — `packages/content/src/paths/kids.ts` (тест перевіряє посилання).
+- Після змін у новій версії: `pnpm check`, збирання й `pnpm e2e`. Після змін у старій — `tests/run_all.sh`, як раніше.
+  GitHub Actions (`ci.yml`) ганяє перевірки нової версії на кожен PR.
+
 ## Збирання
 
 ```bash

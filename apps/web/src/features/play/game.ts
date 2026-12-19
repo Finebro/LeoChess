@@ -1,0 +1,266 @@
+import type { Square } from '@sevenchess/board';
+import { type Color, gameStatus, type MoveLabel, START_FEN } from '@sevenchess/core';
+import { type BotLevel, type PlyReview, reviewMoves, terminalScore } from '@sevenchess/engine';
+import { Chess, type Move } from 'chess.js';
+import { create } from 'zustand';
+import { analyzer, bot, useContent, useProgress } from '../../app/services';
+
+export type SidePref = Color | 'random';
+export type Result = '1-0' | '0-1' | '1/2-1/2';
+
+export interface PlayState {
+  level: BotLevel;
+  sidePref: SidePref;
+  /** A game in progress or finished; null — the setup screen. */
+  game: {
+    side: Color;
+    level: BotLevel;
+    fens: string[];
+    ucis: string[];
+    sans: string[];
+    result: Result | null;
+    /** Take-backs or hints make the game unrated. */
+    rated: boolean;
+  } | null;
+  selected: Square | null;
+  thinking: boolean;
+  hint: [Square, Square] | null;
+  review: (PlyReview | null)[];
+  setLevel(l: BotLevel): void;
+  setSide(s: SidePref): void;
+  start(): void;
+  tap(sq: Square): void;
+  drop(from: Square, to: Square): void;
+  resign(): void;
+  undo(): void;
+  askHint(): Promise<void>;
+  leave(): void;
+}
+
+const uciOf = (m: Pick<Move, 'from' | 'to' | 'promotion'>) => m.from + m.to + (m.promotion ?? '');
+
+/** Legal moves from a square in the current position (uci). */
+export function movesFrom(fen: string, sq: Square): Move[] {
+  try {
+    return new Chess(fen).moves({ square: sq, verbose: true });
+  } catch {
+    return [];
+  }
+}
+
+const PREFS = 'sevenchess.play';
+const prefs = (() => {
+  try {
+    return JSON.parse(localStorage.getItem(PREFS) ?? '{}') as { level?: BotLevel; sidePref?: SidePref };
+  } catch {
+    return {};
+  }
+})();
+
+/** Game token: a reply of the bot to an old game (after «new game» or take-back) is ignored. */
+let token = 0;
+
+export const usePlay = create<PlayState>((set, get) => {
+  const savePrefs = () => {
+    try {
+      localStorage.setItem(PREFS, JSON.stringify({ level: get().level, sidePref: get().sidePref }));
+    } catch {
+      /* ignore */
+    }
+  };
+
+  const current = () => {
+    const g = get().game;
+    return g ? (g.fens.at(-1) as string) : START_FEN;
+  };
+
+  /** Plays a uci move for whoever is to move; returns false if illegal. */
+  const apply = (uci: string): boolean => {
+    const g = get().game;
+    if (!g || g.result) return false;
+    const chess = new Chess();
+    for (const u of g.ucis) chess.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] });
+    let m: Move;
+    try {
+      m = chess.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] ?? 'q' });
+    } catch {
+      return false;
+    }
+    const st = gameStatus(chess);
+    set({
+      game: {
+        ...g,
+        fens: [...g.fens, chess.fen()],
+        ucis: [...g.ucis, uciOf(m)],
+        sans: [...g.sans, m.san],
+        result: st.over ? st.result : null,
+      },
+      selected: null,
+      hint: null,
+    });
+    analyse();
+    if (st.over) finish();
+    return true;
+  };
+
+  /** Scores every position in the background; labels appear as the scores arrive. */
+  const analyse = () => {
+    const g = get().game;
+    if (!g) return;
+    for (const f of g.fens) if (!terminalScore(f) && !analyzer.get(f)?.full) analyzer.request(f);
+    refreshReview();
+  };
+
+  const refreshReview = () => {
+    const g = get().game;
+    if (!g) return;
+    const book = useContent.getState().book;
+    const evals = g.fens.map((f) => {
+      const end = terminalScore(f);
+      if (end) return { score: end, pv: [] };
+      const e = analyzer.get(f);
+      return e && (e.full || e.depth >= analyzer.deepDepth()) ? e : undefined;
+    });
+    set({ review: reviewMoves(g.fens, g.ucis, evals, book ? (f, u) => book.has(f, u) : undefined).plies });
+  };
+  analyzer.subscribe((_fen, final) => {
+    if (final) refreshReview();
+  });
+
+  const botTurn = async () => {
+    const g = get().game;
+    if (!g || g.result) return;
+    const fen = current();
+    if (fen.split(' ')[1] === g.side) return;
+    const my = ++token;
+    set({ thinking: true });
+    const book = useContent.getState().book;
+    const fromBook = g.fens[0] === START_FEN && g.level <= 8 ? book?.moves(fen) : undefined;
+    // In the opening the computer plays theory (a random book move), like the old version's «computer's opening».
+    const uci = fromBook?.length
+      ? (fromBook[Math.floor(Math.random() * Math.min(3, fromBook.length))] as string)
+      : await bot.move(fen, g.level);
+    if (my !== token) return;
+    set({ thinking: false });
+    if (uci) apply(uci);
+  };
+
+  const finish = () => {
+    const g = get().game;
+    const svc = useProgress.getState().service;
+    if (!g?.result || !svc) return;
+    // Labels of the learner's own moves; accuracy if the review is complete enough.
+    const mine = get().review.filter((r): r is PlyReview => !!r && r.mover === g.side);
+    const labels: Partial<Record<MoveLabel, number>> = {};
+    for (const r of mine) labels[r.label] = (labels[r.label] ?? 0) + 1;
+    const accuracy = mine.length
+      ? Math.round(mine.reduce((a, r) => a + r.accuracy, 0) / mine.length)
+      : undefined;
+    void svc.record('game.finished', {
+      level: g.level,
+      side: g.side,
+      result: g.result,
+      plies: g.ucis.length,
+      rated: g.rated,
+      labels,
+      ...(accuracy !== undefined ? { accuracy } : {}),
+    });
+  };
+
+  return {
+    level: prefs.level ?? 2,
+    sidePref: prefs.sidePref ?? 'w',
+    game: null,
+    selected: null,
+    thinking: false,
+    hint: null,
+    review: [],
+    setLevel(level) {
+      set({ level });
+      savePrefs();
+    },
+    setSide(sidePref) {
+      set({ sidePref });
+      savePrefs();
+    },
+    start() {
+      token++;
+      bot.cancel();
+      const pref = get().sidePref;
+      const side: Color = pref === 'random' ? (Math.random() < 0.5 ? 'w' : 'b') : pref;
+      set({
+        game: { side, level: get().level, fens: [START_FEN], ucis: [], sans: [], result: null, rated: true },
+        selected: null,
+        thinking: false,
+        hint: null,
+        review: [],
+      });
+      analyse();
+      void botTurn();
+    },
+    tap(sq) {
+      const g = get().game;
+      if (!g || g.result || get().thinking) return;
+      const fen = current();
+      if (fen.split(' ')[1] !== g.side) return;
+      const sel = get().selected;
+      if (sel && sel !== sq) {
+        const m = movesFrom(fen, sel).find((x) => x.to === sq);
+        if (m) {
+          if (apply(uciOf({ ...m, promotion: m.promotion ? 'q' : undefined }))) void botTurn();
+          return;
+        }
+      }
+      const own = movesFrom(fen, sq).length > 0;
+      set({ selected: own && sel !== sq ? sq : null });
+    },
+    drop(from, to) {
+      set({ selected: from });
+      get().tap(to);
+    },
+    resign() {
+      const g = get().game;
+      if (!g || g.result) return;
+      token++;
+      bot.cancel();
+      set({ game: { ...g, result: g.side === 'w' ? '0-1' : '1-0' }, thinking: false });
+      finish();
+    },
+    undo() {
+      const g = get().game;
+      if (!g || g.result || g.ucis.length === 0) return;
+      token++;
+      bot.cancel();
+      // Back to the learner's last turn.
+      let n = g.ucis.length - 1;
+      if (n > 0 && ((g.fens[n] as string).split(' ')[1] as Color) !== g.side) n--;
+      set({
+        game: {
+          ...g,
+          fens: g.fens.slice(0, n + 1),
+          ucis: g.ucis.slice(0, n),
+          sans: g.sans.slice(0, n),
+          rated: false,
+        },
+        selected: null,
+        thinking: false,
+        hint: null,
+      });
+      refreshReview();
+      void botTurn();
+    },
+    async askHint() {
+      const g = get().game;
+      if (!g || g.result || get().thinking) return;
+      const fen = current();
+      set({ game: { ...g, rated: false } });
+      const u = await bot.best(fen);
+      if (u && current() === fen) set({ hint: [u.slice(0, 2) as Square, u.slice(2, 4) as Square] });
+    },
+    leave() {
+      token++;
+      bot.cancel();
+      set({ game: null, thinking: false, selected: null, hint: null, review: [] });
+    },
+  };
+});

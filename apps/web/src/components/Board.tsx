@@ -1,0 +1,41 @@
+import { type BoardEvents, type BoardState, BoardView } from '@sevenchess/board';
+import { useEffect, useRef } from 'react';
+import '@sevenchess/board/board.css';
+import '../generated/pieces.css';
+
+type Props = Partial<BoardState> & BoardEvents & { label?: string };
+
+/**
+ * React wrapper of the framework-free BoardView: the view is created once; every render passes the
+ * current props and the view changes only what differs (classes, moved pieces, arrows).
+ */
+export function Board(props: Props) {
+  const host = useRef<HTMLDivElement>(null);
+  const view = useRef<BoardView | null>(null);
+  const latest = useRef(props);
+  latest.current = props;
+
+  useEffect(() => {
+    if (!host.current) return;
+    const v = new BoardView(host.current, {
+      onSquare: (sq) => latest.current.onSquare?.(sq),
+      onDrop: (from, to) => latest.current.onDrop?.(from, to),
+      canDrag: (sq, piece) => latest.current.canDrag?.(sq, piece) ?? true,
+      onMoveSound: (s) => latest.current.onMoveSound?.(s),
+    });
+    view.current = v;
+    return () => {
+      v.destroy();
+      view.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    const { onSquare, onDrop, canDrag, onMoveSound, label, ...state } = props;
+    view.current?.set(state);
+    // The view makes the host a grid; its name is set here (a plain div may not carry aria-label).
+    host.current?.setAttribute('aria-label', label ?? 'Шахова дошка');
+  });
+
+  return <div ref={host} className="board-host" />;
+}

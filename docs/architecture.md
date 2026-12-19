@@ -39,9 +39,9 @@ progress  engine   board   content
 | Пакет | Що всередині | Залежить від |
 |---|---|---|
 | `core` | правила (chess.js), FEN/UCI/SAN, оцінка ходів (`classify`), рейтинг Glicko-2, типи контенту | chess.js |
-| `content` | контент із `build/data.json` (збирає `scripts/build_data.py`), мітки (`e4`, вид, складність), вибірки для профілю | core |
+| `content` | перевірка й типи контенту з `build/data.json` (збирає `scripts/build_data.py`), мітки (перший хід, вид), вибірки для профілю (`forAudience`: дітям — лише 1.e4), дебютна книга (`buildBook`), шляхи (`KIDS_PATH`) і їхня перевірка | core |
 | `progress` | події, сховище журналу, проєкції (статистика, гаманець, шлях, рейтинг), реєстр типів завдань, імпорт старого прогресу | core |
-| `engine` | черга запитів до Stockfish, кеш оцінок, рівні бота; сам воркер передається ззовні | core |
+| `engine` | `Analyzer` (черга аналізу, кеш за позицією, запасна збірка), `Bot` (рівні 1–9), огляд партії з мітками ходів і точністю; Stockfish приходить ззовні через `EngineTransport` (воркер у браузері, процес Node у тестах) | core, chess.js |
 | `board` | вигляд дошки без фреймворку: поля, фігури, підсвітки, стрілки, перетягування | core |
 | `web` | React-екрани за функціями (`src/features/*`), навігація, i18n, теми, збирання | усі |
 
@@ -50,13 +50,17 @@ progress  engine   board   content
 Кожна дія учня — **подія**: незмінний запис із `id`, `profileId`, `type`, `at`, `payload`.
 
 ```ts
-{ type: 'line.trained',   payload: { lineId: 'ruy-marshall', mistakes: 0, hints: 0 } }
-{ type: 'puzzle.solved',  payload: { puzzleId: 'x1', rating: 1200, themes: ['mateIn2'], firstTry: true } }
-{ type: 'game.finished',  payload: { level: 3, side: 'w', result: 'win', moves: 41, labels: {...} } }
-{ type: 'coords.played',  payload: { mode: 'time', score: 18 } }
-{ type: 'lesson.done',    payload: { lessonId: 'doubled-rooks' } }
-{ type: 'shop.bought',    payload: { itemId: 'leo-hat-1', price: 40 } }
+{ type: 'line.trained',     payload: { lineId: 'ruy-marshall', mistakes: 0, hints: 0 } }
+{ type: 'puzzle.attempted', payload: { puzzleId: 'x1', rating: 1200, themes: ['mateIn2'], solved: true, clean: true } }
+{ type: 'game.finished',    payload: { level: 3, side: 'w', result: '1-0', plies: 41, rated: true, accuracy: 82, labels: {...} } }
+{ type: 'coords.played',    payload: { mode: 'time', score: 18, misses: 1 } }
+{ type: 'reward.granted',   payload: { source: 'node', ref: 'kids:ita-piano', crystals: 15, xp: 20 } }
+{ type: 'shop.bought',      payload: { itemId: 'leo-hat-1', price: 40 } }
 ```
+
+Повний перелік і типи — `progress/src/events.ts`. `id` — UUIDv7 (упорядковується за часом, монотонний у межах
+мілісекунди). Нагорода записується подією з ключем `source:ref`, тож двічі (з двох пристроїв) вона не нараховується.
+Усі записи йдуть через `ProgressService` (`record`, `ingest`, `buy`): він же видає нагороди за щойно виконані вузли.
 
 **Проєкції** — чисті функції `(стан, подія) → новий стан`: статистика, гаманець (кристали), просування шляхом,
 рейтинг гри й задач. Нова функція = новий тип події та/або нова проєкція; старі дані перераховуються самі.
@@ -72,8 +76,12 @@ progress  engine   board   content
 Мапа шляху — **дані** (`content`): острови → вузли. Кожен вузол має тип завдання й параметри:
 
 ```ts
-{ id: 'n3', task: { type: 'puzzles', theme: 'mateIn2', count: 10 }, reward: { crystals: 15 } }
+{ id: 'forks', title: 'path.kids.forks', task: { type: 'puzzles', params: { count: 5, theme: 'fork' } },
+  reward: { crystals: 20, xp: 25 } }
 ```
+
+Вузол рахує лише те, що учень зробив **після** відкриття вузла (за порядком подій). Тест `content` перевіряє, що
+кожен вузол дитячого шляху посилається на лінію, доступну дитині, і що параметри завдань правильні.
 
 Тип завдання — запис у **реєстрі** (`progress/src/tasks`): як рахувати прогрес за подіями і коли вузол виконано.
 Новий вид завдань = один файл у реєстрі + екран у `web/src/features`. Мапа, кристали й нагороди працюють самі.
@@ -87,7 +95,17 @@ progress  engine   board   content
 
 `core/analysis/classify` порівнює шанси на перемогу до й після ходу (формула Lichess) і дає мітку:
 `book` (за теорією) · `best` · `excellent` · `good` · `inaccuracy` · `mistake` · `blunder`. Пороги — в одному місці,
-тестами закріплені.
+тестами закріплені. «Теорія» — хід із дебютної книги (`content/book`: лише розділи дебютів, без ходів із `?`).
+`engine/review` (`reviewMoves`, `reviewGame`) застосовує це до всієї партії й рахує точність кожної сторони.
+
+## Рушій (`engine`)
+
+- `EngineTransport` — єдине, що код знає про Stockfish: «надіслати команду UCI / почути рядок». У браузері це
+  Web Worker (`workerTransport`), у тестах — сценарна підробка або справжній Stockfish 19 у процесі Node
+  (`engine/src/stockfish.test.ts`), на телефоні колись може бути нативний рушій.
+- Збірки пробуються по черзі (`EngineBuild[]`): Stockfish 19 lite (wasm), потім Stockfish 10 (asm.js).
+  Якщо збірка не відповіла `uciok` вчасно або впала, перерване завдання переходить до наступної з її власними лімітами.
+- `Analyzer` і `Bot` — окремі воркери: гра не чекає на аналіз. Рівні бота (`LEVELS`) перенесені зі старої версії без змін.
 
 ## Профілі й акаунти (етап «Акаунти»)
 
@@ -96,20 +114,45 @@ progress  engine   board   content
 
 ## Інтерфейс (`web`)
 
-- `src/features/<назва>/` — усе для однієї функції: екрани, хуки, стилі (`play`, `path`, `profile`, …).
-- `src/app/` — навігація, провайдери (профіль, рушій, тема, мова).
-- `src/i18n/` — усі тексти (`uk.json`). Рядки в коді не пишемо — лише ключі.
-- `src/theme/` — токени (кольори, відступи, радіуси) як CSS-змінні; теми `light`, `dark`, `kids-leo`, `kids-wolf`.
+- `src/features/<назва>/` — усе для однієї функції: екрани й стан (`path`, `play`, `library`, `profile`).
+  Стан функції — маленький стор zustand поруч з екраном (`features/play/game.ts`).
+- `src/app/` — каркас (`App.tsx`: вкладки внизу, тема), `services.ts` (рушії, контент, прогрес — створюються раз),
+  `profiles.ts` (профілі на пристрої; вид профілю `kid`/`adult` визначає вибірку контенту й оформлення).
+- `src/components/Board.tsx` — обгортка React над `BoardView` (дошка створюється раз, далі лише `set`).
+- `src/i18n/uk.ts` — усі тексти, ключі типізовані (`t('play.start')`): бракує ключа — помилка збирання, а не порожня кнопка.
+- `src/theme/tokens.css` — токени (кольори, радіуси, розмір кнопок) як CSS-змінні; теми світла/темна і дитячий профіль
+  (`data-profile="kid"`) лише перевизначають токени.
 - Анімуємо лише `transform` і `opacity`; поважаємо `prefers-reduced-motion`.
+- Ресурси, які генеруються (Stockfish, `library.json`, фігури), копіює `apps/web/scripts/prepare-assets.mjs` —
+  у git їх немає. Тому перед `pnpm dev` потрібен `python3 scripts/build.py`.
+
+## Команди
+
+```bash
+pnpm install
+python3 scripts/build.py              # контент і стара сторінка (потрібно і для нової: data.json, фігури)
+pnpm dev                              # нова версія локально (Vite)
+pnpm check                            # Biome + типи + Vitest (усі пакети)
+pnpm --filter @sevenchess/web build   # збирання apps/web/dist
+pnpm e2e                              # браузерні тести Playwright (телефон і комп'ютер)
+```
 
 ## Якість
 
 - TypeScript `strict` у всіх пакетах; `pnpm check` = Biome (стиль і лінтер) + перевірка типів + Vitest.
 - Тести поруч із кодом (`*.test.ts`); браузерні сценарії — Playwright у `apps/web/e2e`.
-- GitHub Actions перевіряє кожен PR; сайт оновлюється лише з `main`.
+- GitHub Actions перевіряє кожен PR (`.github/workflows/ci.yml`: Biome, типи, Vitest, збирання, Playwright);
+  сайт оновлюється лише з `main` (`pages.yml`: стара сторінка в корені, нова — в `/next/`).
 
 ## Перехід зі старої версії
 
 Стара однофайлова версія (`src/`, `scripts/build.py`, `tests/*.py`) працює далі на https://finebro.github.io/LeoChess/,
 нова збирається поруч на `/LeoChess/next/`. Функції переносяться по одній; коли нова версія все вміє, вона стає
-головною, а стара — йде в архів. Прогрес зі старої версії імпортується в журнал подій (`progress/legacy`).
+головною, а стара — йде в архів. Прогрес зі старої версії імпортується в журнал подій (`progress/legacy`): обидві
+версії на одному сайті, тож нова читає `localStorage` старої (кнопка в профілі, один раз на профіль).
+
+Що вже є в новій версії: дитячий шлях (острови, вузли, кристали), гра з комп'ютером (9 рівнів, книга дебютів,
+мітки ходів як на chess.com, стрілка кращого ходу, підказка, повернення ходу, точність), бібліотека дебютів
+(для дитини — лише 1.e4) з переглядом ліній, профілі й статистика, перенесення старого прогресу.
+Ще в старій версії: тренування ліній і мітельшпілю, аналіз, задачі, «Знайди поле», етюди, звук, чат із Claude,
+годинник, вибір фігури при перетворенні (зараз — завжди ферзь).
