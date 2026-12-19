@@ -18,6 +18,9 @@ export interface Stats {
     attempted: number;
     solved: number;
     clean: number;
+    /** Clean puzzles in a row now, and the longest such run. */
+    streak: number;
+    bestStreak: number;
     byTheme: Record<string, { attempted: number; solved: number }>;
   };
   games: {
@@ -68,7 +71,7 @@ export function statsProjection(dayOf: (at: number) => string = localDay): Proje
       lines: {},
       middlegames: {},
       studies: {},
-      puzzles: { attempted: 0, solved: 0, clean: 0, byTheme: {} },
+      puzzles: { attempted: 0, solved: 0, clean: 0, streak: 0, bestStreak: 0, byTheme: {} },
       games: {
         played: 0,
         won: 0,
@@ -104,6 +107,8 @@ export function statsProjection(dayOf: (at: number) => string = localDay): Proje
           p.attempted++;
           if (e.payload.solved) p.solved++;
           if (e.payload.clean) p.clean++;
+          p.streak = e.payload.clean ? p.streak + 1 : 0;
+          p.bestStreak = Math.max(p.bestStreak, p.streak);
           for (const t of e.payload.themes) {
             const th = p.byTheme[t] ?? { attempted: 0, solved: 0 };
             p.byTheme[t] = th;
