@@ -1,0 +1,17 @@
+{
+  "name": "@sevenchess/engine",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Stockfish in a worker behind a small UCI transport: position analysis queue, computer opponent levels, game review.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@sevenchess/core": "workspace:*",
+    "chess.js": "1.4.0"
+  }
+}
