@@ -18,17 +18,26 @@ test('moves sound with the wooden recordings; the profile switch turns sound off
   await page.getByRole('button', { name: 'Далі' }).click();
   await expect.poll(async () => (await snd(page)).count).toBeGreaterThanOrEqual(1);
 
-  await page.locator('nav.tabs').getByRole('button', { name: /Профіль/ }).click();
+  await page
+    .locator('nav.tabs')
+    .getByRole('button', { name: /Профіль/ })
+    .click();
   const box = page.getByLabel('🔊 Звук ходів');
   await expect(box).toBeChecked();
   await box.uncheck();
-  await page.locator('nav.tabs').getByRole('button', { name: /Дебюти/ }).click();
+  await page
+    .locator('nav.tabs')
+    .getByRole('button', { name: /Дебюти/ })
+    .click();
   const before = (await snd(page)).count;
   await page.getByRole('button', { name: 'Далі' }).click();
   await expect.poll(async () => (await snd(page)).last).toBe('move');
   expect((await snd(page)).count).toBe(before);
   // The choice is kept.
   await page.reload();
-  await page.locator('nav.tabs').getByRole('button', { name: /Профіль/ }).click();
+  await page
+    .locator('nav.tabs')
+    .getByRole('button', { name: /Профіль/ })
+    .click();
   await expect(page.getByLabel('🔊 Звук ходів')).not.toBeChecked();
 });
