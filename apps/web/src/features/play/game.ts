@@ -5,6 +5,7 @@ import { Chess, type Move } from 'chess.js';
 import { create } from 'zustand';
 import { analyzer, bot, useContent, useProgress } from '../../app/services';
 import { sound } from '../../app/sound';
+import { type Clock, flagged, flagResult, left, type Minutes, newClock, switchTo } from './clock';
 
 export type SidePref = Color | 'random';
 export type Result = '1-0' | '0-1' | '1/2-1/2';
@@ -12,6 +13,8 @@ export type Result = '1-0' | '0-1' | '1/2-1/2';
 export interface PlayState {
   level: BotLevel;
   sidePref: SidePref;
+  /** Minutes per side for new games; 0 — no clock. */
+  minutes: Minutes;
   /** A game in progress or finished; null — the setup screen. */
   game: {
     side: Color;
@@ -22,6 +25,9 @@ export interface PlayState {
     result: Result | null;
     /** Take-backs or hints make the game unrated. */
     rated: boolean;
+    clock: Clock | null;
+    /** Why the game ended, when it is not plain from the position. */
+    reason?: 'time' | 'resign';
   } | null;
   selected: Square | null;
   /** A pawn move to the last rank waits for the learner to choose the piece. */
@@ -31,6 +37,9 @@ export interface PlayState {
   review: (PlyReview | null)[];
   setLevel(l: BotLevel): void;
   setSide(s: SidePref): void;
+  setMinutes(m: Minutes): void;
+  /** Checks the clock (called every 100 ms while a game with a clock is on). */
+  tick(): void;
   start(): void;
   tap(sq: Square): void;
   drop(from: Square, to: Square): void;
@@ -56,7 +65,11 @@ export function movesFrom(fen: string, sq: Square): Move[] {
 const PREFS = 'sevenchess.play';
 const prefs = (() => {
   try {
-    return JSON.parse(localStorage.getItem(PREFS) ?? '{}') as { level?: BotLevel; sidePref?: SidePref };
+    return JSON.parse(localStorage.getItem(PREFS) ?? '{}') as {
+      level?: BotLevel;
+      sidePref?: SidePref;
+      minutes?: Minutes;
+    };
   } catch {
     return {};
   }
@@ -68,7 +81,10 @@ let token = 0;
 export const usePlay = create<PlayState>((set, get) => {
   const savePrefs = () => {
     try {
-      localStorage.setItem(PREFS, JSON.stringify({ level: get().level, sidePref: get().sidePref }));
+      localStorage.setItem(
+        PREFS,
+        JSON.stringify({ level: get().level, sidePref: get().sidePref, minutes: get().minutes }),
+      );
     } catch {
       /* ignore */
     }
@@ -92,9 +108,11 @@ export const usePlay = create<PlayState>((set, get) => {
       return false;
     }
     const st = gameStatus(chess);
+    const now = performance.now();
     set({
       game: {
         ...g,
+        clock: g.clock ? switchTo(g.clock, st.over ? null : (chess.turn() as Color), now) : null,
         fens: [...g.fens, chess.fen()],
         ucis: [...g.ucis, uciOf(m)],
         sans: [...g.sans, m.san],
@@ -144,7 +162,11 @@ export const usePlay = create<PlayState>((set, get) => {
     // In the opening the computer plays theory (a random book move), like the old version's «computer's opening».
     const uci = fromBook?.length
       ? (fromBook[Math.floor(Math.random() * Math.min(3, fromBook.length))] as string)
-      : await bot.move(fen, g.level);
+      : await bot.move(
+          fen,
+          g.level,
+          g.clock ? left(g.clock, g.side === 'w' ? 'b' : 'w', performance.now()) / 30 : undefined,
+        );
     if (my !== token) return;
     set({ thinking: false });
     if (uci) apply(uci);
@@ -178,6 +200,7 @@ export const usePlay = create<PlayState>((set, get) => {
   return {
     level: prefs.level ?? 2,
     sidePref: prefs.sidePref ?? 'w',
+    minutes: prefs.minutes ?? 0,
     game: null,
     selected: null,
     promo: null,
@@ -192,13 +215,46 @@ export const usePlay = create<PlayState>((set, get) => {
       set({ sidePref });
       savePrefs();
     },
+    setMinutes(minutes) {
+      set({ minutes });
+      savePrefs();
+    },
+    tick() {
+      const g = get().game;
+      if (!g || g.result || !g.clock) return;
+      const side = flagged(g.clock, performance.now());
+      if (!side) return;
+      token++;
+      bot.cancel();
+      set({
+        game: {
+          ...g,
+          clock: { ...switchTo(g.clock, null, performance.now()), [side]: 0 },
+          result: flagResult(g.fens.at(-1) as string, side),
+          reason: 'time',
+        },
+        thinking: false,
+        selected: null,
+        promo: null,
+      });
+      finish();
+    },
     start() {
       token++;
       bot.cancel();
       const pref = get().sidePref;
       const side: Color = pref === 'random' ? (Math.random() < 0.5 ? 'w' : 'b') : pref;
       set({
-        game: { side, level: get().level, fens: [START_FEN], ucis: [], sans: [], result: null, rated: true },
+        game: {
+          side,
+          level: get().level,
+          fens: [START_FEN],
+          ucis: [],
+          sans: [],
+          result: null,
+          rated: true,
+          clock: get().minutes ? newClock(get().minutes, performance.now()) : null,
+        },
         selected: null,
         promo: null,
         thinking: false,
@@ -244,7 +300,15 @@ export const usePlay = create<PlayState>((set, get) => {
       if (!g || g.result) return;
       token++;
       bot.cancel();
-      set({ game: { ...g, result: g.side === 'w' ? '0-1' : '1-0' }, thinking: false });
+      set({
+        game: {
+          ...g,
+          result: g.side === 'w' ? '0-1' : '1-0',
+          reason: 'resign',
+          clock: g.clock ? switchTo(g.clock, null, performance.now()) : null,
+        },
+        thinking: false,
+      });
       finish();
     },
     undo() {
@@ -262,6 +326,9 @@ export const usePlay = create<PlayState>((set, get) => {
           ucis: g.ucis.slice(0, n),
           sans: g.sans.slice(0, n),
           rated: false,
+          clock: g.clock
+            ? switchTo(g.clock, (g.fens[n] as string).split(' ')[1] as Color, performance.now())
+            : null,
         },
         selected: null,
         promo: null,

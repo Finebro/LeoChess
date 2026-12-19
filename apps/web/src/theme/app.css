@@ -824,3 +824,20 @@ input {
   display: block;
   font-weight: 400;
 }
+
+/* Game clock in the player bars */
+.player-bar .clock {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  padding: 0.15rem 0.6rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+.player-bar .clock.run {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.player-bar .clock.low.run {
+  background: #c0392b;
+}

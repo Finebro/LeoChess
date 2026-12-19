@@ -1,12 +1,13 @@
 import type { Arrow, Square } from '@sevenchess/board';
 import { type Color, moveNumberLabel } from '@sevenchess/core';
 import { BOT_LEVELS, LEVELS, type PlyReview } from '@sevenchess/engine';
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { activeProfile, useProfiles } from '../../app/profiles';
 import { analyzer } from '../../app/services';
 import { Board } from '../../components/Board';
 import { checkSquare } from '../../components/check';
 import { t } from '../../i18n';
+import { fmtClock, left, TIMES } from './clock';
 import { movesFrom, usePlay } from './game';
 
 /** Short marks shown next to a move and on the board, like chess.com. */
@@ -98,10 +99,35 @@ export function PlayScreen() {
 }
 
 function PlayerBar({ color, name }: { color: Color; name: string }) {
+  const g = usePlay((s) => s.game);
+  const tick = usePlay((s) => s.tick);
+  const [now, setNow] = useState(() => performance.now());
+  const clock = g?.clock;
+  const running = !!clock?.running && !g?.result;
+  // While a clock runs, both bars redraw every 100 ms; one of them also checks the flag.
+  useEffect(() => {
+    if (!running) return;
+    const id = window.setInterval(() => {
+      setNow(performance.now());
+      if (color === 'w') tick();
+    }, 100);
+    return () => window.clearInterval(id);
+  }, [running, color, tick]);
+  const ms = clock ? left(clock, color, running ? now : clock.stamp) : 0;
   return (
     <div className="player-bar">
       <i className={`dot ${color}`} aria-hidden="true" />
       {name}
+      {clock && (
+        <span
+          className={`clock${clock.running === color && !g?.result ? ' run' : ''}${ms < 10_000 ? ' low' : ''}`}
+          data-testid={`clock-${color}`}
+          role="timer"
+          aria-label={t('play.clock', { who: name })}
+        >
+          {fmtClock(ms)}
+        </span>
+      )}
     </div>
   );
 }
@@ -114,6 +140,8 @@ function Status() {
   if (g.result) {
     const won = (g.result === '1-0' && g.side === 'w') || (g.result === '0-1' && g.side === 'b');
     text = g.result === '1/2-1/2' ? t('play.draw') : won ? t('play.won') : t('play.lost');
+    if (g.reason === 'time')
+      text = g.result === '1/2-1/2' ? t('play.flagDraw') : won ? t('play.flagWon') : t('play.flagLost');
   }
   return (
     <div className="status" role="status" aria-live="polite">
@@ -217,6 +245,20 @@ function Setup() {
             onClick={() => s.setSide(c)}
           >
             {t(c === 'w' ? 'play.white' : c === 'b' ? 'play.black' : 'play.random')}
+          </button>
+        ))}
+      </div>
+      <h2>{t('play.time')}</h2>
+      <div className="row">
+        {TIMES.map((m) => (
+          <button
+            type="button"
+            key={m}
+            className={s.minutes === m ? 'chip on' : 'chip'}
+            aria-pressed={s.minutes === m}
+            onClick={() => s.setMinutes(m)}
+          >
+            {m === 0 ? t('play.time.none') : m === 60 ? t('play.time.hour') : t('play.time.min', { n: m })}
           </button>
         ))}
       </div>
