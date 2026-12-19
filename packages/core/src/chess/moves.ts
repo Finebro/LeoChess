@@ -48,6 +48,20 @@ export function ucisToSan(fen: string, ucis: readonly string[]): string[] {
   return out;
 }
 
+/**
+ * Plays UCI moves from a position and returns the full FEN before the first move and after each one.
+ * Throws on an illegal move (content must be correct; the message names the ply).
+ */
+export function replayUcis(fen: string, ucis: readonly string[]): string[] {
+  const g = new Chess(fen);
+  const out = [g.fen()];
+  ucis.forEach((u, i) => {
+    if (!applyUci(g, u)) throw new Error(`illegal move ${u} at ply ${i + 1}`);
+    out.push(g.fen());
+  });
+  return out;
+}
+
 /** Every legal move of the position in UCI. */
 export const legalUcis = (fen: string): string[] => new Chess(fen).moves({ verbose: true }).map(toUci);
 

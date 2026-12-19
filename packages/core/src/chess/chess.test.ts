@@ -1,7 +1,7 @@
 import { Chess } from 'chess.js';
 import { describe, expect, it } from 'vitest';
 import { fenKey, moveNumberLabel, plyOf, START_FEN, sideToMove } from './fen';
-import { applyUci, gameStatus, legalUcis, parseUci, scoreFor, ucisToSan } from './moves';
+import { applyUci, gameStatus, legalUcis, parseUci, replayUcis, scoreFor, ucisToSan } from './moves';
 
 describe('fen helpers', () => {
   it('reads side to move and ply', () => {
@@ -47,6 +47,12 @@ describe('moves', () => {
       'Nf6',
       'O-O',
     ]);
+  });
+  it('replays moves into full positions and names the illegal ply', () => {
+    const fens = replayUcis(START_FEN, ['e2e4', 'e7e5']);
+    expect(fens).toHaveLength(3);
+    expect(fens[1]).toBe('rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1');
+    expect(() => replayUcis(START_FEN, ['e2e4', 'e2e4'])).toThrow('ply 2');
   });
   it('lists 20 moves at the start', () => {
     expect(legalUcis(START_FEN)).toHaveLength(20);
