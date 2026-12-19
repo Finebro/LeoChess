@@ -39,6 +39,10 @@ describe('stats', () => {
       ),
       ev('coords.played', { mode: 'time', score: 14, misses: 1 }),
       ev('coords.played', { mode: 'time', score: 11, misses: 0 }),
+      ev('coords.played', { mode: 'time', score: 9, misses: 0, side: 'w' }),
+      ev('coords.played', { mode: 'time', score: 12, misses: 2, side: 'w' }),
+      ev('coords.played', { mode: 'calm', score: 20, misses: 0, side: 'b', ms: 41_000 }),
+      ev('coords.played', { mode: 'calm', score: 20, misses: 3, side: 'b', ms: 52_000 }),
     ];
     const s = project(statsProjection(utcDay), events);
     expect(s.lines.L).toEqual({ runs: 2, best: 0, clean: 1, last: events[1]!.at });
@@ -51,6 +55,8 @@ describe('stats', () => {
     expect(s.games).toMatchObject({ played: 1, won: 1, byLevel: { 2: { won: 1, drawn: 0, lost: 0 } } });
     expect(s.games.labels).toMatchObject({ blunder: 1, best: 5, good: 0 });
     expect(s.coords.best.time).toBe(14);
+    // Records need the side (the old version's events have none): most squares, the fastest calm round.
+    expect(s.coords.records).toEqual({ 'time|w': 12, 'calm|b': 41_000 });
     expect(s.days).toHaveLength(2);
   });
   it('counts a streak that is still alive today or yesterday', () => {

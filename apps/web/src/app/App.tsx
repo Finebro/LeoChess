@@ -1,4 +1,7 @@
 import { useEffect, useState } from 'react';
+import { useCoords } from '../features/coords/game';
+import { DrillsScreen } from '../features/drills/DrillsScreen';
+import { useDrills } from '../features/drills/drills';
 import { LibraryScreen } from '../features/library/LibraryScreen';
 import { PathScreen } from '../features/path/PathScreen';
 import { usePlay } from '../features/play/game';
@@ -8,11 +11,12 @@ import { t } from '../i18n';
 import { activeProfile, useProfiles } from './profiles';
 import { loadContent, openProfile, useContent, useProgress } from './services';
 
-type Tab = 'path' | 'play' | 'library' | 'profile';
+type Tab = 'path' | 'play' | 'library' | 'drills' | 'profile';
 const TABS: { id: Tab; icon: string; label: Parameters<typeof t>[0] }[] = [
   { id: 'path', icon: '🗺️', label: 'nav.path' },
   { id: 'play', icon: '♞', label: 'nav.play' },
   { id: 'library', icon: '📚', label: 'nav.library' },
+  { id: 'drills', icon: '🎯', label: 'nav.drills' },
   { id: 'profile', icon: '🙂', label: 'nav.profile' },
 ];
 
@@ -28,6 +32,10 @@ export function App() {
   const contentError = useContent((s) => s.error);
   const inGame = usePlay((s) => !!s.game);
   const [tab, setTab] = useState<Tab>(() => tabFromHash() ?? (profile.kind === 'kid' ? 'path' : 'play'));
+  const coordsOn = useCoords((s) => s.phase !== 'setup');
+  const drill = useDrills((s) => s.drill);
+  // A drill in progress takes the whole screen: no header, tabs or footer to tap by mistake.
+  const focus = tab === 'drills' && drill === 'coords' && coordsOn;
 
   useEffect(() => {
     void loadContent();
@@ -54,7 +62,7 @@ export function App() {
   };
 
   return (
-    <div className={`app tab-${tab}${inGame && tab === 'play' ? ' in-game' : ''}`}>
+    <div className={`app tab-${tab}${inGame && tab === 'play' ? ' in-game' : ''}${focus ? ' focus' : ''}`}>
       <header className="top">
         <span className="brand">
           Seven<b>Chess</b>
@@ -71,6 +79,7 @@ export function App() {
         {tab === 'path' && <PathScreen />}
         {tab === 'play' && <PlayScreen />}
         {tab === 'library' && <LibraryScreen />}
+        {tab === 'drills' && <DrillsScreen />}
         {tab === 'profile' && <ProfileScreen />}
       </main>
       <nav className="tabs" aria-label="Розділи">

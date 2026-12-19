@@ -4,7 +4,16 @@ import { LEVELS } from '@sevenchess/engine';
 import type { NodeStatus } from '@sevenchess/progress';
 import { useContent, useProgress } from '../../app/services';
 import { t } from '../../i18n';
+import { useCoords } from '../coords/game';
+import { useDrills } from '../drills/drills';
 import { useLibraryNav } from '../library/nav';
+
+/** Opens «Знайди поле» in the mode the task asks for. */
+function playCoords(task: TaskSpec) {
+  useCoords.getState().setPrefs({ mode: task.params.mode === 'time' ? 'time' : 'calm' });
+  useDrills.getState().open('coords');
+  location.hash = 'drills';
+}
 
 /** Lines a task asks to train that are not trained well enough yet (or all of them, if none is left). */
 function linesOf(task: TaskSpec, stats: Record<string, { best: number }> | undefined): string[] {
@@ -32,7 +41,11 @@ function howTo(task: TaskSpec, lib: Library | null): string {
     case 'lines':
       return t('path.howto.lines', { names: (p.lineIds as string[]).map(name).join(', ') });
     case 'coords':
-      return t('path.howto.coords');
+      return t('path.howto.coords', {
+        what: t(p.mode === 'time' ? 'path.howto.coordsTime' : 'path.howto.coordsCalm', {
+          n: Number(p.minScore ?? 0),
+        }),
+      });
     case 'puzzles':
       return t('path.howto.puzzles');
     case 'game':
@@ -94,6 +107,15 @@ export function PathScreen() {
                       <small className="progress">
                         {t('path.progress', { done: n.progress.done, total: n.progress.total })}
                       </small>
+                      {n.node.task.type === 'coords' && (
+                        <button
+                          type="button"
+                          className="primary node-go"
+                          onClick={() => playCoords(n.node.task)}
+                        >
+                          🎯 {t('path.coords')}
+                        </button>
+                      )}
                       {lib &&
                         linesOf(n.node.task, snap?.stats.lines)
                           .slice(0, 1)
