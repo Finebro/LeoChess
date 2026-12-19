@@ -1,9 +1,25 @@
-import { allLines, KIDS_PATH, type Library } from '@sevenchess/content';
+import { allLines, findLine, KIDS_PATH, type Library } from '@sevenchess/content';
 import type { TaskSpec } from '@sevenchess/core';
 import { LEVELS } from '@sevenchess/engine';
 import type { NodeStatus } from '@sevenchess/progress';
 import { useContent, useProgress } from '../../app/services';
 import { t } from '../../i18n';
+import { useLibraryNav } from '../library/nav';
+
+/** Lines a task asks to train that are not trained well enough yet (or all of them, if none is left). */
+function linesOf(task: TaskSpec, stats: Record<string, { best: number }> | undefined): string[] {
+  const p = task.params;
+  const max = typeof p.maxMistakes === 'number' ? p.maxMistakes : Number.POSITIVE_INFINITY;
+  const ids =
+    task.type === 'line' ? [p.lineId as string] : task.type === 'lines' ? (p.lineIds as string[]) : [];
+  const open = ids.filter((id) => !((stats?.[id]?.best ?? Number.POSITIVE_INFINITY) <= max));
+  return open.length ? open : ids;
+}
+
+/** Opens a line's training in the library tab. */
+function trainLine(lib: Library, lineId: string) {
+  if (useLibraryNav.getState().reveal(lib, lineId, 'train')) location.hash = 'library';
+}
 
 /** What to do for a node, in words a child understands. */
 function howTo(task: TaskSpec, lib: Library | null): string {
@@ -78,6 +94,19 @@ export function PathScreen() {
                       <small className="progress">
                         {t('path.progress', { done: n.progress.done, total: n.progress.total })}
                       </small>
+                      {lib &&
+                        linesOf(n.node.task, snap?.stats.lines)
+                          .slice(0, 1)
+                          .map((id) => (
+                            <button
+                              type="button"
+                              key={id}
+                              className="primary node-go"
+                              onClick={() => trainLine(lib, id)}
+                            >
+                              🎯 {t('path.train', { name: lineName(lib, id) })}
+                            </button>
+                          ))}
                     </>
                   )}
                   {n.state === 'locked' && <small>{t('path.locked')}</small>}
@@ -96,3 +125,4 @@ const ISLAND_OF = new Map(
   KIDS_PATH.islands.flatMap((isl) => isl.nodes.map((n) => [n.id, isl.title] as const)),
 );
 const islandOf = (nodeId: string) => ISLAND_OF.get(nodeId) ?? '';
+const lineName = (lib: Library, id: string) => findLine(lib, id)?.line.name ?? id;
