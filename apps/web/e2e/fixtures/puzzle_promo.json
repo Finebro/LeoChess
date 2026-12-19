@@ -1,0 +1,10 @@
+{
+  "game": { "id": "promoTest", "pgn": "a4 h5 a5 h4 a6 h3 axb7 hxg2" },
+  "puzzle": {
+    "id": "promo1",
+    "rating": 900,
+    "solution": ["b7a8q"],
+    "themes": ["promotion", "oneMove", "opening"],
+    "initialPly": 7
+  }
+}

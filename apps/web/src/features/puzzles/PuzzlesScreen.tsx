@@ -115,6 +115,7 @@ function Solve() {
   const streak = useProgress((s) => s.snap?.stats.puzzles.streak ?? 0);
   const { puzzle: p, s, phase } = st;
   const [selected, setSelected] = useState<Square | null>(null);
+  const [promo, setPromo] = useState<{ from: Square; to: Square } | null>(null);
   const [flash, setFlash] = useState(false);
   useEffect(() => {
     if (!st.last) return;
@@ -130,7 +131,10 @@ function Solve() {
 
   const play = (from: Square, to: Square) => {
     setSelected(null);
-    if (legal.some((u) => u.startsWith(from + to))) st.move(from + to);
+    if (!legal.some((u) => u.startsWith(from + to))) return;
+    // A pawn to the last rank: the learner chooses the piece (it must match the solution, unless it mates).
+    if (legal.includes(`${from + to}q`)) setPromo({ from, to });
+    else st.move(from + to);
   };
   const onSquare = (sq: Square) => {
     if (!myTurn) return;
@@ -160,6 +164,18 @@ function Solve() {
           lastMove={lastUci ? [lastUci.slice(0, 2) as Square, lastUci.slice(2, 4) as Square] : null}
           onSquare={onSquare}
           onDrop={play}
+          promotion={
+            promo && p && myTurn
+              ? {
+                  to: promo.to,
+                  color: p.side,
+                  onPick: (piece) => {
+                    setPromo(null);
+                    if (piece) st.move(promo.from + promo.to + piece);
+                  },
+                }
+              : null
+          }
           canDrag={(_sq: Square, piece: PieceCode) => myTurn && piece[0] === p?.side}
           label={t('puz.board')}
         />

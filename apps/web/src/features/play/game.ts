@@ -24,6 +24,8 @@ export interface PlayState {
     rated: boolean;
   } | null;
   selected: Square | null;
+  /** A pawn move to the last rank waits for the learner to choose the piece. */
+  promo: { from: Square; to: Square } | null;
   thinking: boolean;
   hint: [Square, Square] | null;
   review: (PlyReview | null)[];
@@ -32,6 +34,8 @@ export interface PlayState {
   start(): void;
   tap(sq: Square): void;
   drop(from: Square, to: Square): void;
+  /** The chosen promotion piece; null cancels the move. */
+  promote(piece: 'q' | 'r' | 'b' | 'n' | null): void;
   resign(): void;
   undo(): void;
   askHint(): Promise<void>;
@@ -176,6 +180,7 @@ export const usePlay = create<PlayState>((set, get) => {
     sidePref: prefs.sidePref ?? 'w',
     game: null,
     selected: null,
+    promo: null,
     thinking: false,
     hint: null,
     review: [],
@@ -195,6 +200,7 @@ export const usePlay = create<PlayState>((set, get) => {
       set({
         game: { side, level: get().level, fens: [START_FEN], ucis: [], sans: [], result: null, rated: true },
         selected: null,
+        promo: null,
         thinking: false,
         hint: null,
         review: [],
@@ -211,7 +217,11 @@ export const usePlay = create<PlayState>((set, get) => {
       if (sel && sel !== sq) {
         const m = movesFrom(fen, sel).find((x) => x.to === sq);
         if (m) {
-          if (apply(uciOf({ ...m, promotion: m.promotion ? 'q' : undefined }))) void botTurn();
+          if (m.promotion) {
+            set({ promo: { from: sel, to: sq } });
+            return;
+          }
+          if (apply(uciOf(m))) void botTurn();
           return;
         }
       }
@@ -221,6 +231,13 @@ export const usePlay = create<PlayState>((set, get) => {
     drop(from, to) {
       set({ selected: from });
       get().tap(to);
+    },
+    promote(piece) {
+      const pr = get().promo;
+      set({ promo: null, selected: null });
+      const g = get().game;
+      if (!pr || !piece || !g || g.result || get().thinking) return;
+      if (apply(pr.from + pr.to + piece)) void botTurn();
     },
     resign() {
       const g = get().game;
@@ -247,6 +264,7 @@ export const usePlay = create<PlayState>((set, get) => {
           rated: false,
         },
         selected: null,
+        promo: null,
         thinking: false,
         hint: null,
       });
@@ -264,7 +282,7 @@ export const usePlay = create<PlayState>((set, get) => {
     leave() {
       token++;
       bot.cancel();
-      set({ game: null, thinking: false, selected: null, hint: null, review: [] });
+      set({ game: null, thinking: false, selected: null, promo: null, hint: null, review: [] });
     },
   };
 });

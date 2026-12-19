@@ -112,3 +112,28 @@ test('the path: three mates in one finish the board island', async ({ page }) =>
   await page.locator('nav.tabs').getByRole('button', { name: /Шлях/ }).click();
   await expect(page.locator('.node.done', { hasText: 'Три мати в один хід' })).toBeVisible();
 });
+
+test('promotion: the learner chooses the piece; Escape cancels; the piece must match', async ({ page }) => {
+  await mockLichess(page, 'promo');
+  await page.goto('./#drills');
+  await page.getByRole('button', { name: /Задачі/ }).click();
+  await page.getByRole('button', { name: 'Почати' }).click();
+  await expect(page.getByRole('status')).toContainText('Знайди найкращий хід за білих');
+  const picker = page.getByRole('dialog', { name: 'Вибери фігуру' });
+
+  await move(page, 'b7a8');
+  await expect(picker).toBeVisible();
+  await expect(picker.getByRole('button')).toHaveCount(4);
+  await page.keyboard.press('Escape');
+  await expect(picker).toHaveCount(0);
+  await expect(page.locator('.board-host .pc[data-sq="b7"]')).toHaveClass(/wp/);
+
+  await move(page, 'b7a8');
+  await picker.getByRole('button', { name: 'Тура' }).click();
+  await expect(page.getByRole('status')).toContainText('Не той хід');
+
+  await move(page, 'b7a8');
+  await picker.getByRole('button', { name: 'Ферзь' }).click();
+  await expect(page.locator('.board-host .pc.wq[data-sq="a8"]')).toHaveCount(1);
+  await expect(page.getByRole('status')).toContainText('не з першої спроби');
+});

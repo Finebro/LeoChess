@@ -106,7 +106,7 @@ export type TryResult = 'right' | 'wrong' | 'ignored';
 export function tryMove(p: Puzzle, s: Solving, uci: string): { s: Solving; result: TryResult } {
   if (!learnersTurn(p, s)) return { s, result: 'ignored' };
   const expected = p.solution[s.ucis.length] as string;
-  // Without a picker for the promotion piece, a move to the right square takes the solution's piece.
+  // A four-letter move to the promotion square (no piece chosen) takes the solution's piece.
   const move = uci.length === 4 && expected.startsWith(uci) ? expected : uci;
   const r = play(s, move);
   if (!r) return { s, result: 'ignored' };

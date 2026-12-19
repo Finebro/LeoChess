@@ -3,8 +3,14 @@ import { useEffect, useRef } from 'react';
 import '@sevenchess/board/board.css';
 import '../generated/pieces.css';
 import { sound } from '../app/sound';
+import { Promotion, type PromotionAsk } from './Promotion';
 
-type Props = Partial<BoardState> & BoardEvents & { label?: string };
+type Props = Partial<BoardState> &
+  BoardEvents & {
+    label?: string;
+    /** Choosing the piece for a pawn promotion: four pieces over the square. */
+    promotion?: PromotionAsk | null;
+  };
 
 /**
  * React wrapper of the framework-free BoardView: the view is created once; every render passes the
@@ -33,11 +39,16 @@ export function Board(props: Props) {
   }, []);
 
   useEffect(() => {
-    const { onSquare, onDrop, canDrag, onMoveSound, label, ...state } = props;
+    const { onSquare, onDrop, canDrag, onMoveSound, label, promotion, ...state } = props;
     view.current?.set(state);
     // The view makes the host a grid; its name is set here (a plain div may not carry aria-label).
     host.current?.setAttribute('aria-label', label ?? 'Шахова дошка');
   });
 
-  return <div ref={host} className="board-host" />;
+  return (
+    <div className="board-box">
+      <div ref={host} className="board-host" />
+      {props.promotion && <Promotion ask={props.promotion} orientation={props.orientation ?? 'w'} />}
+    </div>
+  );
 }

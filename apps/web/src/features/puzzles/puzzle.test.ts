@@ -9,6 +9,7 @@ import {
   hintSquares,
   type LichessPuzzle,
   learnersTurn,
+  type Puzzle,
   reply,
   revealStep,
   startSolving,
@@ -76,5 +77,34 @@ describe('puzzles', () => {
       'https://lichess.org/api/puzzle/next?difficulty=easier&angle=mateIn1',
     );
     expect(puzzleUrl({ daily: true })).toBe('https://lichess.org/api/puzzle/daily');
+  });
+});
+
+describe('promotion in a puzzle', () => {
+  const at = (fen: string, solution: string[]): Puzzle => ({
+    id: 'promo',
+    rating: 1500,
+    themes: [],
+    fen0: fen,
+    lastMove: '',
+    fen,
+    solution,
+    side: 'w',
+    ply: 0,
+  });
+  it('the chosen piece must match the solution', () => {
+    const p = at('8/P5k1/8/8/8/8/8/K7 w - - 0 1', ['a7a8n']);
+    expect(tryMove(p, startSolving(p), 'a7a8q').result).toBe('wrong');
+    const r = tryMove(p, startSolving(p), 'a7a8n');
+    expect(r.result).toBe('right');
+    expect(r.s.solved).toBe(true);
+    // Without a chosen piece the move takes the solution's piece.
+    expect(tryMove(p, startSolving(p), 'a7a8').s.ucis.at(-1)).toBe('a7a8n');
+  });
+  it('any piece that mates counts', () => {
+    const p = at('k7/2P5/1K6/8/8/8/8/8 w - - 0 1', ['c7c8r']);
+    const r = tryMove(p, startSolving(p), 'c7c8q');
+    expect(r.result).toBe('right');
+    expect(r.s.solved).toBe(true);
   });
 });

@@ -60,6 +60,7 @@ export function PlayScreen() {
           badges={last && lastReview ? { [last.slice(2, 4)]: LABEL_MARK[lastReview.label] } : {}}
           onSquare={s.tap}
           onDrop={s.drop}
+          promotion={s.promo ? { to: s.promo.to, color: g.side, onPick: s.promote } : null}
           canDrag={(_sq, p) => myTurn && p[0] === g.side}
           label={t('play.title')}
         />
