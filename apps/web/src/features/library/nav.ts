@@ -1,7 +1,7 @@
 import { allLines, type Library } from '@sevenchess/content';
 import { create } from 'zustand';
 
-export type LineMode = 'view' | 'train';
+export type LineMode = 'view' | 'train' | 'mg';
 
 /** Where the library is: shared so the path screen can open a line's training directly. */
 export interface LibraryNav {

@@ -38,9 +38,9 @@ function linesOf(task: TaskSpec, stats: Record<string, { best: number }> | undef
   return open.length ? open : ids;
 }
 
-/** Opens a line's training in the library tab. */
-function trainLine(lib: Library, lineId: string) {
-  if (useLibraryNav.getState().reveal(lib, lineId, 'train')) location.hash = 'library';
+/** Opens a line's training (or its middlegame) in the library tab. */
+function trainLine(lib: Library, lineId: string, mode: 'train' | 'mg' = 'train') {
+  if (useLibraryNav.getState().reveal(lib, lineId, mode)) location.hash = 'library';
 }
 
 /** What to do for a node, in words a child understands. */
@@ -53,6 +53,10 @@ function howTo(task: TaskSpec, lib: Library | null): string {
       return t('path.howto.line', { name: name(p.lineId) });
     case 'lines':
       return t('path.howto.lines', { names: (p.lineIds as string[]).map(name).join(', ') });
+    case 'middlegame': {
+      const l = lib && allLines(lib).find((r) => r.line.id === p.lineId)?.line;
+      return t('path.howto.middlegame', { name: name(p.lineId), goal: l?.mg?.goal ?? '' });
+    }
     case 'coords':
       return t('path.howto.coords', {
         what: t(p.mode === 'time' ? 'path.howto.coordsTime' : 'path.howto.coordsCalm', {
@@ -129,6 +133,16 @@ export function PathScreen() {
                           onClick={() => solvePuzzles(n.node.task)}
                         >
                           🧩 {t('path.puzzles')}
+                        </button>
+                      )}
+                      {lib && n.node.task.type === 'middlegame' && (
+                        <button
+                          type="button"
+                          className="primary node-go"
+                          onClick={() => trainLine(lib, n.node.task.params.lineId as string, 'mg')}
+                        >
+                          ♟{' '}
+                          {t('path.middlegame', { name: lineName(lib, n.node.task.params.lineId as string) })}
                         </button>
                       )}
                       {n.node.task.type === 'coords' && (

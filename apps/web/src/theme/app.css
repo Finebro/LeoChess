@@ -802,3 +802,25 @@ input {
   background-repeat: no-repeat;
   background-position: center;
 }
+
+/* Middlegame: explanations of the played moves, the latest first */
+.mg-log {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.4rem;
+}
+.mg-log li {
+  padding: 0.5rem 0.7rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  line-height: 1.35;
+}
+.mg-log li.opp {
+  opacity: 0.85;
+}
+.status-line .note {
+  display: block;
+  font-weight: 400;
+}

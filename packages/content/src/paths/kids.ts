@@ -7,7 +7,7 @@ import type { PathDefinition } from '@sevenchess/core';
  */
 export const KIDS_PATH: PathDefinition = {
   id: 'kids',
-  version: 1,
+  version: 2,
   islands: [
     {
       id: 'board',
@@ -54,6 +54,12 @@ export const KIDS_PATH: PathDefinition = {
           id: 'ita-clean',
           title: 'path.kids.itaClean',
           task: { type: 'lines', params: { lineIds: ['ita-piano', 'ita-pianissimo'], maxMistakes: 0 } },
+          reward: { crystals: 20, xp: 25 },
+        },
+        {
+          id: 'ita-mg',
+          title: 'path.kids.itaMg',
+          task: { type: 'middlegame', params: { lineId: 'ita-piano', maxMistakes: 2 } },
           reward: { crystals: 20, xp: 25 },
         },
         {
