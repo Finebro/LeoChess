@@ -138,5 +138,7 @@ describe('kids path', () => {
     expect(() => validatePath(broken, forAudience(lib, 'kids'))).toThrow(/mini-englund/);
     node.task = { type: 'coords', params: { mode: 'fast', minScore: 1 } };
     expect(() => validatePath(broken, lib, (s) => tasks.check(s))).toThrow(/mode/);
+    node.task = { type: 'middlegame', params: { lineId: 'mini-legal', maxMistakes: 1 } };
+    expect(() => validatePath(broken, lib)).toThrow(/no middlegame/);
   });
 });

@@ -9,6 +9,7 @@ import { ContentError } from '../validate';
  */
 export function validatePath(path: PathDefinition, lib: Library, checkTask?: (spec: TaskSpec) => void): void {
   const ids = new Set(lib.flatMap((s) => s.lines.map((l) => l.id)));
+  const withMg = new Set(lib.flatMap((s) => s.lines.filter((l) => l.mg).map((l) => l.id)));
   const seen = new Set<string>();
   for (const node of pathNodes(path)) {
     const where = `${path.id}.${node.id}`;
@@ -25,6 +26,8 @@ export function validatePath(path: PathDefinition, lib: Library, checkTask?: (sp
     );
     for (const id of refs)
       if (!ids.has(id)) throw new ContentError(where, `line «${id}» is not in the library`);
+    if (node.task.type === 'middlegame' && !withMg.has(p.lineId as string))
+      throw new ContentError(where, `line «${String(p.lineId)}» has no middlegame`);
     if (node.reward.crystals < 0 || node.reward.xp < 0) throw new ContentError(where, 'negative reward');
   }
 }

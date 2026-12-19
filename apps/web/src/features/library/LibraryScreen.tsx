@@ -6,6 +6,8 @@ import { activeProfile, audienceOf, useProfiles } from '../../app/profiles';
 import { useContent, useProgress } from '../../app/services';
 import { Board } from '../../components/Board';
 import { t } from '../../i18n';
+import { MiddlegameTrainer } from '../middlegame/MiddlegameTrainer';
+import { hasMiddlegame } from '../middlegame/session';
 import { LineTrainer } from '../train/LineTrainer';
 import { trainable } from '../train/session';
 import { useLibraryNav } from './nav';
@@ -38,8 +40,25 @@ export function LibraryScreen() {
         />
       );
     }
+    if (mode === 'mg' && line.mg && hasMiddlegame(line))
+      return (
+        <MiddlegameTrainer
+          key={`${line.id}#mg`}
+          section={section}
+          line={{ ...line, mg: line.mg }}
+          back={back}
+          onView={() => setMode('view')}
+        />
+      );
     return (
-      <LineViewer key={line.id} section={section} line={line} back={back} train={() => setMode('train')} />
+      <LineViewer
+        key={line.id}
+        section={section}
+        line={line}
+        back={back}
+        train={() => setMode('train')}
+        middlegame={() => setMode('mg')}
+      />
     );
   }
   if (section)
@@ -107,11 +126,13 @@ function LineViewer({
   line,
   back,
   train,
+  middlegame,
 }: {
   section: Section;
   line: Line;
   back: () => void;
   train: () => void;
+  middlegame: () => void;
 }) {
   const fens = useMemo(() => replayUcis(line.fen0 ?? START_FEN, line.uci), [line]);
   const [ply, setPly] = useState(0);
@@ -163,6 +184,11 @@ function LineViewer({
         {trainable(line) && (
           <button type="button" className="primary wide" onClick={train}>
             🎯 {t('library.train')}
+          </button>
+        )}
+        {hasMiddlegame(line) && (
+          <button type="button" className="wide" onClick={middlegame}>
+            ♟ {t('library.mg')}: {line.mg?.goal}
           </button>
         )}
         <div className="card comment" aria-live="polite">
