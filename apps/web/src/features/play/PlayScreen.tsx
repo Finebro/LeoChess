@@ -6,6 +6,7 @@ import { activeProfile, useProfiles } from '../../app/profiles';
 import { analyzer } from '../../app/services';
 import { Board } from '../../components/Board';
 import { checkSquare } from '../../components/check';
+import { Icon } from '../../components/Icon';
 import { t } from '../../i18n';
 import { playScene } from '../chat/scenes';
 import { useChatScene } from '../chat/store';
@@ -99,7 +100,8 @@ export function PlayScreen() {
           ) : s.paused ? (
             <>
               <button type="button" className="primary" onClick={s.resume}>
-                ▶ {t('play.resume')}
+                <Icon name="play" />
+                {t('play.resume')}
               </button>
               <button type="button" onClick={s.start}>
                 {t('play.new')}
@@ -117,13 +119,14 @@ export function PlayScreen() {
                 {t('play.resign')}
               </button>
               <button type="button" className="ghost" onClick={s.pause}>
-                ⏸ {t('play.pause')}
+                <Icon name="pause" />
+                {t('play.pause')}
               </button>
             </>
           )}
           {(g.result || s.paused) && (
             <button type="button" className="ghost" onClick={s.leave} aria-label={t('play.leave')}>
-              ✕
+              <Icon name="x" />
             </button>
           )}
         </div>

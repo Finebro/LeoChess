@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { activeProfile, useProfiles } from '../../app/profiles';
 import { useProgress } from '../../app/services';
 import { sound } from '../../app/sound';
+import { Icon } from '../../components/Icon';
 import { t } from '../../i18n';
 import { Avatar } from './Avatar';
 
@@ -40,6 +41,7 @@ export function ShopScreen({ back }: { back: () => void }) {
     <section className="shop">
       <div className="row">
         <button type="button" className="ghost" onClick={back}>
+          <Icon name="chev-l" />
           {t('shop.back')}
         </button>
         <h1>{t('shop.title')}</h1>
@@ -50,7 +52,8 @@ export function ShopScreen({ back }: { back: () => void }) {
           <b>{me.name}</b>
           {worn.title && <div className="shop-title">{worn.title.art}</div>}
           <div>
-            💎 <b data-testid="shop-crystals">{wallet.crystals}</b> · {t('shop.earn')}
+            <Icon name="gem" className="in gold" /> <b data-testid="shop-crystals">{wallet.crystals}</b> ·{' '}
+            {t('shop.earn')}
           </div>
         </div>
       </div>

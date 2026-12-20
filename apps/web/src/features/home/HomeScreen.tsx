@@ -1,3 +1,4 @@
+import { Icon, type IconName } from '../../components/Icon';
 import { t } from '../../i18n';
 import { CoordsScreen } from '../coords/CoordsScreen';
 import { useCoords } from '../coords/game';
@@ -7,7 +8,8 @@ import { PlayScreen } from '../play/PlayScreen';
 import { PuzzlesScreen } from '../puzzles/PuzzlesScreen';
 import { ACTIVITIES, type Activity, useHome } from './activity';
 
-const ICON: Record<Activity, string> = { play: '♞', puzzles: '🧩', coords: '🎯' };
+/** The same signs as the old header buttons: «Задачі» a bolt, «Поля» a board. */
+const ICON: Record<Activity, IconName> = { play: 'knight', puzzles: 'bolt', coords: 'grid' };
 
 /** What Leo says beside the board: the one next thing to do, in a child's words. */
 function useAdvice(a: Activity): string {
@@ -28,7 +30,9 @@ export function HomeScreen() {
   return (
     <section className={`home act-${activity}`}>
       <aside className="home-side">
-        <Coach say={say} />
+        <p className="side-title" aria-hidden="true">
+          {t('home.choose')}
+        </p>
         <fieldset className="acts">
           <legend className="sr">{t('home.choose')}</legend>
           {ACTIVITIES.map((a) => (
@@ -39,8 +43,8 @@ export function HomeScreen() {
               aria-pressed={activity === a}
               onClick={() => open(a)}
             >
-              <span className="act-ic" aria-hidden="true">
-                {ICON[a]}
+              <span className="act-ic">
+                <Icon name={ICON[a]} />
               </span>
               <span className="act-tx">
                 <b>{t(`home.${a}`)}</b>
@@ -49,6 +53,7 @@ export function HomeScreen() {
             </button>
           ))}
         </fieldset>
+        <Coach say={say} size={80} />
       </aside>
       <div className="home-stage">
         {activity === 'play' && <PlayScreen />}

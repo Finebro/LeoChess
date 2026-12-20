@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Icon, type IconName } from '../components/Icon';
 import { ChatPanel } from '../features/chat/ChatPanel';
 import { detectClaude } from '../features/chat/store';
 import { useCoords } from '../features/coords/game';
@@ -18,11 +19,11 @@ import { sound } from './sound';
 
 type Tab = 'play' | 'path' | 'library' | 'profile' | 'shop';
 /** Four sections, always one tap away: on a phone at the bottom, on a wide screen at the top. */
-const TABS: { id: Tab; icon: string; label: Parameters<typeof t>[0] }[] = [
-  { id: 'play', icon: '♞', label: 'nav.play' },
-  { id: 'path', icon: '🗺️', label: 'nav.path' },
-  { id: 'library', icon: '📚', label: 'nav.library' },
-  { id: 'profile', icon: '🐆', label: 'nav.profile' },
+const TABS: { id: Tab; icon: IconName; label: Parameters<typeof t>[0] }[] = [
+  { id: 'play', icon: 'play', label: 'nav.play' },
+  { id: 'path', icon: 'map', label: 'nav.path' },
+  { id: 'library', icon: 'book', label: 'nav.library' },
+  { id: 'profile', icon: 'user', label: 'nav.profile' },
 ];
 
 const tabFromHash = (): Tab | null => {
@@ -36,7 +37,6 @@ const tabFromHash = (): Tab | null => {
 export function App() {
   const profile = useProfiles(activeProfile);
   const theme = useProfiles((s) => s.theme);
-  const skin = useProfiles((s) => s.skin);
   const snap = useProgress((s) => s.snap);
   const contentError = useContent((s) => s.error);
   const inGame = usePlay((s) => !!s.game);
@@ -81,8 +81,7 @@ export function App() {
     if (theme === 'auto') delete root.dataset.theme;
     else root.dataset.theme = theme;
     root.dataset.profile = profile.kind;
-    root.dataset.skin = skin;
-  }, [theme, profile.kind, skin]);
+  }, [theme, profile.kind]);
 
   const go = (id: Tab) => {
     setTab(id);
@@ -92,8 +91,11 @@ export function App() {
   return (
     <div className={`app tab-${tab}${inGame && tab === 'play' ? ' in-game' : ''}${focus ? ' focus' : ''}`}>
       <header className="top">
-        <span className="brand">
-          Seven<b>Chess</b>
+        <span className="brand-t">
+          <b>
+            Seven<span>Chess</span>
+          </b>
+          <small>{t('app.tagline')}</small>
         </span>
         <nav className="tabs" aria-label={t('nav.sections')}>
           {TABS.map((x) => (
@@ -104,8 +106,8 @@ export function App() {
               aria-current={tab === x.id ? 'page' : undefined}
               onClick={() => go(x.id)}
             >
-              <span aria-hidden="true">{x.icon}</span>
-              {t(x.label)}
+              <Icon name={x.icon} />
+              <span>{t(x.label)}</span>
             </button>
           ))}
         </nav>
@@ -117,7 +119,8 @@ export function App() {
             aria-label={`${t('wallet.crystals')}: ${snap.wallet.crystals}. ${t('shop.title')}`}
             onClick={() => go('shop')}
           >
-            💎 <b data-testid="crystals">{snap.wallet.crystals}</b>
+            <Icon name="gem" />
+            <b data-testid="crystals">{snap.wallet.crystals}</b>
           </button>
         )}
         <button type="button" className="me" onClick={() => go('profile')}>

@@ -2,6 +2,7 @@ import { BackupError, makeBackup, readBackup } from '@sevenchess/progress';
 import { useRef, useState } from 'react';
 import type { Profile } from '../../app/profiles';
 import { useProgress } from '../../app/services';
+import { Icon } from '../../components/Icon';
 import { t } from '../../i18n';
 
 /** Local date as YYYY-MM-DD (not toISOString: that is UTC). */
@@ -53,9 +54,11 @@ export function ProgressFile({ me }: { me: Profile }) {
       <p>{t('backup.about')}</p>
       <div className="row">
         <button type="button" onClick={save}>
+          <Icon name="send" className="down" />
           {t('backup.save')}
         </button>
         <button type="button" onClick={() => input.current?.click()}>
+          <Icon name="book" />
           {t('backup.open')}
         </button>
         <input

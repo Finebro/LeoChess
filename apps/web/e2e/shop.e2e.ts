@@ -86,8 +86,8 @@ test('the shop: wear a free animal, buy a frame with crystals, it stays after a 
 test('the profile shows the look and opens the shop', async ({ page }) => {
   await page.goto('./#profile');
   await expect(page.getByText('Мій вигляд')).toBeVisible();
-  await page.getByRole('button', { name: '🛍️ Магазин' }).click();
+  await page.getByRole('button', { name: 'Магазин', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Магазин' })).toBeVisible();
-  await page.getByRole('button', { name: '← Назад' }).click();
+  await page.getByRole('button', { name: 'Назад', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Профіль' })).toBeVisible();
 });

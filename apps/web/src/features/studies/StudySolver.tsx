@@ -7,6 +7,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { analyzer, useProgress } from '../../app/services';
 import { sound } from '../../app/sound';
 import { Board } from '../../components/Board';
+import { Icon } from '../../components/Icon';
 import type { PromoPiece } from '../../components/Promotion';
 import { t } from '../../i18n';
 import { lineScene } from '../chat/scenes';
@@ -252,10 +253,12 @@ export function StudySolver({ section, line, onView, back }: Props) {
         />
         <div className="row nav">
           <button type="button" onClick={askHint} disabled={!myTurn || s.hintLevel === 3}>
-            💡 {t('train.hint')}
+            <Icon name="bulb" />
+            {t('train.hint')}
           </button>
           <button type="button" onClick={restart}>
-            ↺ {t('train.restart')}
+            <Icon name="restart" />
+            {t('train.restart')}
           </button>
         </div>
         <p className={`status-line${bad ? ' bad' : ''}`} role="status">
@@ -264,7 +267,8 @@ export function StudySolver({ section, line, onView, back }: Props) {
       </div>
       <div className="side-col">
         <button type="button" className="ghost back" onClick={back}>
-          ← {section.name}
+          <Icon name="chev-l" />
+          {section.name}
         </button>
         <h1>{t('st.title', { num: st.num, author: st.author, year: st.year ? `, ${st.year}` : '' })}</h1>
         <div className="row train-meta">

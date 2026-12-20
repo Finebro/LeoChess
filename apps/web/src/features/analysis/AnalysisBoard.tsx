@@ -8,6 +8,7 @@ import { activeProfile, useProfiles } from '../../app/profiles';
 import { analyzer } from '../../app/services';
 import { Board } from '../../components/Board';
 import { checkSquare } from '../../components/check';
+import { Icon } from '../../components/Icon';
 import type { PromoPiece } from '../../components/Promotion';
 import { t } from '../../i18n';
 import { analysisScene } from '../chat/scenes';
@@ -321,7 +322,7 @@ export function AnalysisBoard({ section, line, startPly, back }: Props) {
             disabled={node.parent === null}
             aria-label={t('library.start')}
           >
-            ⏮
+            <Icon name="first" />
           </button>
           <button
             type="button"
@@ -329,7 +330,7 @@ export function AnalysisBoard({ section, line, startPly, back }: Props) {
             disabled={node.parent === null}
             aria-label={t('library.prev')}
           >
-            ◀
+            <Icon name="prev" />
           </button>
           <button
             type="button"
@@ -338,7 +339,7 @@ export function AnalysisBoard({ section, line, startPly, back }: Props) {
             disabled={!liveChildren(tree, node).length}
             aria-label={t('library.next')}
           >
-            ▶
+            <Icon name="next" />
           </button>
           <button
             type="button"
@@ -346,7 +347,7 @@ export function AnalysisBoard({ section, line, startPly, back }: Props) {
             disabled={!liveChildren(tree, node).length}
             aria-label={t('an.end')}
           >
-            ⏭
+            <Icon name="last" />
           </button>
         </div>
         <p className="status-line" role="status" data-testid="an-status">
@@ -355,7 +356,8 @@ export function AnalysisBoard({ section, line, startPly, back }: Props) {
       </div>
       <div className="side-col">
         <button type="button" className="ghost back" onClick={back}>
-          ← {line.name}
+          <Icon name="chev-l" />
+          {line.name}
         </button>
         <h1>{t('an.title')}</h1>
         <p className="muted">{t('an.howto')}</p>
@@ -369,7 +371,8 @@ export function AnalysisBoard({ section, line, startPly, back }: Props) {
           {about}
           {whyShown && (
             <p className={`why ${whyShown.tone}`} data-testid="an-why">
-              💡 {whyShown.text}
+              <Icon name="bulb" />
+              {whyShown.text}
             </p>
           )}
           {!node.main && node.parent !== null && engineOn && !why && (
@@ -390,7 +393,8 @@ export function AnalysisBoard({ section, line, startPly, back }: Props) {
                 </span>
               ) : (
                 <button type="button" className="ghost" onClick={() => setShowBest(true)}>
-                  💡 {t('an.showBest')}
+                  <Icon name="bulb" />
+                  {t('an.showBest')}
                 </button>
               )}
             </>
@@ -401,12 +405,14 @@ export function AnalysisBoard({ section, line, startPly, back }: Props) {
         <div className="row">
           {deletable(node) && (
             <button type="button" onClick={del}>
-              🗑 {t('an.delete')}
+              <Icon name="trash" />
+              {t('an.delete')}
             </button>
           )}
           {!node.main && (
             <button type="button" onClick={() => go(mainAncestor(tree, node.id).id)}>
-              ↩ {t('an.toLine')}
+              <Icon name="back" />
+              {t('an.toLine')}
             </button>
           )}
           {userPaths(tree).length > 0 && (

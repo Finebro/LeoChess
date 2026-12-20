@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useProgress } from '../../app/services';
 import { Board } from '../../components/Board';
 import { checkSquare } from '../../components/check';
+import { Icon } from '../../components/Icon';
 import { t } from '../../i18n';
 import { puzzleScene } from '../chat/scenes';
 import { useChatScene } from '../chat/store';
@@ -74,7 +75,8 @@ function Prefs() {
         </div>
       </details>
       <button type="button" className={daily ? 'chip on' : 'chip'} onClick={() => void next(true)}>
-        ⭐ {t('puz.daily')}
+        <Icon name="star" />
+        {t('puz.daily')}
       </button>
       {st && st.attempted > 0 && (
         <p className="records small">
@@ -213,10 +215,12 @@ function Solve() {
         </p>
         <div className="row nav">
           <button type="button" onClick={st.askHint} disabled={!myTurn || s?.hintLevel === 2}>
-            💡 {t('puz.hint')}
+            <Icon name="bulb" />
+            {t('puz.hint')}
           </button>
           <button type="button" onClick={st.showSolution} disabled={!myTurn}>
-            👁 {t('puz.show')}
+            <Icon name="eye" />
+            {t('puz.show')}
           </button>
           <button
             type="button"
@@ -224,7 +228,8 @@ function Solve() {
             onClick={() => void st.next(false)}
             disabled={phase === 'loading'}
           >
-            {t('puz.next')} →
+            {t('puz.next')}
+            <Icon name="chev-r" />
           </button>
         </div>
       </div>

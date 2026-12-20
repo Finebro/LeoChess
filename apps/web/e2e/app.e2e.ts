@@ -24,14 +24,14 @@ test('kid profile opens on the path, fits narrow screens', async ({ page }) => {
   }
 });
 
-test('the path is a map: Leo stands at the stone to do now; a tap on another stone tells what it asks', async ({
+test('the path: island cards, Leo at the step to do now; a tap on another step tells what it asks', async ({
   page,
 }) => {
   const here = page.locator('.node.current');
   await expect(here.getByTestId('leopard')).toBeVisible();
   await expect(here.getByRole('button', { name: /Грати «Знайди поле»/ })).toBeVisible();
-  await expect(page.locator('.isl-art')).toHaveCount(8);
-  // A stone further on: what it is, and that it opens after the previous one.
+  await expect(page.locator('.island')).toHaveCount(8);
+  // A step further on: what it is, and that it opens after the previous one.
   const next = page.getByRole('button', { name: 'Швидкі поля — ще закрито' });
   await next.click();
   await expect(next).toHaveAttribute('aria-expanded', 'true');

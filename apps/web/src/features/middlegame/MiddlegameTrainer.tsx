@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useProgress } from '../../app/services';
 import { sound } from '../../app/sound';
 import { Board } from '../../components/Board';
+import { Icon } from '../../components/Icon';
 import { t } from '../../i18n';
 import { mgScene } from '../chat/scenes';
 import { useChatScene } from '../chat/store';
@@ -155,10 +156,12 @@ export function MiddlegameTrainer({ section, line, onView, back }: Props) {
         />
         <div className="row nav">
           <button type="button" onClick={askHint} disabled={!myTurn || s.hintLevel === 2}>
-            💡 {t('train.hint')}
+            <Icon name="bulb" />
+            {t('train.hint')}
           </button>
           <button type="button" onClick={restart}>
-            ↺ {t('train.restart')}
+            <Icon name="restart" />
+            {t('train.restart')}
           </button>
         </div>
         {!s.done && (
@@ -170,7 +173,8 @@ export function MiddlegameTrainer({ section, line, onView, back }: Props) {
       </div>
       <div className="side-col">
         <button type="button" className="ghost back" onClick={back}>
-          ← {section.name}
+          <Icon name="chev-l" />
+          {section.name}
         </button>
         <h1>{line.name}</h1>
         <div className="row train-meta">
@@ -189,7 +193,7 @@ export function MiddlegameTrainer({ section, line, onView, back }: Props) {
         {s.done && (
           <div className={`card summary${s.mistakes ? '' : ' clean'}`} data-testid="mg-done">
             <p className="big">
-              {s.mistakes ? '👍' : '🎉'} {status}
+              <Icon name={s.mistakes ? 'check' : 'trophy'} className="in" /> {status}
             </p>
             {gain !== null && gain > 0 && <p className="gain">{t('train.gain', { n: gain })}</p>}
             <div className="row">

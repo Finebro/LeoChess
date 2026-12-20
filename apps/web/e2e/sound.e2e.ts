@@ -22,7 +22,7 @@ test('moves sound with the wooden recordings; the profile switch turns sound off
     .locator('nav.tabs')
     .getByRole('button', { name: /Профіль/ })
     .click();
-  const box = page.getByLabel('🔊 Звук ходів');
+  const box = page.getByLabel('Звук ходів');
   await expect(box).toBeChecked();
   await box.uncheck();
   await page
@@ -39,5 +39,5 @@ test('moves sound with the wooden recordings; the profile switch turns sound off
     .locator('nav.tabs')
     .getByRole('button', { name: /Профіль/ })
     .click();
-  await expect(page.getByLabel('🔊 Звук ходів')).not.toBeChecked();
+  await expect(page.getByLabel('Звук ходів')).not.toBeChecked();
 });
