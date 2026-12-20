@@ -5,7 +5,7 @@ test.use({ serviceWorkers: 'allow' });
 
 test('the app is installable and works offline after the first visit', async ({ page, context }) => {
   await page.goto('./#path');
-  await expect(page.getByRole('heading', { name: 'Мій шлях' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Моя стежка' })).toBeVisible();
 
   const manifest = await page.evaluate(async () => {
     const href = document.querySelector('link[rel="manifest"]')?.getAttribute('href');
@@ -24,15 +24,15 @@ test('the app is installable and works offline after the first visit', async ({ 
 
   await context.setOffline(true);
   await page.reload();
-  await expect(page.getByRole('heading', { name: 'Мій шлях' })).toBeVisible();
-  await page.getByRole('button', { name: /Дебюти/ }).click();
+  await expect(page.getByRole('heading', { name: 'Моя стежка' })).toBeVisible();
+  await page.getByRole('button', { name: 'Граю' }).click();
   await page.getByRole('button', { name: /Атакуючі мініатюри/ }).click();
   await page.getByRole('button', { name: /Дитячий мат/ }).click();
   await page.getByRole('button', { name: 'Далі' }).click();
   await expect(page.locator('.pc[data-sq="e4"]')).toHaveClass(/wp/);
 
   // Stockfish (a worker with its wasm) also starts from the cache: a game against the computer.
-  await page.locator('nav.tabs').getByRole('button', { name: /Грати/ }).click();
+  await page.getByRole('button', { name: /^Партія з комп/ }).click();
   await page.getByRole('button', { name: 'білими' }).click();
   await page.getByRole('button', { name: 'Почати партію' }).click();
   const board = page.locator('.board-host');

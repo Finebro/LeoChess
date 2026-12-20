@@ -14,9 +14,9 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('kid profile opens on the path, fits narrow screens', async ({ page }) => {
-  await expect(page.getByRole('heading', { name: 'Мій шлях' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Моя стежка' })).toBeVisible();
   await expect(page.getByText('Острів дошки')).toBeVisible();
-  await expect(page.getByTestId('crystals')).toHaveText('0');
+  await expect(page.getByTestId('stars')).toHaveText('0');
   await expect(page.locator('.node.current')).toHaveCount(1);
   for (const width of [320, 390]) {
     await page.setViewportSize({ width, height: 800 });
@@ -24,11 +24,11 @@ test('kid profile opens on the path, fits narrow screens', async ({ page }) => {
   }
 });
 
-test('the path: island cards, Leo at the step to do now; a tap on another step tells what it asks', async ({
+test('the path: island cards, the step to do now marked; a tap on another step tells what it asks', async ({
   page,
 }) => {
   const here = page.locator('.node.current');
-  await expect(here.getByTestId('leopard')).toBeVisible();
+  await expect(here.locator('.st-state.here')).toHaveText('зараз');
   await expect(here.getByRole('button', { name: /Грати «Знайди поле»/ })).toBeVisible();
   await expect(page.locator('.island')).toHaveCount(8);
   // A step further on: what it is, and that it opens after the previous one.
@@ -44,7 +44,7 @@ test('the path: island cards, Leo at the step to do now; a tap on another step t
 });
 
 test('kids library shows 1.e4 only, and a line can be stepped through', async ({ page }) => {
-  await page.getByRole('button', { name: /Дебюти/ }).click();
+  await page.getByRole('button', { name: 'Граю' }).click();
   await expect(page.getByText('Лише 1.e4')).toBeVisible();
   await expect(page.getByRole('button', { name: /Етюди/ })).toHaveCount(0);
   await page.getByRole('button', { name: /Атакуючі мініатюри/ }).click();
@@ -57,7 +57,8 @@ test('kids library shows 1.e4 only, and a line can be stepped through', async ({
 });
 
 test('a game against the computer: theory label, bot answers with Stockfish 19', async ({ page }) => {
-  await page.locator('nav.tabs').getByRole('button', { name: /Грати/ }).click();
+  await page.locator('nav.tabs').getByRole('button', { name: 'Граю' }).click();
+  await page.getByRole('button', { name: /^Партія з комп/ }).click();
   await page.getByRole('button', { name: /Пішак/ }).click();
   await page.getByRole('button', { name: 'білими' }).click();
   await page.getByRole('button', { name: 'Почати партію' }).click();
@@ -83,7 +84,8 @@ test('a game against the computer: theory label, bot answers with Stockfish 19',
 });
 
 test('resigning records the game in the profile', async ({ page }) => {
-  await page.locator('nav.tabs').getByRole('button', { name: /Грати/ }).click();
+  await page.locator('nav.tabs').getByRole('button', { name: 'Граю' }).click();
+  await page.getByRole('button', { name: /^Партія з комп/ }).click();
   await page.getByRole('button', { name: 'Почати партію' }).click();
   await page.getByRole('button', { name: 'Здатися' }).click();
   await expect(page.getByText('Поразка')).toBeVisible();
@@ -110,7 +112,8 @@ test('progress from the old version comes over once', async ({ page }) => {
 
 test('dragging a piece makes the move', async ({ page, isMobile }) => {
   test.skip(isMobile, 'mouse drag on desktop; touch is covered by the board unit tests');
-  await page.locator('nav.tabs').getByRole('button', { name: /Грати/ }).click();
+  await page.locator('nav.tabs').getByRole('button', { name: 'Граю' }).click();
+  await page.getByRole('button', { name: /^Партія з комп/ }).click();
   await page.getByRole('button', { name: 'білими' }).click();
   await page.getByRole('button', { name: 'Почати партію' }).click();
   const from = await page.locator('.sq[data-sq="g1"]').boundingBox();

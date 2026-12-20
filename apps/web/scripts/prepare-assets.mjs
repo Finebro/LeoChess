@@ -3,6 +3,7 @@
 //   public/content/ — the compiled library (python3 scripts/build_data.py)
 //   public/sounds/  — recordings of wooden pieces for move sounds (assets/sounds, CC0)
 //   public/icons/   — PNG app icons for the home screen (assets/*.png)
+//   public/kids/    — photos of the leopard and the wolf: themes, the coach, the card collection (assets/kids)
 //   src/generated/  — classic piece pictures (python3 scripts/build.py makes build/pieces.css)
 import { copyFileSync, existsSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -39,4 +40,6 @@ for (const f of ['move-1', 'move-2', 'move-3', 'capture-1', 'capture-2'])
   copy(join(root, 'assets', 'sounds', `${f}.wav`), join(app, 'public', 'sounds', `${f}.wav`));
 for (const f of ['apple-touch-icon.png', 'icon-32.png'])
   copy(join(root, 'assets', f), join(app, 'public', 'icons', f));
+for (const f of ['leo-hero', 'wolf-hero', 'cub-av', 'wolf-face-av', 'cub-card', 'wolf-face-card'])
+  copy(join(root, 'assets', 'kids', `${f}.webp`), join(app, 'public', 'kids', `${f}.webp`));
 process.stdout.write('assets ready\n');

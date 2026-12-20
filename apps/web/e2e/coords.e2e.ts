@@ -53,7 +53,7 @@ test('the path opens «Знайди поле»: 20 calm squares finish the first
   await expect(page.getByText('Найшвидше з боку білих')).toBeVisible();
   // Back on the path: the first node is done and paid.
   await page.goto('./#path');
-  await expect(page.getByTestId('crystals')).toHaveText('10');
+  await expect(page.getByTestId('stars')).toHaveText('10');
   await expect(page.locator('.node.done', { hasText: 'Знайди 15 полів' })).toBeVisible();
 });
 

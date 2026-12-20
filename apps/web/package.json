@@ -17,6 +17,8 @@
     "@capacitor/android": "8.7.1",
     "@capacitor/core": "8.7.1",
     "@capacitor/ios": "8.7.1",
+    "@fontsource-variable/nunito": "5.3.1",
+    "@fontsource-variable/rubik": "5.3.1",
     "@sevenchess/board": "workspace:*",
     "@sevenchess/content": "workspace:*",
     "@sevenchess/core": "workspace:*",

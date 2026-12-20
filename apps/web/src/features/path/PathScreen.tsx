@@ -9,7 +9,6 @@ import { t } from '../../i18n';
 import { useCoords } from '../coords/game';
 import { useHome } from '../home/activity';
 import { useLibraryNav } from '../library/nav';
-import { Leopard } from '../mascot/Leopard';
 import { usePlay } from '../play/game';
 import { usePuzzles } from '../puzzles/store';
 import './path.css';
@@ -43,9 +42,11 @@ function linesOf(task: TaskSpec, stats: Record<string, { best: number }> | undef
   return open.length ? open : ids;
 }
 
-/** Opens a line's training (or its middlegame) in the library tab. */
+/** Opens a line's training (or its middlegame) on «Граю». */
 function trainLine(lib: Library, lineId: string, mode: 'train' | 'mg' = 'train') {
-  if (useLibraryNav.getState().reveal(lib, lineId, mode)) location.hash = 'library';
+  if (!useLibraryNav.getState().reveal(lib, lineId, mode)) return;
+  useHome.getState().open('lines');
+  location.hash = 'play';
 }
 
 /** What to do for a node, in words a child understands. */
@@ -153,7 +154,7 @@ function NodeCard({ n, lib }: { n: MapNode; lib: Library | null }) {
         </div>
       )}
       <span className="reward">
-        <Icon name="gem" className="in" /> {n.node.reward.crystals}
+        <Icon name="star" className="in" /> {n.node.reward.crystals}
       </span>
     </div>
   );
@@ -259,13 +260,9 @@ export function PathScreen() {
                         <Icon name={n.state === 'done' ? 'check' : iconOf(n)} />
                       </span>
                       <span className="st-name">{t(n.node.title)}</span>
-                      {isHere ? (
-                        <span className="stone-leo">
-                          <Leopard mini size={46} />
-                        </span>
-                      ) : (
-                        <span className="st-state">{t(`path.state.${n.state}`)}</span>
-                      )}
+                      <span className={isHere ? 'st-state here' : 'st-state'}>
+                        {t(`path.state.${n.state}`)}
+                      </span>
                     </button>
                     {open && <NodeCard n={n} lib={lib} />}
                   </li>

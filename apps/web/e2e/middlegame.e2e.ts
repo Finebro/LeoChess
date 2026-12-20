@@ -120,7 +120,7 @@ test('middlegame from the library: a mistake, a hint, the plan explained move by
     .getByRole('button', { name: new RegExp(esc(line.name)) })
     .first()
     .click();
-  await page.getByRole('button', { name: /Мітельшпіль:/ }).click();
+  await page.getByRole('tab', { name: 'Задачки' }).click();
   await expect(page.getByText(mg.goal).first()).toBeVisible();
 
   const first = mg.kind.indexOf('t');
@@ -144,7 +144,7 @@ test('the path opens the middlegame node and gives crystals for it', async ({ pa
   await page.goto('./#path');
   await seedUpToMiddlegame(page);
   await page.reload();
-  await expect(page.getByTestId('crystals')).toHaveText('85');
+  await expect(page.getByTestId('stars')).toHaveText('85');
   await expect(page.locator('.node.current')).toContainText('План у мітельшпілі');
   await page
     .locator('.node.current')
@@ -152,5 +152,5 @@ test('the path opens the middlegame node and gives crystals for it', async ({ pa
     .click();
   await solvePlan(page);
   await expect(page.getByTestId('mg-done')).toContainText('без помилок');
-  await expect(page.getByTestId('crystals')).toHaveText('105');
+  await expect(page.getByTestId('stars')).toHaveText('105');
 });

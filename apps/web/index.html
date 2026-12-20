@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#2f6f4e" />
+    <meta name="theme-color" content="#0d1726" />
     <title>SevenChess</title>
     <link rel="icon" href="./icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
@@ -11,10 +11,11 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="SevenChess" />
     <script>
-      // Theme before the first frame (no flash of the light theme).
+      // The animal's colours before the first frame: the wolf (night blue) unless the leopard was chosen.
+      document.documentElement.dataset.animal = 'wolf';
       try {
-        const t = JSON.parse(localStorage.getItem('sevenchess.ui') || '{}').theme;
-        if (t) document.documentElement.dataset.theme = t;
+        const a = JSON.parse(localStorage.getItem('sevenchess.ui') || '{}').animal;
+        if (a === 'leo') document.documentElement.dataset.animal = 'leo';
       } catch {}
     </script>
   </head>
