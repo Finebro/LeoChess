@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './app/App';
+import { registerOffline } from './pwa/register';
 import './theme/tokens.css';
 import './theme/app.css';
 
@@ -11,3 +12,5 @@ if (root)
       <App />
     </StrictMode>,
   );
+
+registerOffline();

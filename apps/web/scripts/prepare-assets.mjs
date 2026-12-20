@@ -2,6 +2,7 @@
 //   public/engine/  — Stockfish 19 lite (wasm) and the asm.js fallback, run as workers
 //   public/content/ — the compiled library (python3 scripts/build_data.py)
 //   public/sounds/  — recordings of wooden pieces for move sounds (assets/sounds, CC0)
+//   public/icons/   — PNG app icons for the home screen (assets/*.png)
 //   src/generated/  — classic piece pictures (python3 scripts/build.py makes build/pieces.css)
 import { copyFileSync, existsSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -36,4 +37,6 @@ copy(
 );
 for (const f of ['move-1', 'move-2', 'move-3', 'capture-1', 'capture-2'])
   copy(join(root, 'assets', 'sounds', `${f}.wav`), join(app, 'public', 'sounds', `${f}.wav`));
+for (const f of ['apple-touch-icon.png', 'icon-32.png'])
+  copy(join(root, 'assets', f), join(app, 'public', 'icons', f));
 process.stdout.write('assets ready\n');

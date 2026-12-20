@@ -6,7 +6,8 @@ export default defineConfig({
   timeout: 60_000,
   fullyParallel: true,
   reporter: process.env.CI ? 'github' : 'list',
-  use: { baseURL: 'http://localhost:4173/', trace: 'off' },
+  // The offline cache (service worker) is blocked except in the test that checks it: page.route stays reliable.
+  use: { baseURL: 'http://localhost:4173/', trace: 'off', serviceWorkers: 'block' },
   projects: [
     { name: 'phone', use: { ...devices['Pixel 7'] } },
     { name: 'desktop', use: { viewport: { width: 1280, height: 860 } } },
