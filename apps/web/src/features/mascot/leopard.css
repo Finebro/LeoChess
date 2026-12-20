@@ -1,4 +1,5 @@
-/* Leo the leopard: idle life (breathing, blinking, ear, tail) and the «окей» gesture. Only transform and opacity move. */
+/* Leo the leopard: idle life (breathing, blinking, ear, tail) and his moves — «окей», hello, joy, sadness,
+   thinking. Only transform and opacity move. */
 .leo-btn {
   display: inline-block;
   flex: none;
@@ -41,8 +42,23 @@
 .leo-arm,
 .leo-grin,
 .leo-spark,
-.leo-wink {
+.leo-wink,
+.leo-index,
+.leo-brow-sad,
+.leo-frown,
+.leo-tear,
+.leo-thought,
+.leo-conf {
   opacity: 0;
+}
+.leo-ear-r {
+  transform-origin: 168px 64px;
+}
+.leo-all {
+  transform-origin: 130px 280px;
+}
+.leo-shadow {
+  transform-origin: 130px 284px;
 }
 .leo-arm {
   transform-origin: 160px 182px;
@@ -73,9 +89,6 @@
 .leo.ok .leo-spark path {
   animation: leo-spark 2.6s both;
 }
-.leo.ok .leo-spark path + path {
-  animation-delay: 0.12s;
-}
 .leo.ok .leo-head {
   animation: leo-tilt 2.6s ease-in-out both;
 }
@@ -84,6 +97,130 @@
 }
 .leo.ok .leo-wink {
   animation: leo-winkline 2.6s both;
+}
+/* Hello: the paw comes up open and waves. */
+.leo.hi .leo-paw-rest2 {
+  animation: leo-hide 2.2s both;
+}
+.leo.hi .leo-arm {
+  animation: leo-wave 2.2s ease-in-out both;
+}
+.leo.hi .leo-ring,
+.leo.win .leo-ring {
+  opacity: 0;
+}
+.leo.hi .leo-index,
+.leo.win .leo-index {
+  opacity: 1;
+}
+.leo.hi .leo-head {
+  animation: leo-tilt 2.2s ease-in-out both;
+}
+.leo.hi .leo-ear-r {
+  animation: leo-ear 2.2s 0.3s both;
+}
+
+/* Joy: a big jump with squash on landing, paw up, grin, stars and falling confetti. */
+.leo.win .leo-all {
+  animation: leo-jump 2.8s both;
+}
+.leo.win .leo-shadow {
+  animation: leo-shadow 2.8s both;
+}
+.leo.win .leo-paw-rest2,
+.leo.win .leo-smile {
+  animation: leo-hide 2.8s both;
+}
+.leo.win .leo-arm {
+  animation: leo-raise 2.8s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+.leo.win .leo-grin {
+  animation: leo-show 2.8s both;
+}
+.leo.win .leo-spark,
+.leo.win .leo-conf {
+  opacity: 1;
+}
+.leo.win .leo-spark path {
+  animation: leo-spark 2.8s both;
+}
+.leo.ok .leo-spark path + path {
+  animation-delay: 0.12s;
+}
+.leo.win .leo-spark path + path {
+  animation-delay: 0.2s;
+}
+.leo-conf rect {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+}
+.leo.win .leo-conf rect {
+  animation: leo-conf 1.6s 0.35s ease-in both;
+}
+.leo.win .leo-conf rect:nth-child(2n) {
+  animation-delay: 0.55s;
+}
+.leo.win .leo-conf rect:nth-child(3n) {
+  animation-delay: 0.8s;
+}
+.leo.win .leo-conf rect:nth-child(5) {
+  animation-delay: 1.1s;
+}
+
+/* Sadness after a mistake: ears and head droop, eyes look down, eyebrows go up in the middle, a tear. */
+.leo.sad .leo-head {
+  animation: leo-droop 2.4s ease-in-out both;
+}
+.leo.sad .leo-ear-l {
+  animation: leo-ear-down-l 2.4s ease-in-out both;
+}
+.leo.sad .leo-ear-r {
+  animation: leo-ear-down-r 2.4s ease-in-out both;
+}
+.leo.sad .leo-look {
+  animation: leo-look-down 2.4s ease-in-out both;
+}
+.leo.sad .leo-brow,
+.leo.sad .leo-smile {
+  animation: leo-hide 2.4s both;
+}
+.leo.sad .leo-brow-sad,
+.leo.sad .leo-frown {
+  animation: leo-show 2.4s both;
+}
+.leo.sad .leo-tear {
+  transform-box: fill-box;
+  animation: leo-tear 2.4s ease-in both;
+}
+.leo.sad .leo-tail {
+  animation: leo-tail-down 2.4s ease-in-out both;
+}
+.leo.sad .leo-body {
+  animation: leo-sigh 2.4s ease-in-out both;
+}
+
+/* Thinking while the computer picks a move: eyes up to the side, head tilted, a cloud with «?», tail tapping. */
+.leo.think .leo-look {
+  transform: translate(-3px, -4px);
+}
+.leo.think .leo-head {
+  animation: leo-ponder 3s ease-in-out infinite;
+}
+.leo.think .leo-thought {
+  opacity: 1;
+  transform-origin: 70px 66px;
+  animation: leo-cloud 3s ease-in-out infinite;
+}
+.leo.think .leo-tail {
+  animation: leo-tail 1.2s ease-in-out infinite;
+}
+.leo-thought text {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.leo.think .leo-thought text {
+  animation: leo-q 1.5s ease-in-out infinite;
 }
 @keyframes leo-breath {
   50% {
@@ -248,29 +385,239 @@
     opacity: 1;
   }
 }
-/* Less motion: Leo stands still, and «окей» is a pose, not a movement. */
+@keyframes leo-wave {
+  0% {
+    opacity: 0;
+    transform: rotate(70deg);
+  }
+  6% {
+    opacity: 1;
+    transform: rotate(55deg);
+  }
+  20% {
+    transform: rotate(-4deg);
+  }
+  30% {
+    transform: rotate(12deg);
+  }
+  40% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(12deg);
+  }
+  60% {
+    transform: rotate(-8deg);
+  }
+  70%,
+  80% {
+    opacity: 1;
+    transform: rotate(4deg);
+  }
+  92% {
+    opacity: 1;
+    transform: rotate(50deg);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: rotate(60deg);
+  }
+}
+@keyframes leo-jump {
+  0%,
+  100% {
+    transform: none;
+  }
+  8% {
+    transform: scale(1.06, 0.9);
+  }
+  20% {
+    transform: translateY(-38px) scale(0.96, 1.05);
+  }
+  32% {
+    transform: scale(1.06, 0.92);
+  }
+  40% {
+    transform: none;
+  }
+  48% {
+    transform: translateY(-22px) scale(0.98, 1.03);
+  }
+  58% {
+    transform: scale(1.04, 0.95);
+  }
+  66% {
+    transform: none;
+  }
+}
+@keyframes leo-shadow {
+  0%,
+  8%,
+  32%,
+  40%,
+  58%,
+  100% {
+    transform: none;
+  }
+  20% {
+    transform: scale(0.65);
+  }
+  48% {
+    transform: scale(0.8);
+  }
+}
+@keyframes leo-conf {
+  0% {
+    opacity: 0;
+    transform: translateY(-40px) rotate(0);
+  }
+  12% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(50px) rotate(400deg);
+  }
+}
+@keyframes leo-droop {
+  0%,
+  100% {
+    transform: none;
+  }
+  15%,
+  85% {
+    transform: translateY(7px) rotate(4deg);
+  }
+}
+@keyframes leo-ear-down-l {
+  0%,
+  100% {
+    transform: none;
+  }
+  15%,
+  85% {
+    transform: rotate(-24deg);
+  }
+}
+@keyframes leo-ear-down-r {
+  0%,
+  100% {
+    transform: none;
+  }
+  15%,
+  85% {
+    transform: rotate(24deg);
+  }
+}
+@keyframes leo-look-down {
+  0%,
+  100% {
+    transform: none;
+  }
+  15%,
+  85% {
+    transform: translateY(4px);
+  }
+}
+@keyframes leo-tear {
+  0%,
+  25% {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.4);
+  }
+  35% {
+    opacity: 1;
+    transform: none;
+  }
+  75% {
+    opacity: 1;
+    transform: translateY(14px);
+  }
+  90%,
+  100% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+@keyframes leo-tail-down {
+  0%,
+  100% {
+    transform: none;
+  }
+  20%,
+  80% {
+    transform: rotate(14deg);
+  }
+}
+@keyframes leo-sigh {
+  0%,
+  100% {
+    transform: none;
+  }
+  20%,
+  80% {
+    transform: scale(1.01, 0.97);
+  }
+}
+@keyframes leo-ponder {
+  0%,
+  100% {
+    transform: rotate(5deg);
+  }
+  50% {
+    transform: rotate(7deg) translateY(-2px);
+  }
+}
+@keyframes leo-cloud {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.04);
+  }
+}
+@keyframes leo-q {
+  0%,
+  100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(8deg) scale(1.15);
+  }
+}
+/* Less motion: Leo stands still, and each move is a pose, not a movement. */
 @media (prefers-reduced-motion: reduce) {
-  .leo .leo-body,
-  .leo .leo-head,
-  .leo .leo-tail,
-  .leo .leo-eye,
-  .leo .leo-ear-l {
+  .leo,
+  .leo * {
     animation: none;
   }
   .leo.ok .leo-arm,
+  .leo.win .leo-arm,
+  .leo.hi .leo-arm,
   .leo.ok .leo-grin,
-  .leo.ok .leo-spark path {
-    animation: none;
+  .leo.win .leo-grin,
+  .leo.ok .leo-spark path,
+  .leo.win .leo-spark path,
+  .leo.sad .leo-brow-sad,
+  .leo.sad .leo-frown,
+  .leo.sad .leo-tear {
     opacity: 1;
   }
   .leo.ok .leo-paw-rest2,
-  .leo.ok .leo-smile {
-    animation: none;
+  .leo.win .leo-paw-rest2,
+  .leo.hi .leo-paw-rest2,
+  .leo.ok .leo-smile,
+  .leo.win .leo-smile,
+  .leo.sad .leo-smile,
+  .leo.sad .leo-brow {
     opacity: 0;
   }
-  .leo.ok .leo-head,
-  .leo.ok .leo-eye:last-child,
-  .leo.ok .leo-wink {
-    animation: none;
+  .leo.sad .leo-look {
+    transform: translateY(4px);
   }
 }

@@ -5,6 +5,7 @@ import { useCoords } from '../features/coords/game';
 import { useHome } from '../features/home/activity';
 import { HomeScreen } from '../features/home/HomeScreen';
 import { LibraryScreen } from '../features/library/LibraryScreen';
+import { reactToSound, useMascot } from '../features/mascot/mascot';
 import { PathScreen } from '../features/path/PathScreen';
 import { usePlay } from '../features/play/game';
 import { ProfileScreen } from '../features/profile/ProfileScreen';
@@ -13,6 +14,7 @@ import { ShopScreen } from '../features/shop/ShopScreen';
 import { t } from '../i18n';
 import { activeProfile, useProfiles } from './profiles';
 import { loadContent, openProfile, useContent, useProgress } from './services';
+import { sound } from './sound';
 
 type Tab = 'play' | 'path' | 'library' | 'profile' | 'shop';
 /** Four sections, always one tap away: on a phone at the bottom, on a wide screen at the top. */
@@ -65,6 +67,15 @@ export function App() {
   useEffect(() => {
     void openProfile(profile);
   }, [profile]);
+  // Leo reacts to the whole app: sad at a wrong move, thoughtful while the computer picks its move.
+  useEffect(() => {
+    const offSound = sound.onPlay(reactToSound);
+    const offPlay = usePlay.subscribe((s) => useMascot.getState().setThinking(s.thinking));
+    return () => {
+      offSound();
+      offPlay();
+    };
+  }, []);
   useEffect(() => {
     const root = document.documentElement;
     if (theme === 'auto') delete root.dataset.theme;
