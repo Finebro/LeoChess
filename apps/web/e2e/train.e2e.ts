@@ -74,7 +74,7 @@ test('training a line: a wrong move, hints, the finish is recorded', async ({ pa
     .getByRole('button', { name: /Атакуючі мініатюри/ })
     .first()
     .click();
-  await expect(page.locator('.line-card.clean', { hasText: 'Дитячий мат' })).toContainText('Пройдено 2');
+  await expect(page.locator('.lib-line.clean', { hasText: 'Дитячий мат' })).toContainText('Пройдено 2');
   await page.getByRole('button', { name: /Профіль/ }).click();
   await expect(page.getByText('Пройдено ліній: 1')).toBeVisible();
 });

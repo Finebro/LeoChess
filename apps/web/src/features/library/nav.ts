@@ -17,9 +17,22 @@ export interface LibraryNav {
   reveal(lib: Library, lineId: string, mode: LineMode): boolean;
 }
 
+const KEY = 'sevenchess.library';
+/** The last line looked at: «Дебюти» open on it next time, the board ready. */
+function saved(): { sectionId: string | null; lineId: string | null } {
+  try {
+    const v = JSON.parse(localStorage.getItem(KEY) ?? '{}') as { sectionId?: unknown; lineId?: unknown };
+    return {
+      sectionId: typeof v.sectionId === 'string' ? v.sectionId : null,
+      lineId: typeof v.lineId === 'string' ? v.lineId : null,
+    };
+  } catch {
+    return { sectionId: null, lineId: null };
+  }
+}
+
 export const useLibraryNav = create<LibraryNav>((set) => ({
-  sectionId: null,
-  lineId: null,
+  ...saved(),
   mode: 'view',
   anPly: 0,
   openSection: (sectionId) => set({ sectionId, lineId: null, mode: 'view' }),
@@ -32,3 +45,11 @@ export const useLibraryNav = create<LibraryNav>((set) => ({
     return true;
   },
 }));
+
+useLibraryNav.subscribe((s) => {
+  try {
+    localStorage.setItem(KEY, JSON.stringify({ sectionId: s.sectionId, lineId: s.lineId }));
+  } catch {
+    /* private mode: remembered for this visit */
+  }
+});
