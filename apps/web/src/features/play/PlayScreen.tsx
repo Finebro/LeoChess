@@ -53,7 +53,7 @@ export function PlayScreen() {
         <Board
           fen={fen}
           orientation={g.side}
-          interactive={myTurn}
+          interactive={myTurn && !s.paused}
           selected={s.selected}
           dests={s.selected ? movesFrom(fen, s.selected).map((m) => m.to) : []}
           lastMove={last ? [last.slice(0, 2) as Square, last.slice(2, 4) as Square] : null}
@@ -75,6 +75,15 @@ export function PlayScreen() {
             <button type="button" className="primary" onClick={s.start}>
               {t('play.new')}
             </button>
+          ) : s.paused ? (
+            <>
+              <button type="button" className="primary" onClick={s.resume}>
+                ▶ {t('play.resume')}
+              </button>
+              <button type="button" onClick={s.start}>
+                {t('play.new')}
+              </button>
+            </>
           ) : (
             <>
               <button type="button" onClick={() => void s.askHint()} disabled={!myTurn}>
@@ -86,11 +95,16 @@ export function PlayScreen() {
               <button type="button" onClick={s.resign}>
                 {t('play.resign')}
               </button>
+              <button type="button" className="ghost" onClick={s.pause}>
+                ⏸ {t('play.pause')}
+              </button>
             </>
           )}
-          <button type="button" className="ghost" onClick={s.leave}>
-            ✕
-          </button>
+          {(g.result || s.paused) && (
+            <button type="button" className="ghost" onClick={s.leave} aria-label={t('play.leave')}>
+              ✕
+            </button>
+          )}
         </div>
         <MoveList sans={g.sans} review={s.review} />
         {g.result && <Summary />}
@@ -156,10 +170,10 @@ function Captured({ taken, plus, color }: { taken: Taken[]; plus: number; color:
 }
 
 function Status() {
-  const { game: g, thinking, review } = usePlay();
+  const { game: g, thinking, review, paused } = usePlay();
   if (!g) return null;
   const last = review.at(-1);
-  let text = thinking ? t('play.thinking') : t('play.yourMove');
+  let text = paused ? t('play.paused') : thinking ? t('play.thinking') : t('play.yourMove');
   if (g.result) {
     const won = (g.result === '1-0' && g.side === 'w') || (g.result === '0-1' && g.side === 'b');
     text = g.result === '1/2-1/2' ? t('play.draw') : won ? t('play.won') : t('play.lost');

@@ -34,6 +34,34 @@ test('a game with a 1-minute clock: time runs for the side to move, the flag end
 
   // The choice of the clock is kept for the next game.
   await page.locator('nav.tabs').getByRole('button', { name: /Грати/ }).click();
-  await page.getByRole('button', { name: '✕' }).click();
+  await page.getByRole('button', { name: 'Закрити партію' }).click();
   await expect(page.getByRole('button', { name: '1 хв' })).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('leaving the full-screen game puts it on hold: the clock stops, the game goes on later', async ({
+  page,
+}) => {
+  await page.clock.install();
+  await page.goto('./#play');
+  await page.locator('nav.tabs').getByRole('button', { name: /Грати/ }).click();
+  await page.getByRole('button', { name: 'білими' }).click();
+  await page.getByRole('button', { name: '3 хв' }).click();
+  await page.getByRole('button', { name: 'Почати партію' }).click();
+  await expect(page.locator('nav.tabs')).toBeHidden();
+  await expect(page.locator('header.top')).toBeHidden();
+  await page.clock.runFor(10_000);
+  await expect(page.getByTestId('clock-w')).toHaveText('2:50');
+
+  await page.getByRole('button', { name: /Вийти/ }).click();
+  await expect(page.locator('nav.tabs')).toBeVisible();
+  await page.clock.runFor(30_000);
+  await expect(page.getByTestId('clock-w')).toHaveText('2:50');
+  // While on hold the board does not take moves.
+  await page.locator('.board-host .sq[data-sq="e2"]').click();
+  await expect(page.locator('.board-host .sq.dest')).toHaveCount(0);
+
+  await page.getByRole('button', { name: /Продовжити партію/ }).click();
+  await expect(page.locator('nav.tabs')).toBeHidden();
+  await page.clock.runFor(5_000);
+  await expect(page.getByTestId('clock-w')).toHaveText('2:45');
 });

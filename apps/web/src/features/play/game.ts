@@ -33,6 +33,8 @@ export interface PlayState {
   /** A pawn move to the last rank waits for the learner to choose the piece. */
   promo: { from: Square; to: Square } | null;
   thinking: boolean;
+  /** The game is on hold (the learner left the full-screen game): no clock, no moves, the bot waits. */
+  paused: boolean;
   hint: [Square, Square] | null;
   review: (PlyReview | null)[];
   setLevel(l: BotLevel): void;
@@ -48,6 +50,10 @@ export interface PlayState {
   resign(): void;
   undo(): void;
   askHint(): Promise<void>;
+  /** Puts the game on hold: the clock stops, the bot stops thinking. */
+  pause(): void;
+  /** Goes on with a paused game: the clock of the side to move runs again, the bot moves if it is its turn. */
+  resume(): void;
   leave(): void;
 }
 
@@ -205,6 +211,7 @@ export const usePlay = create<PlayState>((set, get) => {
     selected: null,
     promo: null,
     thinking: false,
+    paused: false,
     hint: null,
     review: [],
     setLevel(level) {
@@ -221,7 +228,7 @@ export const usePlay = create<PlayState>((set, get) => {
     },
     tick() {
       const g = get().game;
-      if (!g || g.result || !g.clock) return;
+      if (!g || g.result || !g.clock || get().paused) return;
       const side = flagged(g.clock, performance.now());
       if (!side) return;
       token++;
@@ -258,6 +265,7 @@ export const usePlay = create<PlayState>((set, get) => {
         selected: null,
         promo: null,
         thinking: false,
+        paused: false,
         hint: null,
         review: [],
       });
@@ -266,7 +274,7 @@ export const usePlay = create<PlayState>((set, get) => {
     },
     tap(sq) {
       const g = get().game;
-      if (!g || g.result || get().thinking) return;
+      if (!g || g.result || get().thinking || get().paused) return;
       const fen = current();
       if (fen.split(' ')[1] !== g.side) return;
       const sel = get().selected;
@@ -346,10 +354,41 @@ export const usePlay = create<PlayState>((set, get) => {
       const u = await bot.best(fen);
       if (u && current() === fen) set({ hint: [u.slice(0, 2) as Square, u.slice(2, 4) as Square] });
     },
+    pause() {
+      const g = get().game;
+      if (!g || g.result || get().paused) return;
+      token++;
+      bot.cancel();
+      set({
+        game: { ...g, clock: g.clock ? switchTo(g.clock, null, performance.now()) : null },
+        paused: true,
+        thinking: false,
+        selected: null,
+        promo: null,
+      });
+    },
+    resume() {
+      const g = get().game;
+      if (!g || !get().paused) return;
+      const toMove = (current().split(' ')[1] === 'b' ? 'b' : 'w') as Color;
+      set({
+        game: { ...g, clock: g.clock && !g.result ? switchTo(g.clock, toMove, performance.now()) : g.clock },
+        paused: false,
+      });
+      void botTurn();
+    },
     leave() {
       token++;
       bot.cancel();
-      set({ game: null, thinking: false, selected: null, promo: null, hint: null, review: [] });
+      set({
+        game: null,
+        thinking: false,
+        paused: false,
+        selected: null,
+        promo: null,
+        hint: null,
+        review: [],
+      });
     },
   };
 });
