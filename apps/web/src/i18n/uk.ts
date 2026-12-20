@@ -190,6 +190,7 @@ export const uk = {
   'play.clock': 'Час: {who}',
   'play.accuracy': 'Точність',
   'play.labels': 'Позначки ходів',
+  'play.captured': 'Побито фігур: {n}',
   'play.reviewing': 'Перевіряю ходи…',
   'play.best': 'Найкраще було {move}',
   'play.engine.none': 'Рушій не запустився в цьому браузері — комп’ютер грає простіше.',

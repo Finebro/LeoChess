@@ -895,3 +895,31 @@ input {
 .why.mid {
   color: var(--label-mistake, #d35400);
 }
+
+/* Captured pieces by the player bars */
+.capt {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 400;
+}
+.capt-pcs {
+  font-size: 1.05rem;
+  letter-spacing: -0.15em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+}
+.capt-pcs.of-w {
+  color: #fff;
+  -webkit-text-stroke: 1px #444;
+}
+.capt-pcs.of-b {
+  color: #222;
+}
+.capt-plus {
+  font-size: 0.85rem;
+  color: var(--ink-2);
+}

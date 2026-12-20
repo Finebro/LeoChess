@@ -9,6 +9,7 @@ import { checkSquare } from '../../components/check';
 import { t } from '../../i18n';
 import { fmtClock, left, TIMES } from './clock';
 import { movesFrom, usePlay } from './game';
+import { material, type Taken } from './material';
 
 /** Short marks shown next to a move and on the board, like chess.com. */
 export const LABEL_MARK: Record<PlyReview['label'], string> = {
@@ -114,10 +115,13 @@ function PlayerBar({ color, name }: { color: Color; name: string }) {
     return () => window.clearInterval(id);
   }, [running, color, tick]);
   const ms = clock ? left(clock, color, running ? now : clock.stamp) : 0;
+  const fen = g?.fens.at(-1);
+  const mat = useMemo(() => (fen ? material(fen) : null), [fen]);
   return (
     <div className="player-bar">
       <i className={`dot ${color}`} aria-hidden="true" />
       {name}
+      {mat && <Captured taken={mat.taken[color]} plus={mat.plus[color]} color={color} />}
       {clock && (
         <span
           className={`clock${clock.running === color && !g?.result ? ' run' : ''}${ms < 10_000 ? ' low' : ''}`}
@@ -129,6 +133,25 @@ function PlayerBar({ color, name }: { color: Color; name: string }) {
         </span>
       )}
     </div>
+  );
+}
+
+const GLYPH: Record<Taken, string> = { q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' };
+
+/** Pieces this player has captured (in the opponent's colour) and the material advantage. */
+function Captured({ taken, plus, color }: { taken: Taken[]; plus: number; color: Color }) {
+  if (!taken.length && !plus) return null;
+  return (
+    <span className="capt" data-testid={`capt-${color}`}>
+      <span
+        className={`capt-pcs ${color === 'w' ? 'of-b' : 'of-w'}`}
+        role="img"
+        aria-label={t('play.captured', { n: taken.length })}
+      >
+        {taken.map((k) => GLYPH[k]).join('')}
+      </span>
+      {plus > 0 && <b className="capt-plus">+{plus}</b>}
+    </span>
   );
 }
 
