@@ -530,3 +530,9 @@ fieldset.levels.compact {
     padding-right: 4px;
   }
 }
+
+/* Leo beside the game: small, he thinks with the computer, jumps for a win, droops after a loss. */
+.status .leo-mini {
+  margin: -6px 0 -6px -4px;
+  cursor: default;
+}

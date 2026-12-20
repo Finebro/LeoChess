@@ -26,6 +26,8 @@ test('a game with a 1-minute clock: time runs for the side to move, the flag end
   await page.clock.runFor(56_000);
   await expect(page.getByRole('status')).toContainText('Час вийшов — поразка.');
   await expect(page.getByTestId('clock-w')).toHaveText('0,0');
+  // A lost game: the small Leo beside it is sad with the learner.
+  await expect(page.locator('.status [data-testid="leopard"]')).toHaveAttribute('data-mood', 'sad');
   await page
     .locator('nav.tabs')
     .getByRole('button', { name: /Профіль/ })

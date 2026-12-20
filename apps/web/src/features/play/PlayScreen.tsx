@@ -9,6 +9,7 @@ import { checkSquare } from '../../components/check';
 import { t } from '../../i18n';
 import { playScene } from '../chat/scenes';
 import { useChatScene } from '../chat/store';
+import { Leopard } from '../mascot/Leopard';
 import { fmtClock, left, TIMES } from './clock';
 import { movesFrom, usePlay } from './game';
 import { material, type Taken } from './material';
@@ -202,6 +203,7 @@ function Status() {
   }
   return (
     <div className="status" role="status" aria-live="polite">
+      <Leopard mini size={54} />
       <b>{text}</b>
       {last && last.mover === g.side && (
         <span className={`label-chip ${last.label}`}>

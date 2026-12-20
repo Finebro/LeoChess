@@ -1,67 +1,90 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { t } from '../../i18n';
-import { useMascot } from './mascot';
+import { freshBeat, MOMENT_MS, type Moment, type Mood, useMascot } from './mascot';
 import './leopard.css';
 
 /** How long the «окей» gesture lasts; the CSS animations use the same duration. */
-export const OK_MS = 2600;
+export const OK_MS = MOMENT_MS.ok;
+
+/** Leo waves hello once per visit, the first time he appears. */
+let greeted = false;
+
+/** Moments from the shared mood that this Leo has not played yet, starting from when he appeared. */
+export function useFreshBeat(onBeat: (kind: Moment, n: number) => void): void {
+  const beat = useMascot((s) => s.beat);
+  const [since] = useState(() => Date.now());
+  const seen = useRef(0);
+  const cb = useRef(onBeat);
+  cb.current = onBeat;
+  useEffect(() => {
+    const b = freshBeat(beat, since);
+    if (!b || b.n === seen.current) return;
+    seen.current = b.n;
+    cb.current(b.kind, b.n);
+  }, [beat, since]);
+}
 
 /**
  * Leo the leopard, the kids' coach: a cartoon drawn in SVG and moved by CSS (only transform and opacity).
- * At rest he breathes, blinks, twitches an ear and swings his tail. When the learner succeeds (or a child taps
- * him) he raises a paw and shows «окей», winks and grins. Motion stops for people who ask for less of it.
+ * At rest he breathes, blinks, twitches an ear and swings his tail. He waves hello when he first appears,
+ * shows «окей» for a success (or a child's tap), jumps for joy after a win, droops after a mistake and
+ * thinks, eyes up and a cloud with «?», while the computer picks a move. Motion stops for people who ask for less.
+ * `mini` is a small decorative Leo (no tap, no hello) for beside the game.
  */
-export function Leopard({ size = 160, className = '' }: { size?: number; className?: string }) {
+export function Leopard({
+  size = 160,
+  className = '',
+  mini = false,
+}: {
+  size?: number;
+  className?: string;
+  mini?: boolean;
+}) {
   const raw = useId().replace(/:/g, '');
   const id = `leo${raw}`;
   const u = { fur: `url(#${id}-fur)`, cream: `url(#${id}-cream)`, iris: `url(#${id}-iris)` };
-  const cheers = useMascot((s) => s.cheers);
-  const seen = useRef(cheers);
-  const [ok, setOk] = useState(0);
-  // Only cheers that happen while Leo is on screen: coming back to a screen does not replay old ones.
+  const thinking = useMascot((s) => s.thinking);
+  const [cur, setCur] = useState<{ kind: Moment; key: string } | null>(null);
   useEffect(() => {
-    if (cheers === seen.current) return;
-    seen.current = cheers;
-    setOk((n) => n + 1);
-  }, [cheers]);
+    if (mini || greeted) return;
+    greeted = true;
+    setCur({ kind: 'hi', key: 'hi' });
+  }, [mini]);
+  // Only moments that happen while Leo is on screen: coming back to a screen does not replay old ones.
+  useFreshBeat((kind, n) => setCur({ kind, key: `b${n}` }));
   useEffect(() => {
-    if (!ok) return;
-    const timer = window.setTimeout(() => setOk(0), OK_MS);
+    if (!cur) return;
+    const timer = window.setTimeout(() => setCur(null), MOMENT_MS[cur.kind]);
     return () => window.clearTimeout(timer);
-  }, [ok]);
-  return (
-    <button
-      type="button"
-      className={`leo-btn ${className}`}
-      style={{ width: size }}
-      aria-label={t('mascot.leo')}
-      onClick={() => setOk((n) => n + 1)}
+  }, [cur]);
+  const mood: Mood = cur?.kind ?? (thinking ? 'think' : 'idle');
+  const art = (
+    <svg
+      key={cur?.key ?? mood}
+      className={`leo ${mood}`}
+      data-testid="leopard"
+      data-mood={mood}
+      viewBox="0 0 260 300"
+      aria-hidden="true"
     >
-      <svg
-        key={ok ? `ok${ok}` : 'idle'}
-        className={ok ? 'leo ok' : 'leo'}
-        data-testid="leopard"
-        data-mood={ok ? 'ok' : 'idle'}
-        viewBox="0 0 260 300"
-        aria-hidden="true"
-      >
-        <defs>
-          <radialGradient id={`${id}-fur`} cx="45%" cy="35%" r="75%">
-            <stop offset="0" stopColor="#FFD27A" />
-            <stop offset=".6" stopColor="#F3B04A" />
-            <stop offset="1" stopColor="#DB8C2C" />
-          </radialGradient>
-          <radialGradient id={`${id}-cream`} cx="50%" cy="40%" r="65%">
-            <stop offset="0" stopColor="#FFF8E8" />
-            <stop offset="1" stopColor="#F6E2BC" />
-          </radialGradient>
-          <radialGradient id={`${id}-iris`} cx="45%" cy="40%" r="60%">
-            <stop offset="0" stopColor="#D6F07A" />
-            <stop offset=".7" stopColor="#8DBB2F" />
-            <stop offset="1" stopColor="#5E8A1C" />
-          </radialGradient>
-        </defs>
-        <ellipse className="leo-shadow" cx="130" cy="284" rx="78" ry="9" fill="#000" opacity=".12" />
+      <defs>
+        <radialGradient id={`${id}-fur`} cx="45%" cy="35%" r="75%">
+          <stop offset="0" stopColor="#FFD27A" />
+          <stop offset=".6" stopColor="#F3B04A" />
+          <stop offset="1" stopColor="#DB8C2C" />
+        </radialGradient>
+        <radialGradient id={`${id}-cream`} cx="50%" cy="40%" r="65%">
+          <stop offset="0" stopColor="#FFF8E8" />
+          <stop offset="1" stopColor="#F6E2BC" />
+        </radialGradient>
+        <radialGradient id={`${id}-iris`} cx="45%" cy="40%" r="60%">
+          <stop offset="0" stopColor="#D6F07A" />
+          <stop offset=".7" stopColor="#8DBB2F" />
+          <stop offset="1" stopColor="#5E8A1C" />
+        </radialGradient>
+      </defs>
+      <ellipse className="leo-shadow" cx="130" cy="284" rx="78" ry="9" fill="#000" opacity=".12" />
+      <g className="leo-all">
         <g className="leo-tail">
           <path
             d="M178 262 C 222 262, 238 222, 222 190 C 214 174, 230 160, 240 168"
@@ -367,8 +390,24 @@ export function Leopard({ size = 160, className = '' }: { size?: number; classNa
               strokeWidth="3"
               strokeLinejoin="round"
             />
-            <circle cx="196" cy="88" r="11" fill="none" stroke="#4A2C12" strokeWidth="13" />
-            <circle cx="196" cy="88" r="11" fill="none" stroke="#F3B04A" strokeWidth="7" />
+            <g className="leo-ring">
+              <circle cx="196" cy="88" r="11" fill="none" stroke="#4A2C12" strokeWidth="13" />
+              <circle cx="196" cy="88" r="11" fill="none" stroke="#F3B04A" strokeWidth="7" />
+            </g>
+            <g className="leo-index">
+              <ellipse
+                cx="203"
+                cy="78"
+                rx="6.5"
+                ry="12.5"
+                transform="rotate(-26 203 78)"
+                fill={u.fur}
+                stroke="#4A2C12"
+                strokeWidth="3"
+                strokeLinejoin="round"
+              />
+              <circle cx="199" cy="70" r="2.7" fill="#E9A1A1" />
+            </g>
             <path
               d="M199 108 C 196 92, 212 86, 224 90 C 238 94, 240 112, 230 122 C 220 132, 202 126, 199 108 Z"
               fill={u.fur}
@@ -387,7 +426,7 @@ export function Leopard({ size = 160, className = '' }: { size?: number; classNa
             <circle cx="216" cy="66" r="2.8" fill="#E9A1A1" />
             <circle cx="231" cy="72" r="2.8" fill="#E9A1A1" />
             <circle cx="242" cy="85" r="2.6" fill="#E9A1A1" />
-            <circle cx="186" cy="80" r="2.6" fill="#E9A1A1" />
+            <circle className="leo-ring" cx="186" cy="80" r="2.6" fill="#E9A1A1" />
           </g>
         </g>
         <g className="leo-head">
@@ -486,10 +525,12 @@ export function Leopard({ size = 160, className = '' }: { size?: number; classNa
                 strokeWidth="3"
                 strokeLinejoin="round"
               />
-              <circle cx="108" cy="100" r="9.5" fill={u.iris} />
-              <circle cx="109" cy="101" r="5" fill="#1E1208" />
-              <circle cx="111.5" cy="96.5" r="3" fill="#fff" />
-              <circle cx="105" cy="104" r="1.4" fill="#fff" />
+              <g className="leo-look">
+                <circle cx="108" cy="100" r="9.5" fill={u.iris} />
+                <circle cx="109" cy="101" r="5" fill="#1E1208" />
+                <circle cx="111.5" cy="96.5" r="3" fill="#fff" />
+                <circle cx="105" cy="104" r="1.4" fill="#fff" />
+              </g>
             </g>
             <g className="leo-eye">
               <ellipse
@@ -502,10 +543,12 @@ export function Leopard({ size = 160, className = '' }: { size?: number; classNa
                 strokeWidth="3"
                 strokeLinejoin="round"
               />
-              <circle cx="152" cy="100" r="9.5" fill={u.iris} />
-              <circle cx="151" cy="101" r="5" fill="#1E1208" />
-              <circle cx="153.5" cy="96.5" r="3" fill="#fff" />
-              <circle cx="147" cy="104" r="1.4" fill="#fff" />
+              <g className="leo-look">
+                <circle cx="152" cy="100" r="9.5" fill={u.iris} />
+                <circle cx="151" cy="101" r="5" fill="#1E1208" />
+                <circle cx="153.5" cy="96.5" r="3" fill="#fff" />
+                <circle cx="147" cy="104" r="1.4" fill="#fff" />
+              </g>
             </g>
           </g>
           <path
@@ -550,6 +593,29 @@ export function Leopard({ size = 160, className = '' }: { size?: number; classNa
             />
             <path d="M122 141 Q130 150 138 141 Q130 143 122 141 Z" fill="#E9787A" />
           </g>
+          <path
+            className="leo-brow-sad"
+            d="M94 80 Q106 72 117 69 M143 69 Q154 72 166 80"
+            fill="none"
+            stroke="#4A2C12"
+            strokeWidth="3"
+            strokeLinecap="round"
+          />
+          <path
+            className="leo-frown"
+            d="M130 128 V133 M119 141 Q130 133 141 141"
+            fill="none"
+            stroke="#4A2C12"
+            strokeWidth="2.6"
+            strokeLinecap="round"
+          />
+          <path
+            className="leo-tear"
+            d="M92 112 C 88 120, 88 125, 92 126 C 96 125, 96 120, 92 112 Z"
+            fill="#8FD3F4"
+            stroke="#4A2C12"
+            strokeWidth="1.6"
+          />
           <circle cx="112" cy="134" r="1.6" fill="#4A2C12" />
           <circle cx="106" cy="130" r="1.6" fill="#4A2C12" />
           <circle cx="148" cy="134" r="1.6" fill="#4A2C12" />
@@ -564,21 +630,60 @@ export function Leopard({ size = 160, className = '' }: { size?: number; classNa
           <ellipse className="leo-blush" cx="88" cy="124" rx="8" ry="5" fill="#F08A7E" opacity=".35" />
           <ellipse className="leo-blush" cx="172" cy="124" rx="8" ry="5" fill="#F08A7E" opacity=".35" />
         </g>
-        <g className="leo-spark">
-          <path
-            d="M34 92 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4 z"
-            fill="#FFD84A"
-            stroke="#4A2C12"
-            strokeWidth="1.5"
-          />
-          <path
-            d="M62 22 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5 z"
-            fill="#FFD84A"
-            stroke="#4A2C12"
-            strokeWidth="1.2"
-          />
-        </g>
-      </svg>
+      </g>
+      <g className="leo-spark">
+        <path
+          d="M34 92 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4 z"
+          fill="#FFD84A"
+          stroke="#4A2C12"
+          strokeWidth="1.5"
+        />
+        <path
+          d="M62 22 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5 z"
+          fill="#FFD84A"
+          stroke="#4A2C12"
+          strokeWidth="1.2"
+        />
+      </g>
+      <g className="leo-thought">
+        <circle cx="70" cy="66" r="4" fill="#fff" stroke="#4A2C12" strokeWidth="2" />
+        <circle cx="58" cy="52" r="6.5" fill="#fff" stroke="#4A2C12" strokeWidth="2" />
+        <path
+          d="M18 32 C 10 20, 22 6, 36 10 C 44 0, 62 2, 66 14 C 80 14, 82 32, 70 36 C 66 46, 46 48, 40 40 C 28 46, 12 42, 18 32 Z"
+          fill="#fff"
+          stroke="#4A2C12"
+          strokeWidth="2.4"
+          strokeLinejoin="round"
+        />
+        <text x="42" y="33" textAnchor="middle" fontSize="22" fontWeight="800" fill="#B5560F">
+          ?
+        </text>
+      </g>
+      <g className="leo-conf">
+        <rect x="40" y="150" width="11" height="7" rx="2" fill="#F25C54" />
+        <rect x="214" y="210" width="11" height="7" rx="2" fill="#4DA3FF" />
+        <rect x="30" y="230" width="11" height="7" rx="2" fill="#6CCB5F" />
+        <rect x="226" y="40" width="11" height="7" rx="2" fill="#B07CFF" />
+        <rect x="120" y="14" width="11" height="7" rx="2" fill="#FFB020" />
+        <rect x="196" y="150" width="11" height="7" rx="2" fill="#F25C54" />
+      </g>
+    </svg>
+  );
+  if (mini)
+    return (
+      <span className={`leo-btn leo-mini ${className}`} style={{ width: size }}>
+        {art}
+      </span>
+    );
+  return (
+    <button
+      type="button"
+      className={`leo-btn ${className}`}
+      style={{ width: size }}
+      aria-label={t('mascot.leo')}
+      onClick={() => setCur({ kind: 'ok', key: `t${Date.now()}` })}
+    >
+      {art}
     </button>
   );
 }

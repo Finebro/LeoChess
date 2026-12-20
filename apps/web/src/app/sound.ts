@@ -200,9 +200,13 @@ const KINDS: Record<SoundKind, (c: AudioContext, t: number) => void> = {
   },
 };
 
+const listeners = new Set<(kind: SoundKind) => void>();
+
 export const sound = {
   play(kind: SoundKind): void {
     last = kind;
+    // Listeners hear every sound asked for, even with sound off: Leo reacts to a wrong move silently too.
+    for (const fn of listeners) fn(kind);
     if (!enabled() || document.hidden) return;
     const c = ac();
     if (!c || c.state !== 'running') return;
@@ -212,6 +216,11 @@ export const sound = {
     } catch {
       /* never break the game for a sound */
     }
+  },
+  /** Calls `fn` with each sound asked for; returns the unsubscribe. */
+  onPlay(fn: (kind: SoundKind) => void): () => void {
+    listeners.add(fn);
+    return () => listeners.delete(fn);
   },
   /** For tests: the last sound asked for, how many were played, recordings or synthesis. */
   last: () => last,
