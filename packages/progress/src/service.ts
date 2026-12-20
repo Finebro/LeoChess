@@ -98,6 +98,17 @@ export class ProgressService {
     });
   }
 
+  /** Wears an owned item in a slot, or takes the slot off (null). Unowned items are ignored. */
+  equip(slot: string, itemId: string | null): Promise<Snapshot> {
+    return this.serial(async () => {
+      const w = this.snap.wallet;
+      if (itemId !== null && !w.owned[itemId]) return this.snap;
+      if ((w.equipped[slot] ?? null) === itemId) return this.snap;
+      await this.commit([createEvent(this.o.profileId, 'item.equipped', { slot, itemId }, this.clock)]);
+      return this.snap;
+    });
+  }
+
   private serial<R>(fn: () => Promise<R>): Promise<R> {
     const p = this.queue.then(fn);
     this.queue = p.catch(() => undefined);

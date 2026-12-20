@@ -1,3 +1,4 @@
+import { look } from '@sevenchess/content';
 import { isProvisional } from '@sevenchess/core';
 import { currentStreak, localDay } from '@sevenchess/progress';
 import { useState } from 'react';
@@ -5,8 +6,9 @@ import { activeProfile, type ProfileKind, type ThemePref, useProfiles } from '..
 import { analyzer, importLegacy, useProgress } from '../../app/services';
 import { sound } from '../../app/sound';
 import { t } from '../../i18n';
+import { Avatar } from '../shop/Avatar';
 
-export function ProfileScreen() {
+export function ProfileScreen({ openShop }: { openShop: () => void }) {
   const p = useProfiles();
   const me = activeProfile(p);
   const snap = useProgress((s) => s.snap);
@@ -18,6 +20,18 @@ export function ProfileScreen() {
   return (
     <section className="profile">
       <h1>{t('profile.title')}</h1>
+      {snap && (
+        <div className="card look">
+          <Avatar equipped={snap.wallet.equipped} size={64} />
+          <div>
+            <b>{t('shop.look')}</b>
+            <div className="shop-title">{look(snap.wallet.equipped).title?.art}</div>
+          </div>
+          <button type="button" className="primary" onClick={openShop}>
+            {t('shop.open')}
+          </button>
+        </div>
+      )}
       <div className="card">
         <label className="field">
           {t('profile.name')}

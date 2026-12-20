@@ -9,11 +9,13 @@ import { PathScreen } from '../features/path/PathScreen';
 import { usePlay } from '../features/play/game';
 import { PlayScreen } from '../features/play/PlayScreen';
 import { ProfileScreen } from '../features/profile/ProfileScreen';
+import { Avatar } from '../features/shop/Avatar';
+import { ShopScreen } from '../features/shop/ShopScreen';
 import { t } from '../i18n';
 import { activeProfile, useProfiles } from './profiles';
 import { loadContent, openProfile, useContent, useProgress } from './services';
 
-type Tab = 'path' | 'play' | 'library' | 'drills' | 'profile';
+type Tab = 'path' | 'play' | 'library' | 'drills' | 'profile' | 'shop';
 const TABS: { id: Tab; icon: string; label: Parameters<typeof t>[0] }[] = [
   { id: 'path', icon: '🗺️', label: 'nav.path' },
   { id: 'play', icon: '♞', label: 'nav.play' },
@@ -24,7 +26,8 @@ const TABS: { id: Tab; icon: string; label: Parameters<typeof t>[0] }[] = [
 
 const tabFromHash = (): Tab | null => {
   const h = location.hash.slice(1);
-  return TABS.some((x) => x.id === h) ? (h as Tab) : null;
+  // The shop has no tab of its own: it opens from the crystals in the header and from the profile.
+  return TABS.some((x) => x.id === h) || h === 'shop' ? (h as Tab) : null;
 };
 
 export function App() {
@@ -76,11 +79,18 @@ export function App() {
         <span className="brand">
           Seven<b>Chess</b>
         </span>
+        {snap && <Avatar equipped={snap.wallet.equipped} size={30} />}
         <span className="who">{profile.name}</span>
         {snap && (
-          <span className="wallet" title={t('wallet.crystals')}>
+          <button
+            type="button"
+            className="wallet"
+            title={t('wallet.crystals')}
+            aria-label={`${t('wallet.crystals')}: ${snap.wallet.crystals}. ${t('shop.title')}`}
+            onClick={() => go('shop')}
+          >
             💎 <b data-testid="crystals">{snap.wallet.crystals}</b>
-          </span>
+          </button>
         )}
       </header>
       <main>
@@ -89,7 +99,8 @@ export function App() {
         {tab === 'play' && <PlayScreen />}
         {tab === 'library' && <LibraryScreen />}
         {tab === 'drills' && <DrillsScreen />}
-        {tab === 'profile' && <ProfileScreen />}
+        {tab === 'profile' && <ProfileScreen openShop={() => go('shop')} />}
+        {tab === 'shop' && <ShopScreen back={() => go('profile')} />}
       </main>
       <nav className="tabs" aria-label="Розділи">
         {TABS.map((x) => (
