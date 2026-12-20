@@ -6,6 +6,7 @@ import { activeProfile, audienceOf, useProfiles } from '../../app/profiles';
 import { useContent, useProgress } from '../../app/services';
 import { Board } from '../../components/Board';
 import { t } from '../../i18n';
+import { AnalysisBoard } from '../analysis/AnalysisBoard';
 import { MiddlegameTrainer } from '../middlegame/MiddlegameTrainer';
 import { hasMiddlegame } from '../middlegame/session';
 import { StudySolver } from '../studies/StudySolver';
@@ -19,7 +20,7 @@ export function LibraryScreen() {
   const lib = useContent((s) => s.library);
   const profile = useProfiles(activeProfile);
   const shown = useMemo(() => (lib ? forAudience(lib, audienceOf(profile)) : []), [lib, profile]);
-  const { sectionId, lineId, mode, openSection, openLine, setMode } = useLibraryNav();
+  const { sectionId, lineId, mode, anPly, openSection, openLine, setMode } = useLibraryNav();
   const runs = useProgress((s) => s.snap?.stats.lines);
   const section = shown.find((s) => s.id === sectionId) ?? null;
   const line = section?.lines.find((l) => l.id === lineId) ?? null;
@@ -46,6 +47,16 @@ export function LibraryScreen() {
       return (
         <StudySolver key={line.id} section={section} line={line} back={back} onView={() => setMode('view')} />
       );
+    if (mode === 'an')
+      return (
+        <AnalysisBoard
+          key={`${line.id}#an`}
+          section={section}
+          line={line}
+          startPly={anPly}
+          back={() => setMode('view')}
+        />
+      );
     if (mode === 'mg' && line.mg && hasMiddlegame(line))
       return (
         <MiddlegameTrainer
@@ -64,6 +75,7 @@ export function LibraryScreen() {
         back={back}
         train={() => setMode('train')}
         middlegame={() => setMode('mg')}
+        analyse={(ply) => setMode('an', ply)}
       />
     );
   }
@@ -133,12 +145,14 @@ function LineViewer({
   back,
   train,
   middlegame,
+  analyse,
 }: {
   section: Section;
   line: Line;
   back: () => void;
   train: () => void;
   middlegame: () => void;
+  analyse: (ply: number) => void;
 }) {
   const fens = useMemo(() => replayUcis(line.fen0 ?? START_FEN, line.uci), [line]);
   const [ply, setPly] = useState(0);
@@ -202,6 +216,9 @@ function LineViewer({
             ♟ {t('library.mg')}: {line.mg?.goal}
           </button>
         )}
+        <button type="button" className="wide" onClick={() => analyse(ply)}>
+          🔍 {t('library.analysis')}
+        </button>
         <div className="card comment" aria-live="polite">
           {comment ?? (ply === 0 ? line.plan[line.side] : '…')}
         </div>
