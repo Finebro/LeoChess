@@ -196,7 +196,10 @@ pnpm e2e                              # браузерні тести Playwright
 та іконки з `assets/`; плагін `plugins/offline.ts` після збирання пише `sw.js` зі списком усіх файлів і версією-хешем,
 шаблон — `src/pwa/sw-template.js`; файли `assets/…` з хешем у назві — спершу з кешу, решта — спершу з мережі, без мережі
 з кешу; реєстрація — `src/pwa/register.ts`, лише у зібраній версії й не в Capacitor; у тестах сервіс-воркер вимкнено,
-крім `e2e/offline.e2e.ts`), **застосунки для телефонів** (Capacitor 8: `apps/web/capacitor.config.ts`, нативні проєкти
+крім `e2e/offline.e2e.ts`), **магазин за кристали** (каталог — дані в `packages/content/src/shop.ts`: тваринки, рамки, звання, ціна 0 — безкоштовно;
+`look()` — що вдягнуто з урахуванням типових речей; купівля й «вдягнути» — події `shop.bought` / `item.equipped` через
+`ProgressService.buy/equip`; екран `features/shop` відкривають кристали в шапці (`#shop`) і кнопка в профілі; аватар з рамкою —
+`features/shop/Avatar.tsx`, у шапці й профілі), **застосунки для телефонів** (Capacitor 8: `apps/web/capacitor.config.ts`, нативні проєкти
 `apps/web/android` і `apps/web/ios` загортають ту саму збірку `dist/`; `pnpm --filter @sevenchess/web cap:sync` збирає й
 копіює її в обидва; іконки й заставки малює `scripts/build_native_icons.py` з `assets/icon.svg`. Workflow «Phone apps»
 (`.github/workflows/apps.yml`) на кожен main збирає Android APK (його можна завантажити з Artifacts і поставити на

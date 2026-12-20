@@ -120,11 +120,22 @@ describe('progress service', () => {
     await expect(p.buy('crown', 100)).rejects.toThrow(/Not enough crystals/);
     s = await p.buy('hat', 25);
     expect(s.wallet).toMatchObject({ crystals: 35, owned: { hat: true } });
+    s = await p.equip('head', 'crown'); // not owned: nothing happens
+    expect(s.wallet.equipped).toEqual({});
+    s = await p.equip('head', 'hat');
+    expect(s.wallet.equipped).toEqual({ head: 'hat' });
+    const before = s.events;
+    s = await p.equip('head', 'hat'); // already worn: no new event
+    expect(s.events).toBe(before);
+    s = await p.equip('head', null);
+    expect(s.wallet.equipped).toEqual({});
+    await p.equip('head', 'hat');
 
     // A fresh start from the same store sees the same state and gives nothing twice.
     const again = make(store);
     const s2 = await again.load();
     expect(s2.wallet.crystals).toBe(35);
+    expect(s2.wallet.equipped).toEqual({ head: 'hat' });
     expect((await store.list('kid')).filter((e) => e.type === 'reward.granted')).toHaveLength(4);
   });
 

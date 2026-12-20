@@ -81,6 +81,7 @@ button {
   white-space: nowrap;
 }
 .wallet {
+  min-height: 32px;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 999px;
@@ -1028,4 +1029,87 @@ input {
   font: inherit;
   padding: 8px;
   border-radius: var(--radius-sm);
+}
+
+/* Avatar and the crystal shop */
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+  background: var(--line);
+  padding: 3px;
+}
+.avatar-in {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--surface);
+  line-height: 1;
+}
+.top .avatar {
+  margin-left: auto;
+}
+.top .avatar + .who {
+  margin-left: 0;
+}
+.shop-me {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.shop-title {
+  color: var(--accent);
+  font-weight: 700;
+}
+.shop-grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+.shop-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  min-width: 0;
+}
+.shop-item.on {
+  outline: 2px solid var(--accent);
+}
+.shop-art {
+  font-size: 2.6rem;
+  line-height: 1.2;
+  min-height: 3.2rem;
+  display: grid;
+  place-items: center;
+}
+.shop-ring {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  mask: radial-gradient(circle, transparent 58%, #000 60%);
+}
+.shop-art.shop-title {
+  font-size: 1rem;
+}
+.shop-name {
+  font-size: 0.9rem;
+  color: var(--ink-2);
+}
+.shop-worn {
+  color: var(--accent);
+  font-weight: 700;
+}
+.look {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
 }
