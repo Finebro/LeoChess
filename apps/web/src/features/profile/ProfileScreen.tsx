@@ -7,6 +7,7 @@ import { analyzer, importLegacy, useProgress } from '../../app/services';
 import { sound } from '../../app/sound';
 import { t } from '../../i18n';
 import { Avatar } from '../shop/Avatar';
+import { ProgressFile } from './ProgressFile';
 
 export function ProfileScreen({ openShop }: { openShop: () => void }) {
   const p = useProfiles();
@@ -118,6 +119,8 @@ export function ProfileScreen({ openShop }: { openShop: () => void }) {
         </button>
         {legacyMsg && <p role="status">{legacyMsg}</p>}
       </div>
+
+      <ProgressFile me={me} />
 
       <div className="card">
         <h2>{t('profile.switch')}</h2>

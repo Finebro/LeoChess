@@ -66,6 +66,11 @@ export class ProgressService {
     return this.snap;
   }
 
+  /** The whole event log of this profile (for a progress file). */
+  allEvents(): readonly ProgressEvent[] {
+    return [...this.events];
+  }
+
   subscribe(fn: (s: Snapshot) => void): () => void {
     this.listeners.add(fn);
     return () => this.listeners.delete(fn);
