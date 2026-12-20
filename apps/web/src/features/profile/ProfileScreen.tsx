@@ -1,17 +1,16 @@
-import { look } from '@sevenchess/content';
 import { isProvisional } from '@sevenchess/core';
 import { currentStreak, localDay } from '@sevenchess/progress';
 import { useState } from 'react';
-import { activeProfile, type ProfileKind, type ThemePref, useProfiles } from '../../app/profiles';
+import { activeProfile, type ProfileKind, useProfiles } from '../../app/profiles';
 import { analyzer, importLegacy, useProgress } from '../../app/services';
 import { sound } from '../../app/sound';
 import { Icon } from '../../components/Icon';
 import { t } from '../../i18n';
-import { Leopard } from '../mascot/Leopard';
-import { Avatar } from '../shop/Avatar';
+import { AnimalSwitch } from '../adventure/AdventureScreen';
+import { LOOK } from '../adventure/animals';
 import { ProgressFile } from './ProgressFile';
 
-export function ProfileScreen({ openShop }: { openShop: () => void }) {
+export function ProfileScreen() {
   const p = useProfiles();
   const me = activeProfile(p);
   const snap = useProgress((s) => s.snap);
@@ -24,25 +23,12 @@ export function ProfileScreen({ openShop }: { openShop: () => void }) {
     <section className="profile">
       <h1>{t('profile.title')}</h1>
       <div className="card hero">
-        <Leopard size={150} />
+        <img className="hero-face" src={LOOK[p.animal].face} alt="" />
         <div>
           <b className="hero-name">{me.name}</b>
-          <p className="muted">{t('profile.leoSays')}</p>
+          <p className="muted">{t('profile.coachSays', { coach: LOOK[p.animal].coach })}</p>
         </div>
       </div>
-      {snap && (
-        <div className="card look">
-          <Avatar equipped={snap.wallet.equipped} size={64} />
-          <div>
-            <b>{t('shop.look')}</b>
-            <div className="shop-title">{look(snap.wallet.equipped).title?.art}</div>
-          </div>
-          <button type="button" className="primary" onClick={openShop}>
-            <Icon name="gem" />
-            {t('shop.open')}
-          </button>
-        </div>
-      )}
       <div className="card">
         <label className="field">
           {t('profile.name')}
@@ -69,20 +55,8 @@ export function ProfileScreen({ openShop }: { openShop: () => void }) {
           </div>
         </div>
         <div className="field">
-          {t('profile.theme')}
-          <div className="row">
-            {(['auto', 'light', 'dark'] as ThemePref[]).map((th) => (
-              <button
-                type="button"
-                key={th}
-                className={p.theme === th ? 'chip on' : 'chip'}
-                aria-pressed={p.theme === th}
-                onClick={() => p.setTheme(th)}
-              >
-                {t(`profile.theme.${th}`)}
-              </button>
-            ))}
-          </div>
+          {t('profile.animal')}
+          <AnimalSwitch />
         </div>
         <label className="toggle">
           <input

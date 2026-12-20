@@ -48,7 +48,7 @@ test('training a line: Claude sees the position and the secret move, answers wit
   await page.goto('./#library');
   await page.getByRole('button', { name: /Атакуючі мініатюри/ }).click();
   await page.getByRole('button', { name: /Дитячий мат/ }).click();
-  await page.getByRole('button', { name: /Тренувати/ }).click();
+  await page.getByRole('tab', { name: 'Граю' }).click();
   await page.getByRole('button', { name: /Спитати Claude/ }).click();
   await expect(page.getByTestId('chat-sees')).toContainText('Дитячий мат');
   await page.getByRole('button', { name: 'Дай підказку' }).click();

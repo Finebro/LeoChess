@@ -99,7 +99,7 @@ test('the path: three mates in one finish the board island', async ({ page }) =>
   });
   await page.reload();
   await expect(page.getByText('Розв’яжи задачі: 3 — тема «Мат в 1 хід»')).toBeVisible();
-  await expect(page.getByTestId('crystals')).toHaveText('20');
+  await expect(page.getByTestId('stars')).toHaveText('20');
   await page.getByRole('button', { name: /Розв’язувати задачі/ }).click();
   for (let i = 0; i < 3; i++) {
     await expect(page.getByRole('status')).toContainText('Знайди найкращий хід');
@@ -107,8 +107,11 @@ test('the path: three mates in one finish the board island', async ({ page }) =>
     await expect(page.getByRole('status')).toContainText('Розв’язано!');
     if (i < 2) await page.getByRole('button', { name: /Наступна/ }).click();
   }
-  await expect(page.getByTestId('crystals')).toHaveText('35');
-  await page.locator('nav.tabs').getByRole('button', { name: /Шлях/ }).click();
+  await expect(page.getByTestId('stars')).toHaveText('35');
+  await page
+    .locator('nav.tabs')
+    .getByRole('button', { name: /Моя стежка/ })
+    .click();
   await expect(page.locator('.node.done', { hasText: 'Три мати в один хід' })).toBeVisible();
 });
 

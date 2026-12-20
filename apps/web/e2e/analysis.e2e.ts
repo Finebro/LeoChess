@@ -20,7 +20,7 @@ test('analysis: a variation is added, explained by the engine, kept after reload
   await page.goto('./#library');
   await page.getByRole('button', { name: /Атакуючі мініатюри/ }).click();
   await page.getByRole('button', { name: /Дитячий мат/ }).click();
-  await page.getByRole('button', { name: /Аналіз: ходи самостійно/ }).click();
+  await page.getByRole('tab', { name: 'Досліджую' }).click();
   await expect(page.getByRole('heading', { name: 'Аналіз' })).toBeVisible();
   await expect(page.getByTestId('an-about')).toContainText('Початкова позиція');
 
@@ -55,7 +55,7 @@ test('analysis: a variation is added, explained by the engine, kept after reload
   await page.reload();
   await page.getByRole('button', { name: /Атакуючі мініатюри/ }).click();
   await page.getByRole('button', { name: /Дитячий мат/ }).click();
-  await page.getByRole('button', { name: /Аналіз: ходи самостійно/ }).click();
+  await page.getByRole('tab', { name: 'Досліджую' }).click();
   const c5 = page.locator('.anmv', { hasText: 'c5' });
   await expect(c5).toHaveCount(1);
   await c5.click();
@@ -67,16 +67,13 @@ test('analysis: a variation is added, explained by the engine, kept after reload
 test('analysis of a study shows the author’s variations, which cannot be deleted', async ({ page }) => {
   await page.goto('./#profile');
   await page.getByRole('button', { name: 'Дорослий' }).click();
-  await page
-    .locator('nav.tabs')
-    .getByRole('button', { name: /Дебюти/ })
-    .click();
+  await page.locator('nav.tabs').getByRole('button', { name: 'Граю' }).click();
   await page.getByRole('button', { name: /Етюди/ }).click();
   await page
     .getByRole('button', { name: /^№33 Гурвич/ })
     .first()
     .click();
-  await page.getByRole('button', { name: /Аналіз: ходи самостійно/ }).click();
+  await page.getByRole('tab', { name: 'Досліджую' }).click();
   const book = page.locator('.anmv.book').first();
   await expect(book).toBeVisible();
   await book.click();

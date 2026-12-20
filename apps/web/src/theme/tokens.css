@@ -1,31 +1,15 @@
 /*
-  Design tokens — the same look as the first SevenChess (https://finebro.github.io/LeoChess/): a warm cream page,
-  white cards with a soft border and shadow, dark green for the main action, gold for progress, a calm blue tint.
-  Themes only redefine tokens. Dark is written twice — for the system setting and for an explicit choice — keep
-  both in step.
+  Design tokens. The animal is the look: the wolf — a calm night blue with a bright blue for the main action
+  and gold for stars (the default), the leopard — warm savanna sand with an amber action. Minimal: flat cards
+  with a thin border, one accent, photos instead of drawings. Themes only redefine tokens.
+  Headings — Rubik, text — Nunito (both bundled, so the app looks the same offline).
 */
 :root {
-  --bg: #f7f3ea;
-  --surface: #fffdf8;
-  --surface-2: #f2ecdf;
-  --ink: #2a241d;
-  --ink-2: #756b5e;
-  --line: #e7dfcf;
-  --accent: #2f6f4e;
-  --accent-ink: #ffffff;
-  --accent-2: #e7f0e8;
-  --gold: #dd8f22;
-  --gold-ink: #8a5200;
-  --gold-2: #fbecd2;
-  --blue: #2f6fd0;
-  --blue-2: #e3edfb;
-  --blue-ink: #1d4f9c;
-  --danger: #c0392b;
-  --shadow: 0 1px 2px rgba(70, 45, 10, 0.05), 0 6px 18px -8px rgba(70, 45, 10, 0.18);
-  --radius: 18px;
-  --radius-sm: 13px;
+  --font: "Nunito Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-head: "Rubik Variable", "Nunito Variable", system-ui, sans-serif;
+  --radius: 20px;
+  --radius-sm: 14px;
   --tap: 44px;
-  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --label-book: #a07a4b;
   --label-best: #2e9b5f;
   --label-excellent: #3aa66c;
@@ -33,53 +17,66 @@
   --label-inaccuracy: #d9a21b;
   --label-mistake: #e07b20;
   --label-blunder: #d9452b;
-  color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #191714;
-    --surface: #24211d;
-    --surface-2: #1f1c19;
-    --ink: #eee8dc;
-    --ink-2: #a99f8f;
-    --line: #38332c;
-    --accent: #74c49a;
-    --accent-ink: #0f2419;
-    --accent-2: #233429;
-    --gold: #f0b04a;
-    --gold-ink: #f6c66e;
-    --gold-2: #3a2f1c;
-    --blue: #7fb0f5;
-    --blue-2: #1d2a3d;
-    --blue-ink: #a9c9f7;
-    --danger: #ef6f5e;
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 20px -10px rgba(0, 0, 0, 0.6);
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #191714;
-  --surface: #24211d;
-  --surface-2: #1f1c19;
-  --ink: #eee8dc;
-  --ink-2: #a99f8f;
-  --line: #38332c;
-  --accent: #74c49a;
-  --accent-ink: #0f2419;
-  --accent-2: #233429;
-  --gold: #f0b04a;
+/* The wolf: night blue. */
+:root,
+:root[data-animal="wolf"] {
+  --bg: #0c1524;
+  --surface: #132034;
+  --surface-2: #0f1a2b;
+  --surface-3: #1a2b44;
+  --ink: #eef3f8;
+  --ink-2: #9db0c6;
+  --line: #213450;
+  --accent: #2f80ed;
+  --accent-ink: #ffffff;
+  --accent-2: #17304f;
+  --gold: #f2b544;
   --gold-ink: #f6c66e;
-  --gold-2: #3a2f1c;
-  --blue: #7fb0f5;
-  --blue-2: #1d2a3d;
-  --blue-ink: #a9c9f7;
-  --danger: #ef6f5e;
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 20px -10px rgba(0, 0, 0, 0.6);
+  --gold-2: #2c2818;
+  --blue: #2f80ed;
+  --blue-2: #17304f;
+  --blue-ink: #8fbaf5;
+  --danger: #f07a6a;
+  --ok: #4cc38a;
+  --glass: rgba(12, 21, 36, 0.82);
+  --sq-light: #dce5ee;
+  --sq-dark: #7f96ac;
+  --frame: #0a1220;
+  --shadow: 0 14px 32px -20px rgba(0, 0, 0, 0.8);
   color-scheme: dark;
 }
 
-/* A child's profile: the same look, only larger touch targets. */
+/* The leopard: warm sand. */
+:root[data-animal="leo"] {
+  --bg: #f4ebda;
+  --surface: #fffbf3;
+  --surface-2: #f6ecdb;
+  --surface-3: #efe0c6;
+  --ink: #2a1f14;
+  --ink-2: #6f5c46;
+  --line: #e6d5b8;
+  --accent: #b5621a;
+  --accent-ink: #ffffff;
+  --accent-2: #f6e2c8;
+  --gold: #d9901f;
+  --gold-ink: #8a5200;
+  --gold-2: #fbecd2;
+  --blue: #2f6fd0;
+  --blue-2: #e3edfb;
+  --blue-ink: #1d4f9c;
+  --danger: #c0392b;
+  --ok: #2e8b57;
+  --glass: rgba(255, 250, 240, 0.9);
+  --sq-light: #f1ddb8;
+  --sq-dark: #b4834f;
+  --frame: #6b4a2b;
+  --shadow: 0 1px 2px rgba(70, 45, 10, 0.05), 0 10px 24px -14px rgba(70, 45, 10, 0.28);
+  color-scheme: light;
+}
+
+/* A child's profile: larger touch targets. */
 :root[data-profile="kid"] {
   --tap: 48px;
 }

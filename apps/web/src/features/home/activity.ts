@@ -1,16 +1,19 @@
 import { create } from 'zustand';
 
-/** What the board on the «Грати» screen holds. One tap switches it; there are no menus in between. */
-export type Activity = 'play' | 'puzzles' | 'coords';
-export const ACTIVITIES: readonly Activity[] = ['play', 'puzzles', 'coords'];
+/**
+ * What the board on «Граю» holds: a line of an adventure (a section of the library), a game against the computer,
+ * puzzles or «Знайди поле». One tap in «Мої пригоди» switches it; there are no menus in between.
+ */
+export type Activity = 'lines' | 'play' | 'puzzles' | 'coords';
+export const ACTIVITIES: readonly Activity[] = ['lines', 'play', 'puzzles', 'coords'];
 
 const KEY = 'sevenchess.home';
 function saved(): Activity {
   try {
     const a = (JSON.parse(localStorage.getItem(KEY) ?? '{}') as { activity?: string }).activity;
-    return ACTIVITIES.includes(a as Activity) ? (a as Activity) : 'play';
+    return ACTIVITIES.includes(a as Activity) ? (a as Activity) : 'lines';
   } catch {
-    return 'play';
+    return 'lines';
   }
 }
 

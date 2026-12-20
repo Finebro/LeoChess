@@ -1,13 +1,13 @@
 import type { Audience } from '@sevenchess/content';
 import { uuidv7 } from '@sevenchess/progress';
 import { create } from 'zustand';
+import type { Animal } from '../features/adventure/animals';
 
 /**
  * Profiles on this device. A parent account with child profiles comes with sync (Supabase, see ADR 0005);
  * until then profiles are local and every event already carries its profile id, so nothing changes later.
  */
 export type ProfileKind = 'kid' | 'adult';
-export type ThemePref = 'auto' | 'light' | 'dark';
 
 export interface Profile {
   id: string;
@@ -20,13 +20,14 @@ export const audienceOf = (p: Profile): Audience => (p.kind === 'kid' ? 'kids' :
 interface ProfilesState {
   profiles: Profile[];
   activeId: string;
-  theme: ThemePref;
+  /** The animal is the look of the app: the wolf — night blue (the default), the leopard — warm sand. */
+  animal: Animal;
   /** Sounds of moves and results (on by default). */
   sound: boolean;
   add(name: string, kind: ProfileKind): void;
   update(id: string, patch: Partial<Omit<Profile, 'id'>>): void;
   select(id: string): void;
-  setTheme(t: ThemePref): void;
+  setAnimal(a: Animal): void;
   setSound(on: boolean): void;
 }
 
@@ -48,7 +49,7 @@ function write(key: string, v: unknown): void {
   }
 }
 
-function initial(): Pick<ProfilesState, 'profiles' | 'activeId' | 'theme' | 'sound'> {
+function initial(): Pick<ProfilesState, 'profiles' | 'activeId' | 'animal' | 'sound'> {
   const saved = read<{ profiles: Profile[]; activeId: string }>(KEY);
   const profiles = saved.profiles?.length
     ? saved.profiles
@@ -56,8 +57,8 @@ function initial(): Pick<ProfilesState, 'profiles' | 'activeId' | 'theme' | 'sou
   const activeId = profiles.some((p) => p.id === saved.activeId)
     ? (saved.activeId as string)
     : (profiles[0] as Profile).id;
-  const ui = read<{ theme: ThemePref; sound: boolean }>(UI_KEY);
-  return { profiles, activeId, theme: ui.theme ?? 'auto', sound: ui.sound ?? true };
+  const ui = read<{ animal: Animal; sound: boolean }>(UI_KEY);
+  return { profiles, activeId, animal: ui.animal === 'leo' ? 'leo' : 'wolf', sound: ui.sound ?? true };
 }
 
 export const useProfiles = create<ProfilesState>((set, get) => ({
@@ -72,8 +73,8 @@ export const useProfiles = create<ProfilesState>((set, get) => ({
   select(id) {
     if (get().profiles.some((p) => p.id === id)) set({ activeId: id });
   },
-  setTheme(theme) {
-    set({ theme });
+  setAnimal(animal) {
+    set({ animal });
   },
   setSound(sound) {
     set({ sound });
@@ -82,7 +83,7 @@ export const useProfiles = create<ProfilesState>((set, get) => ({
 
 const persist = (s: ProfilesState) => {
   write(KEY, { profiles: s.profiles, activeId: s.activeId });
-  write(UI_KEY, { theme: s.theme, sound: s.sound });
+  write(UI_KEY, { animal: s.animal, sound: s.sound });
 };
 // Saved at once too: a first-visit profile must keep its id, or its progress would be orphaned on reload.
 persist(useProfiles.getState());

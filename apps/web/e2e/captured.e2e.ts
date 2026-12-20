@@ -19,7 +19,7 @@ async function boardFen(page: Page): Promise<string> {
 test('captured pieces and the material advantage are shown by the player bars', async ({ page }) => {
   test.setTimeout(120_000);
   await page.goto('./#play');
-  await page.locator('nav.tabs').getByRole('button', { name: /Грати/ }).click();
+  await page.getByRole('button', { name: /^Партія з комп/ }).click();
   await page.getByRole('button', { name: /Пішак/ }).click();
   await page.getByRole('button', { name: 'білими' }).click();
   await page.getByRole('button', { name: 'Без годинника' }).click();

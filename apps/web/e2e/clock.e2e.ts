@@ -5,7 +5,7 @@ test('a game with a 1-minute clock: time runs for the side to move, the flag end
 }) => {
   await page.clock.install();
   await page.goto('./#play');
-  await page.locator('nav.tabs').getByRole('button', { name: /Грати/ }).click();
+  await page.getByRole('button', { name: /^Партія з комп/ }).click();
   await page.getByRole('button', { name: /Пішак/ }).click();
   await page.getByRole('button', { name: 'білими' }).click();
   await page.getByRole('button', { name: '1 хв' }).click();
@@ -26,16 +26,11 @@ test('a game with a 1-minute clock: time runs for the side to move, the flag end
   await page.clock.runFor(56_000);
   await expect(page.getByRole('status')).toContainText('Час вийшов — поразка.');
   await expect(page.getByTestId('clock-w')).toHaveText('0,0');
-  // A lost game: the small Leo beside it is sad with the learner.
-  await expect(page.locator('.status [data-testid="leopard"]')).toHaveAttribute('data-mood', 'sad');
-  await page
-    .locator('nav.tabs')
-    .getByRole('button', { name: /Профіль/ })
-    .click();
+  await page.getByRole('button', { name: /Профіль/ }).click();
   await expect(page.getByText(/Партій: 1/)).toBeVisible();
 
   // The choice of the clock is kept for the next game.
-  await page.locator('nav.tabs').getByRole('button', { name: /Грати/ }).click();
+  await page.locator('nav.tabs').getByRole('button', { name: 'Граю' }).click();
   await page.getByRole('button', { name: 'Закрити партію' }).click();
   await expect(page.getByRole('button', { name: '1 хв' })).toHaveAttribute('aria-pressed', 'true');
 });
@@ -45,7 +40,7 @@ test('leaving the full-screen game puts it on hold: the clock stops, the game go
 }) => {
   await page.clock.install();
   await page.goto('./#play');
-  await page.locator('nav.tabs').getByRole('button', { name: /Грати/ }).click();
+  await page.getByRole('button', { name: /^Партія з комп/ }).click();
   await page.getByRole('button', { name: 'білими' }).click();
   await page.getByRole('button', { name: '3 хв' }).click();
   await page.getByRole('button', { name: 'Почати партію' }).click();

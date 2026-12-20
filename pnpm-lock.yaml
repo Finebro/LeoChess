@@ -35,6 +35,12 @@ importers:
       '@capacitor/ios':
         specifier: 8.7.1
         version: 8.7.1(@capacitor/core@8.7.1)
+      '@fontsource-variable/nunito':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@fontsource-variable/rubik':
+        specifier: 5.3.1
+        version: 5.3.1
       '@sevenchess/board':
         specifier: workspace:*
         version: link:../../packages/board
@@ -232,6 +238,12 @@ packages:
     resolution: {integrity: sha512-FQD0pshjQnU9KsysiGEdn9hkllna41SPTMCiX3Dj/9fN7mqOzPz+eJiQuukej/7mfJQAGVgMa9QDTfWlnhZ85w==}
     peerDependencies:
       '@capacitor/core': ^8.7.0
+
+  '@fontsource-variable/nunito@5.3.1':
+    resolution: {integrity: sha512-u19JtI1Qw2Hn0875WF1a3ggiLj+hy5pgS+/JDuYOh/YpzK9cOa4M+DyIWXveA23BMaPKXzacelgz7RSswOXjPQ==}
+
+  '@fontsource-variable/rubik@5.3.1':
+    resolution: {integrity: sha512-PfzyMlMNqx6JblIFiSv8p3YqDWubKu3HlriB5fy9R+GxsOJw7hUkxoDXxvewPhPmHW6DhIEVLvP+tJyk+cvCIA==}
 
   '@ionic/cli-framework-output@2.2.8':
     resolution: {integrity: sha512-TshtaFQsovB4NWRBydbNFawql6yul7d5bMiW1WYYf17hd99V6xdDdk3vtF51bw6sLkxON3bDQpWsnUc9/hVo3g==}
@@ -1325,6 +1337,10 @@ snapshots:
   '@capacitor/ios@8.7.1(@capacitor/core@8.7.1)':
     dependencies:
       '@capacitor/core': 8.7.1
+
+  '@fontsource-variable/nunito@5.3.1': {}
+
+  '@fontsource-variable/rubik@5.3.1': {}
 
   '@ionic/cli-framework-output@2.2.8':
     dependencies:

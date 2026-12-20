@@ -20,16 +20,13 @@ async function move(page: Page, uci: string) {
 async function openStudy(page: Page, id: string) {
   await page.goto('./#profile');
   await page.getByRole('button', { name: 'Дорослий' }).click();
-  await page
-    .locator('nav.tabs')
-    .getByRole('button', { name: /Дебюти/ })
-    .click();
+  await page.locator('nav.tabs').getByRole('button', { name: 'Граю' }).click();
   await page.getByRole('button', { name: /Етюди/ }).click();
   await page
     .getByRole('button', { name: new RegExp(`^${study(id).name}`) })
     .first()
     .click();
-  await page.getByRole('button', { name: /Розв’язувати етюд/ }).click();
+  await page.getByRole('tab', { name: 'Розв’язувати' }).click();
 }
 
 test('a study: the author’s wrong move is refuted, then the solution is found', async ({ page }) => {

@@ -1,0 +1,595 @@
+/*
+  «Граю» and «Колекція». A wide photo banner with a glass card; under it three columns — «Мої пригоди», the board,
+  the coach with today's goal and the secret card. Minimal: flat cards, thin borders, one accent, real photos.
+  ≥1180 px three columns; 760–1179 the board with the coach beside it and the list under the board; a phone —
+  one column: banner, board, coach, list, goal, secret card. Only transform/opacity move.
+*/
+
+/* ---- the banner ---- */
+.banner {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 210px;
+  margin: 0 0 18px;
+  padding: 18px;
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--surface-2);
+  isolation: isolate;
+}
+.banner-img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 45%;
+}
+.banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(5, 10, 18, 0.45), rgba(5, 10, 18, 0) 60%);
+}
+.banner-card {
+  max-width: 540px;
+  padding: 16px 22px 18px;
+  border-radius: 18px;
+  background: var(--glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.kick {
+  margin: 0 0 4px;
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.banner-title {
+  margin: 0;
+  font: 700 30px / 1.12 var(--font-head);
+  letter-spacing: -0.02em;
+}
+.banner-sub {
+  margin: 6px 0 0;
+  color: var(--ink-2);
+  font-size: 15px;
+}
+
+/* Leopard or wolf: two round photos in a glass capsule. */
+.animal-switch {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 4px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.banner .animal-switch {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+}
+.animal-switch button {
+  min-height: 38px;
+  gap: 8px;
+  padding: 3px 14px 3px 3px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--ink);
+  font-size: 14px;
+}
+.animal-switch button.on {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.animal-switch img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.profile .animal-switch {
+  align-self: start;
+  justify-self: start;
+  background: var(--surface-2);
+  backdrop-filter: none;
+}
+
+/* ---- three columns ---- */
+.adv-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "center" "trainer" "list" "goal" "secret";
+  align-items: start;
+}
+.adv-grid > .card,
+.adv-right > .card {
+  margin: 0;
+}
+.adv-list {
+  grid-area: list;
+}
+.adv-center {
+  grid-area: center;
+  min-width: 0;
+  padding: 14px;
+}
+.adv-right {
+  display: contents;
+}
+.trainer {
+  grid-area: trainer;
+}
+.goal {
+  grid-area: goal;
+}
+.secret {
+  grid-area: secret;
+}
+@media (min-width: 760px) {
+  .adv-grid {
+    grid-template-columns: minmax(0, 1fr) 290px;
+    grid-template-areas: "center side" "list side";
+  }
+  .adv-right {
+    grid-area: side;
+    display: grid;
+    gap: 16px;
+  }
+  .adv-right > .card {
+    grid-area: auto;
+  }
+}
+@media (min-width: 1180px) {
+  .adv-grid {
+    grid-template-columns: 290px minmax(0, 1fr) 300px;
+    grid-template-areas: "list center side";
+  }
+}
+@media (min-width: 1360px) {
+  .adv-grid {
+    grid-template-columns: 310px minmax(0, 1fr) 320px;
+    gap: 20px;
+  }
+}
+.adv-center .play {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.adv-center .board-col {
+  max-width: min(100%, 480px, calc(100dvh - 150px));
+  min-width: 0;
+}
+.adv-center .side-col {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+/* A game or a round in progress: only the board and its words, the old two-column layout. */
+.app.focus .banner,
+.app.focus .adv-list,
+.app.focus .adv-right {
+  display: none;
+}
+.app.focus .adv-grid {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "center";
+}
+.app.focus .adv-center {
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+@media (min-width: 900px) {
+  .app.focus .adv-center .play {
+    grid-template-columns: minmax(0, 1.25fr) minmax(300px, 1fr);
+  }
+  .app.focus .adv-center .board-col {
+    max-width: calc(100dvh - 40px);
+  }
+  .app.focus .adv-center .side-col {
+    max-width: none;
+  }
+}
+
+/* ---- «Мої пригоди» ---- */
+.adv-list h2,
+.goal h2,
+.secret h2 {
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+.adv-list > .small {
+  margin: -6px 0 10px;
+}
+.advs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.adv-item {
+  width: 100%;
+  min-height: 64px;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 8px 12px 8px 8px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  text-align: left;
+}
+.adv-item.on {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.adv-ic {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  background: var(--surface-3);
+  color: var(--ink);
+}
+.adv-item.on .adv-ic {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.adv-ic .pc {
+  display: block;
+  width: 34px;
+  height: 34px;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+.adv-tx {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+.adv-tx b {
+  font-size: 15px;
+  line-height: 1.2;
+}
+.adv-tx small {
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.meter.thin {
+  height: 4px;
+  margin-top: 4px;
+}
+.meter.thin i {
+  background: var(--accent);
+}
+.adv-more {
+  margin: 16px 0 8px;
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* The lines of the open section, under it. */
+.lib-lines {
+  list-style: none;
+  margin: 6px 0 4px;
+  padding: 0 0 0 14px;
+  display: grid;
+  gap: 2px;
+  border-left: 2px solid var(--line);
+  margin-left: 30px;
+}
+.lib-line {
+  width: 100%;
+  min-height: 40px;
+  justify-content: flex-start;
+  gap: 9px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 11px;
+  background: none;
+  font-weight: 650;
+  text-align: left;
+}
+.lib-line.on {
+  background: var(--accent-2);
+  color: var(--ink);
+}
+.lib-line-tx {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+}
+.lib-line .runs {
+  color: var(--ink-2);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink-2);
+}
+.dot.w {
+  background: #fff;
+}
+.dot.b {
+  background: #1c1c1c;
+}
+
+/* ---- the middle card: what to do with the line, the board ---- */
+.modes {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 2px;
+  margin: 0 0 10px;
+  padding: 4px;
+  border-radius: 15px;
+  background: var(--surface-2);
+}
+.modes button {
+  min-height: 40px;
+  padding: 6px 4px;
+  border: 0;
+  border-radius: 11px;
+  background: none;
+  color: var(--ink-2);
+  font-size: 14px;
+}
+.modes button.on {
+  background: var(--surface-3);
+  color: var(--ink);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.04) inset,
+    0 4px 10px -6px rgba(0, 0, 0, 0.5);
+}
+:root[data-animal="leo"] .modes button.on {
+  background: var(--surface);
+}
+@media (max-width: 380px) {
+  .modes button {
+    font-size: 12.5px;
+  }
+}
+.viewer .row.nav {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) minmax(0, 1.3fr);
+  margin: 10px 0 0;
+}
+
+/* ---- the coach, today's goal, the secret card ---- */
+.eyebrow {
+  margin: 0 0 10px;
+  color: var(--ink-2);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.trainer-who {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.trainer-who b {
+  font: 700 17px / 1.2 var(--font-head);
+}
+.face {
+  flex: none;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.bubble {
+  position: relative;
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  border-radius: 4px 16px 16px 16px;
+  background: var(--surface-2);
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+.bubble.praise {
+  background: var(--accent-2);
+  animation: bubble-in 0.35s ease-out;
+}
+.bubble.comfort {
+  background: var(--gold-2);
+  animation: bubble-in 0.35s ease-out;
+}
+@keyframes bubble-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+.slots {
+  list-style: none;
+  display: flex;
+  gap: 10px;
+  margin: 0 0 12px;
+  padding: 0;
+}
+.slots li {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  border: 2px dashed var(--line);
+}
+.slots li.on {
+  border: 0;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.goal p,
+.secret p {
+  margin: 0;
+}
+.secret {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+.secret-ph,
+.col-ph {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  margin: 0 0 10px;
+  border-radius: 14px;
+  aspect-ratio: 16 / 9;
+  background: var(--surface-2);
+}
+.secret-ph img,
+.col-ph img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.secret-ph.locked img,
+.col-card.locked img {
+  filter: blur(9px) brightness(0.7);
+  transform: scale(1.12);
+}
+.lock {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--glass);
+  color: var(--ink);
+}
+.lock .ic {
+  width: 24px;
+  height: 24px;
+}
+.secret p {
+  font-style: italic;
+}
+
+/* ---- «Колекція» ---- */
+.collection {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.col-head h1 {
+  margin: 4px 0 4px;
+  font-size: 28px;
+}
+.col-head p {
+  margin: 0 0 6px;
+}
+.col-got {
+  display: inline-block;
+  margin: 4px 0 16px;
+  padding: 4px 12px;
+  border-radius: 99px;
+  background: var(--gold-2);
+  color: var(--gold-ink);
+  font-weight: 800;
+}
+.col-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+.col-card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.col-card .col-ph {
+  aspect-ratio: 4 / 5;
+}
+.col-card b {
+  font: 700 17px / 1.2 var(--font-head);
+}
+.col-card p {
+  margin: 0;
+}
+.col-card .col-need {
+  margin-top: auto;
+  padding-top: 6px;
+  color: var(--accent);
+  font-weight: 800;
+  font-size: 13.5px;
+}
+
+/* ---- a phone ---- */
+@media (max-width: 759px) {
+  .banner {
+    min-height: 0;
+    margin-bottom: 12px;
+    padding: 120px 10px 10px;
+    border-radius: 20px;
+  }
+  .banner-card {
+    padding: 12px 14px 14px;
+  }
+  .banner-title {
+    font-size: 22px;
+  }
+  .banner-sub {
+    font-size: 13.5px;
+  }
+  .banner .animal-switch {
+    top: 10px;
+    right: 10px;
+  }
+  .adv-center {
+    padding: 10px;
+  }
+}
+@media (max-width: 459px) {
+  .animal-switch button {
+    padding: 3px;
+  }
+  .banner .animal-switch span {
+    display: none;
+  }
+  .kick {
+    font-size: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bubble.praise,
+  .bubble.comfort {
+    animation: none;
+  }
+}

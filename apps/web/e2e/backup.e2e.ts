@@ -38,7 +38,7 @@ test('progress goes to another device in a file; opening it again adds nothing',
   const a = await one.newPage();
   await a.goto('./#profile');
   await giveCrystals(a, 40);
-  await expect(a.getByTestId('crystals')).toHaveText('40');
+  await expect(a.getByTestId('stars')).toHaveText('40');
   const [download] = await Promise.all([
     a.waitForEvent('download'),
     a.getByRole('button', { name: /Зберегти у файл/ }).click(),
@@ -51,14 +51,14 @@ test('progress goes to another device in a file; opening it again adds nothing',
   const two = await browser.newContext(info.project.use);
   const b = await two.newPage();
   await b.goto('./#profile');
-  await expect(b.getByTestId('crystals')).toHaveText('0');
+  await expect(b.getByTestId('stars')).toHaveText('0');
   await b.locator('#backup-file').setInputFiles(file);
   await expect(b.getByTestId('backup-status')).toHaveText('Додано подій: 1.');
-  await expect(b.getByTestId('crystals')).toHaveText('40');
+  await expect(b.getByTestId('stars')).toHaveText('40');
   await b.locator('#backup-file').setInputFiles(file);
   await expect(b.getByTestId('backup-status')).toHaveText('Усе з цього файлу вже є.');
   await b.reload();
-  await expect(b.getByTestId('crystals')).toHaveText('40');
+  await expect(b.getByTestId('stars')).toHaveText('40');
 
   // Any other file is refused with a plain message.
   await b.locator('#backup-file').setInputFiles({

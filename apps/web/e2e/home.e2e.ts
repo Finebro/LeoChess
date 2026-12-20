@@ -3,13 +3,21 @@ import { expect, test } from '@playwright/test';
 
 const mate1 = readFileSync(new URL('./fixtures/puzzle_mate1.json', import.meta.url), 'utf8');
 
-test('the first screen: a ready board, Leo, and the choice beside it', async ({ page }, info) => {
+test('the first screen: the banner, a line ready on the board, the coach and the adventures', async ({
+  page,
+}, info) => {
   await page.goto('./');
-  // Nothing to choose first: the board is set up for a game.
+  // Nothing to choose first: a line of the first adventure is on the board, its name on the banner.
   await expect(page.locator('.board-host .pc')).toHaveCount(32);
-  await expect(page.getByRole('button', { name: /^Партія/ })).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.getByRole('button', { name: 'Почати партію' })).toBeVisible();
-  await expect(page.getByTestId('coach-say')).toContainText('Почати');
+  await expect(page.locator('.banner-title')).not.toBeEmpty();
+  await expect(page.locator('.lib-line[aria-current="true"]')).toHaveCount(1);
+  await expect(page.getByRole('tab', { name: 'Дивлюсь' })).toHaveAttribute('aria-selected', 'true');
+  await expect(page.getByText('Вовчик Вітер')).toBeVisible();
+  await expect(page.getByText('Мета на сьогодні')).toBeVisible();
+  await expect(page.getByText('Таємна картка')).toBeVisible();
+  // No cartoon and no shop any more.
+  await expect(page.getByTestId('leopard')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: /Магазин/ })).toHaveCount(0);
   // The sections: at the top on a wide screen, at the bottom on a phone.
   const nav = await page.locator('nav.tabs').boundingBox();
   const vh = page.viewportSize()?.height ?? 0;
@@ -20,17 +28,14 @@ test('the first screen: a ready board, Leo, and the choice beside it', async ({ 
     document.documentElement.clientWidth,
   ]);
   expect(sw).toBeLessThanOrEqual(cw);
-
-  // Leo waves hello when he first appears; tapping him: he shows «окей» with his paw, then rests again.
-  const leo = page.getByTestId('leopard').first();
-  await expect(leo).toHaveAttribute('data-mood', 'hi');
-  await expect(leo).toHaveAttribute('data-mood', 'idle');
-  await page.locator('.leo-btn').first().click();
-  await expect(leo).toHaveAttribute('data-mood', 'ok');
-  await expect(leo).toHaveAttribute('data-mood', 'idle', { timeout: 5000 });
+  // «Партія»: the game is set up; the coach says what to do.
+  await page.getByRole('button', { name: /^Партія з комп/ }).click();
+  await expect(page.getByRole('button', { name: 'Почати партію' })).toBeVisible();
+  await expect(page.getByTestId('coach-say')).toContainText('Почати');
+  await expect(page.locator('.banner-title')).toHaveText('Зіграй партію');
 });
 
-test('a solved puzzle: Leo cheers and the choice is remembered', async ({ page }) => {
+test('a solved puzzle: the coach cheers and the choice is remembered', async ({ page }) => {
   await page.route('https://lichess.org/api/puzzle/**', (route) =>
     route.fulfill({ contentType: 'application/json', body: mate1 }),
   );
@@ -41,68 +46,59 @@ test('a solved puzzle: Leo cheers and the choice is remembered', async ({ page }
   await page.locator('.board-host .sq[data-sq="d7"]').click();
   await page.locator('.board-host .sq[data-sq="d5"]').click();
   await expect(page.getByRole('status')).toContainText('Розв’язано!');
-  await expect(page.getByTestId('leopard').first()).toHaveAttribute('data-mood', 'ok');
   await expect(page.getByTestId('coach-say')).toContainText(/Окей|Супер|Чудово/);
   await page.reload();
   await expect(page.getByRole('button', { name: /^Задачі/ })).toHaveAttribute('aria-pressed', 'true');
 });
 
-test('a wrong move: Leo is sad and comforts, then cheers for the right one', async ({ page }) => {
+test('a wrong move: the coach comforts, then cheers for the right one', async ({ page }) => {
   await page.route('https://lichess.org/api/puzzle/**', (route) =>
     route.fulfill({ contentType: 'application/json', body: mate1 }),
   );
   await page.goto('./');
   await page.getByRole('button', { name: /^Задачі/ }).click();
   await expect(page.getByRole('status')).toContainText('Знайди найкращий хід');
-  const leo = page.getByTestId('leopard').first();
   await page.locator('.board-host .sq[data-sq="d7"]').click();
   await page.locator('.board-host .sq[data-sq="d6"]').click();
-  await expect(leo).toHaveAttribute('data-mood', 'sad');
   await expect(page.getByTestId('coach-say')).toContainText(
-    /Нічого страшного|Подумаймо|промахуються|Не сумуй/,
+    /Нічого страшного|Подумаймо|помиляються|Не сумуй/,
   );
   await page.locator('.board-host .sq[data-sq="d7"]').click();
   await page.locator('.board-host .sq[data-sq="d5"]').click();
-  await expect(leo).toHaveAttribute('data-mood', 'ok');
+  await expect(page.getByTestId('coach-say')).toContainText(/Окей|Супер|Чудово/);
 });
 
-test('a game: small Leo beside it thinks while the computer picks a move', async ({ page }) => {
+test('leopard or wolf: chosen on the banner, the whole look follows, kept after a reload', async ({
+  page,
+}) => {
   await page.goto('./');
-  await page.getByRole('button', { name: 'білими' }).click();
-  await page.getByRole('button', { name: 'Почати партію' }).click();
-  const mini = page.locator('.status [data-testid="leopard"]');
-  await expect(mini).toHaveAttribute('data-mood', 'idle');
-  // Every mood the small Leo shows is written down: the computer's move can be quick.
-  await page.evaluate(() => {
-    const seen: string[] = [];
-    (window as unknown as { moods: string[] }).moods = seen;
-    const note = () => {
-      const m = document.querySelector('.status [data-testid="leopard"]')?.getAttribute('data-mood');
-      if (m && seen.at(-1) !== m) seen.push(m);
-    };
-    new MutationObserver(note).observe(document.body, { subtree: true, childList: true, attributes: true });
-  });
-  // 1.a3 is not in the opening book: the engine has to think.
-  await page.locator('.board-host .sq[data-sq="a2"]').click();
-  await page.locator('.board-host .sq[data-sq="a3"]').click();
-  await expect(page.locator('.moves li .mv')).toHaveCount(2, { timeout: 20_000 });
-  await expect(mini).toHaveAttribute('data-mood', 'idle');
-  expect(await page.evaluate(() => (window as unknown as { moods: string[] }).moods)).toContain('think');
-});
-
-test('light or dark: chosen in the profile, kept after a reload', async ({ page }) => {
-  await page.goto('./#profile');
   const html = page.locator('html');
-  await expect(html).not.toHaveAttribute('data-theme', /./);
-  await page.getByRole('button', { name: 'Темне' }).click();
-  await expect(html).toHaveAttribute('data-theme', 'dark');
+  await expect(html).toHaveAttribute('data-animal', 'wolf');
+  await page.getByRole('button', { name: 'Леопард' }).click();
+  await expect(html).toHaveAttribute('data-animal', 'leo');
+  await expect(page.getByText('Леопардик Лео')).toBeVisible();
   await page.reload();
-  await expect(html).toHaveAttribute('data-theme', 'dark');
-  await page.getByRole('button', { name: 'Як у системі' }).click();
-  await expect(html).not.toHaveAttribute('data-theme', /./);
+  await expect(html).toHaveAttribute('data-animal', 'leo');
+  await page.goto('./#profile');
+  await page.getByRole('button', { name: 'Вовк' }).click();
+  await expect(html).toHaveAttribute('data-animal', 'wolf');
 });
 
-test('«Дебюти» open with a line on the board; the list beside it; the last line is remembered', async ({
+test('«Колекція»: locked cards are riddles; a passed line opens the first photo', async ({ page }) => {
+  await page.goto('./#collection');
+  await expect(page.getByTestId('col-got')).toHaveText('Відкрито 0 з 4');
+  await expect(page.getByText('Хтось маленький і плямистий')).toBeVisible();
+  await page.evaluate(() =>
+    localStorage.setItem('openingTrainer', JSON.stringify({ 'ita-piano': { runs: 1, best: 0 } })),
+  );
+  await page.goto('./#profile');
+  await page.getByRole('button', { name: /Перенести прогрес/ }).click();
+  await page.locator('nav.tabs').getByRole('button', { name: 'Колекція' }).click();
+  await expect(page.getByTestId('col-got')).toHaveText('Відкрито 1 з 4');
+  await expect(page.getByText('Леопардята народжуються сліпими')).toBeVisible();
+});
+
+test('lines open with one on the board; the list beside it; the last line is remembered', async ({
   page,
 }) => {
   await page.goto('./#library');
@@ -111,7 +107,7 @@ test('«Дебюти» open with a line on the board; the list beside it; the la
   await expect(page.locator('.lib-line[aria-current="true"]')).toHaveCount(1);
   await page.getByRole('button', { name: /Атакуючі мініатюри/ }).click();
   await page.getByRole('button', { name: /Дитячий мат/ }).click();
-  await expect(page.getByRole('heading', { name: 'Дитячий мат' })).toBeVisible();
+  await expect(page.locator('.banner-title')).toContainText('Дитячий мат');
   await page.reload();
-  await expect(page.getByRole('heading', { name: 'Дитячий мат' })).toBeVisible();
+  await expect(page.locator('.banner-title')).toContainText('Дитячий мат');
 });

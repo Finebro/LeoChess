@@ -26,7 +26,7 @@ test.beforeEach(async ({ page }) => {
 test('training a line: a wrong move, hints, the finish is recorded', async ({ page }) => {
   await page.getByRole('button', { name: /Атакуючі мініатюри/ }).click();
   await page.getByRole('button', { name: /Дитячий мат/ }).click();
-  await page.getByRole('button', { name: /Тренувати/ }).click();
+  await page.getByRole('tab', { name: 'Граю' }).click();
   await expect(page.getByText('Твій хід!')).toBeVisible();
 
   // A move that is not in the line counts as a mistake; the position stays.
@@ -135,9 +135,9 @@ test('the path opens the line to train and gives crystals for it', async ({ page
   await page.reload();
   const go = page.getByRole('button', { name: /Тренувати «Джуоко піано/ });
   await expect(go).toBeVisible();
-  await expect(page.getByTestId('crystals')).toHaveText('35');
+  await expect(page.getByTestId('stars')).toHaveText('35');
   await go.click();
-  await expect(page.getByRole('heading', { name: /Джуоко піано/ })).toBeVisible();
+  await expect(page.locator('.banner-title')).toContainText('Джуоко піано');
 
   const ucis = [
     'e2e4',
@@ -173,8 +173,8 @@ test('the path opens the line to train and gives crystals for it', async ({ page
     await expect(page.getByTestId('train-progress')).toHaveText(`Хід ${i + 2} з ${all.length}`);
   }
   await expect(page.getByTestId('train-done')).toContainText('без помилок');
-  await expect(page.getByText('+15 💎')).toBeVisible();
-  await expect(page.getByTestId('crystals')).toHaveText('50');
-  await page.getByRole('button', { name: /Шлях/ }).click();
+  await expect(page.getByText('+15 ★')).toBeVisible();
+  await expect(page.getByTestId('stars')).toHaveText('50');
+  await page.getByRole('button', { name: /Моя стежка/ }).click();
   await expect(page.locator('.node.done', { hasText: 'Джуоко піано' })).toBeVisible();
 });
