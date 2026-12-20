@@ -420,3 +420,113 @@ fieldset.levels.compact {
     order: -1;
   }
 }
+
+/* ---- «Дебюти»: a line on the board, the list beside it ---- */
+.libwrap {
+  display: grid;
+  gap: 12px;
+}
+.lib-stage {
+  min-width: 0;
+}
+.lib-bar {
+  display: grid;
+  grid-template-columns: var(--tap) minmax(0, 1fr) var(--tap);
+  gap: 6px;
+}
+.lib-bar > button {
+  padding: 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+.lib-bar .lib-bar-name {
+  display: grid;
+  justify-items: center;
+  padding: 2px 8px;
+  font-size: 1rem;
+  line-height: 1.2;
+  min-width: 0;
+}
+.lib-bar-name b,
+.lib-bar-name small {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lib-bar-name small {
+  color: var(--ink-2);
+  font-weight: 600;
+}
+.lib-side h2 {
+  margin-top: 0;
+}
+.lib-secs,
+.lib-lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.lib-lines {
+  margin: 6px 0 8px 10px;
+  gap: 4px;
+}
+.lib-sec,
+.lib-line {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  padding: 6px 12px;
+}
+.lib-sec {
+  justify-content: space-between;
+  font-size: 1rem;
+}
+.lib-sec small {
+  color: var(--ink-2);
+  font-weight: 700;
+}
+.lib-sec.on {
+  border-color: var(--accent);
+}
+.lib-line {
+  min-height: 40px;
+  border-color: transparent;
+  background: none;
+}
+.lib-line-tx {
+  flex: 1;
+  display: grid;
+  min-width: 0;
+}
+.lib-line .runs {
+  color: var(--ink-2);
+  font-size: 0.8rem;
+}
+.lib-line.on {
+  background: var(--soft, var(--surface-2));
+  border-color: var(--accent);
+  font-weight: 700;
+}
+@media (min-width: 1000px) {
+  .libwrap {
+    grid-template-columns: 280px minmax(0, 1fr);
+    align-items: start;
+    gap: 20px;
+  }
+  .lib-bar {
+    display: none;
+  }
+  .lib-side {
+    order: -1;
+    position: sticky;
+    top: 76px;
+    max-height: calc(100dvh - 96px);
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+}

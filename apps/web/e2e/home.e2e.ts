@@ -57,3 +57,17 @@ test('themes: Leopard by default, Classic in the profile, kept after a reload', 
   await page.getByRole('button', { name: /Леопард сонячна/ }).click();
   await expect(html).toHaveAttribute('data-skin', 'leo');
 });
+
+test('«Дебюти» open with a line on the board; the list beside it; the last line is remembered', async ({
+  page,
+}) => {
+  await page.goto('./#library');
+  // No list to dig through first: the first line is already on the board.
+  await expect(page.locator('.board-host .pc')).toHaveCount(32);
+  await expect(page.locator('.lib-line[aria-current="true"]')).toHaveCount(1);
+  await page.getByRole('button', { name: /Атакуючі мініатюри/ }).click();
+  await page.getByRole('button', { name: /Дитячий мат/ }).click();
+  await expect(page.getByRole('heading', { name: 'Дитячий мат' })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'Дитячий мат' })).toBeVisible();
+});
