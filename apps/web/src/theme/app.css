@@ -923,3 +923,109 @@ input {
   font-size: 0.85rem;
   color: var(--ink-2);
 }
+
+/* Chat with Claude (only inside Claude) */
+.chat-fab {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right, 0px));
+  bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  z-index: 30;
+  border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+.chat-panel {
+  position: fixed;
+  z-index: 40;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: min(75vh, 640px);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px max(12px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px))
+    max(12px, env(safe-area-inset-left, 0px));
+  background: var(--surface);
+  border-top: 1px solid var(--line, rgba(127, 127, 127, 0.35));
+  box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.2);
+}
+@media (min-width: 900px) {
+  .chat-panel {
+    left: auto;
+    top: 0;
+    width: 380px;
+    height: auto;
+    border-top: 0;
+    border-left: 1px solid var(--line, rgba(127, 127, 127, 0.35));
+  }
+}
+.chat-head {
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 4px;
+}
+.chat-head button {
+  white-space: nowrap;
+  padding-inline: 8px;
+}
+.chat-head b {
+  margin-right: auto;
+}
+.chat-sees {
+  margin: 0;
+}
+.chat-log {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cm .cb {
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  overflow-wrap: anywhere;
+}
+.cm .cb p {
+  margin: 0 0 0.4em;
+}
+.cm .cb p:last-child {
+  margin-bottom: 0;
+}
+.cm.u {
+  align-self: flex-end;
+  max-width: 85%;
+  text-align: right;
+}
+.cm.u .cb {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.cm.a {
+  max-width: 95%;
+}
+.cm.err .cb {
+  border: 1px solid #c0392b;
+}
+.chat-quick {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chat-quick button {
+  font-size: 0.85rem;
+  min-height: 32px;
+}
+.chat-form {
+  display: flex;
+  gap: 6px;
+}
+.chat-form textarea {
+  flex: 1;
+  min-width: 0;
+  resize: none;
+  font: inherit;
+  padding: 8px;
+  border-radius: var(--radius-sm);
+}

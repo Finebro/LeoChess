@@ -7,6 +7,8 @@ import { useProgress } from '../../app/services';
 import { sound } from '../../app/sound';
 import { Board } from '../../components/Board';
 import { t } from '../../i18n';
+import { lineScene } from '../chat/scenes';
+import { useChatScene } from '../chat/store';
 import {
   hint,
   hintSquares,
@@ -50,6 +52,12 @@ export function LineTrainer({ section, line, next, onView, onNext, back }: Props
 
   const fen = fens[s.ply] as string;
   const myTurn = learnersTurn(line, s);
+  useChatScene(
+    useMemo(
+      () => lineScene({ section, line, ply: s.ply, fen, mode: 'train', myTurn }),
+      [section, line, s.ply, fen, myTurn],
+    ),
+  );
   const legal = useMemo(() => (myTurn ? legalUcis(fen) : []), [fen, myTurn]);
 
   // The opponent's moves come from the line, after a short pause.

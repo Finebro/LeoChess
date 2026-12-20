@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import { ChatPanel } from '../features/chat/ChatPanel';
+import { detectClaude } from '../features/chat/store';
 import { useCoords } from '../features/coords/game';
 import { DrillsScreen } from '../features/drills/DrillsScreen';
 import { useDrills } from '../features/drills/drills';
@@ -45,6 +47,7 @@ export function App() {
 
   useEffect(() => {
     void loadContent();
+    detectClaude();
     const onHash = () => {
       const h = tabFromHash();
       if (h) setTab(h);
@@ -102,6 +105,7 @@ export function App() {
           </button>
         ))}
       </nav>
+      <ChatPanel hidden={tab === 'drills' && drill === 'coords' && coordsOn} />
       <footer className="foot">
         {t('app.preview')} · <a href="../">{t('app.legacy')}</a> · Stockfish — GPL v3
       </footer>

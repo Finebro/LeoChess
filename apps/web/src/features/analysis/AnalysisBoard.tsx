@@ -10,6 +10,8 @@ import { Board } from '../../components/Board';
 import { checkSquare } from '../../components/check';
 import type { PromoPiece } from '../../components/Promotion';
 import { t } from '../../i18n';
+import { analysisScene } from '../chat/scenes';
+import { useChatScene } from '../chat/store';
 import { type EvalLike, type Explanation, explainMove, markOf, type Reason } from './explain';
 import { loadVariations, saveVariations } from './saved';
 import {
@@ -23,6 +25,7 @@ import {
   mainMoveInstead,
   moveLabel,
   nodeAt,
+  pathTo,
   play as playMove,
   remove,
   rows,
@@ -108,6 +111,19 @@ export function AnalysisBoard({ section, line, startPly, back }: Props) {
   const node = nodeAt(tree, cur) ?? (tree.nodes[0] as AnNode);
   const parent = nodeAt(tree, node.parent);
   const legal = useMemo(() => legalUcis(node.fen), [node.fen]);
+  useChatScene(
+    useMemo(
+      () =>
+        analysisScene({
+          section,
+          line,
+          start: (tree.nodes[0] as AnNode).fen,
+          sans: pathTo(tree, node.id).map((n) => n.san),
+          fen: node.fen,
+        }),
+      [section, line, tree, node],
+    ),
+  );
 
   // The engine looks at the position on screen; for a variation also at the position before it (to explain).
   useEffect(() => {
