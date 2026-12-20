@@ -32,15 +32,15 @@ const Name = ({ sq }: { sq: string }) => (
   </b>
 );
 
-export function CoordsScreen({ back }: { back(): void }) {
+export function CoordsScreen() {
   const phase = useCoords((s) => s.phase);
   const leave = useCoords((s) => s.leave);
   // Leaving the screen stops the round.
   useEffect(() => () => leave(), [leave]);
-  return phase === 'setup' ? <Setup back={back} /> : <Game />;
+  return phase === 'setup' ? <Setup /> : <Game />;
 }
 
-function Setup({ back }: { back(): void }) {
+function Setup() {
   const { prefs, setPrefs, start } = useCoords();
   const stats = useProgress((s) => s.snap?.stats);
   const records = (['w', 'b'] as const).flatMap((side) => {
@@ -59,67 +59,77 @@ function Setup({ back }: { back(): void }) {
     ['random', t('coords.random')],
   ];
   return (
-    <section className="coords-setup">
-      <button type="button" className="ghost back" onClick={back}>
-        ← {t('drills.title')}
-      </button>
-      <h1>{t('coords.title')}</h1>
-      <p className="muted">{t('coords.how')}</p>
-      <h2>{t('coords.mode')}</h2>
-      <div className="levels">
-        {(['calm', 'time'] as const).map((m) => (
-          <button
-            type="button"
-            key={m}
-            className={`chip${prefs.mode === m ? ' on' : ''}`}
-            aria-pressed={prefs.mode === m}
-            onClick={() => setPrefs({ mode: m })}
-          >
-            <b>{t(m === 'calm' ? 'coords.calm' : 'coords.time')}</b>
-            <small>{t(m === 'calm' ? 'coords.calmAbout' : 'coords.timeAbout')}</small>
-          </button>
-        ))}
-      </div>
-      <h2>{t('coords.side')}</h2>
-      <div className="row seg">
-        {sides.map(([v, label]) => (
-          <button
-            type="button"
-            key={v}
-            className={`chip${prefs.side === v ? ' on' : ''}`}
-            aria-pressed={prefs.side === v}
-            onClick={() => setPrefs({ side: v })}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
-      <label className="toggle">
-        <input
-          type="checkbox"
-          checked={prefs.labels}
-          onChange={(e) => setPrefs({ labels: e.target.checked })}
+    <section className="play coords-setup">
+      <div className="board-col">
+        {/* The board as the round will show it: the side, the letters and the pieces follow the choices. */}
+        <Board
+          fen={prefs.pieces ? START_FEN : EMPTY}
+          orientation={prefs.side === 'b' ? 'b' : 'w'}
+          coordinates={prefs.labels}
+          interactive={false}
+          canDrag={() => false}
+          label={t('coords.title')}
         />
-        {t('coords.labels')}
-      </label>
-      <label className="toggle">
-        <input
-          type="checkbox"
-          checked={prefs.pieces}
-          onChange={(e) => setPrefs({ pieces: e.target.checked })}
-        />
-        {t('coords.pieces')}
-      </label>
-      {records.length > 0 && (
-        <ul className="records">
-          {records.map((r) => (
-            <li key={r}>🏆 {r}</li>
+      </div>
+      <div className="side-col">
+        <h1>{t('coords.title')}</h1>
+        <p className="muted">{t('coords.how')}</p>
+        <h2>{t('coords.mode')}</h2>
+        <div className="levels">
+          {(['calm', 'time'] as const).map((m) => (
+            <button
+              type="button"
+              key={m}
+              className={`chip${prefs.mode === m ? ' on' : ''}`}
+              aria-pressed={prefs.mode === m}
+              onClick={() => setPrefs({ mode: m })}
+            >
+              <b>{t(m === 'calm' ? 'coords.calm' : 'coords.time')}</b>
+              <small>{t(m === 'calm' ? 'coords.calmAbout' : 'coords.timeAbout')}</small>
+            </button>
           ))}
-        </ul>
-      )}
-      <button type="button" className="primary big-btn" onClick={() => start()}>
-        {t('coords.start')}
-      </button>
+        </div>
+        <h2>{t('coords.side')}</h2>
+        <div className="row seg">
+          {sides.map(([v, label]) => (
+            <button
+              type="button"
+              key={v}
+              className={`chip${prefs.side === v ? ' on' : ''}`}
+              aria-pressed={prefs.side === v}
+              onClick={() => setPrefs({ side: v })}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        <label className="toggle">
+          <input
+            type="checkbox"
+            checked={prefs.labels}
+            onChange={(e) => setPrefs({ labels: e.target.checked })}
+          />
+          {t('coords.labels')}
+        </label>
+        <label className="toggle">
+          <input
+            type="checkbox"
+            checked={prefs.pieces}
+            onChange={(e) => setPrefs({ pieces: e.target.checked })}
+          />
+          {t('coords.pieces')}
+        </label>
+        {records.length > 0 && (
+          <ul className="records">
+            {records.map((r) => (
+              <li key={r}>🏆 {r}</li>
+            ))}
+          </ul>
+        )}
+        <button type="button" className="primary big-btn" onClick={() => start()}>
+          {t('coords.start')}
+        </button>
+      </div>
     </section>
   );
 }

@@ -5,7 +5,7 @@ import type { NodeStatus } from '@sevenchess/progress';
 import { useContent, useProgress } from '../../app/services';
 import { t } from '../../i18n';
 import { useCoords } from '../coords/game';
-import { useDrills } from '../drills/drills';
+import { useHome } from '../home/activity';
 import { useLibraryNav } from '../library/nav';
 import { usePuzzles } from '../puzzles/store';
 
@@ -16,16 +16,16 @@ function solvePuzzles(task: TaskSpec) {
     difficulty: 'easiest',
     theme: typeof task.params.theme === 'string' ? task.params.theme : '',
   });
-  useDrills.getState().open('puzzles');
-  location.hash = 'drills';
+  useHome.getState().open('puzzles');
+  location.hash = 'play';
   void z.next();
 }
 
 /** Opens «Знайди поле» in the mode the task asks for. */
 function playCoords(task: TaskSpec) {
   useCoords.getState().setPrefs({ mode: task.params.mode === 'time' ? 'time' : 'calm' });
-  useDrills.getState().open('coords');
-  location.hash = 'drills';
+  useHome.getState().open('coords');
+  location.hash = 'play';
 }
 
 /** Lines a task asks to train that are not trained well enough yet (or all of them, if none is left). */

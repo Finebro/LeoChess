@@ -20,7 +20,7 @@ async function hitTarget(page: Page): Promise<string> {
 test('the path opens «Знайди поле»: 20 calm squares finish the first node', async ({ page }) => {
   await page.goto('./#path');
   await page.getByRole('button', { name: /Грати «Знайди поле»/ }).click();
-  await expect(page.getByRole('heading', { name: 'Знайди поле' })).toBeVisible();
+  await expect(page.getByRole('button', { name: /^Знайди поле/ })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByRole('button', { name: /Спокійно/ })).toHaveAttribute('aria-pressed', 'true');
   await page.getByRole('button', { name: 'Почати!' }).click();
   // The round takes the whole screen; a countdown first.

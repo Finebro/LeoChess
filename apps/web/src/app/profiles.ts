@@ -8,6 +8,9 @@ import { create } from 'zustand';
  */
 export type ProfileKind = 'kid' | 'adult';
 export type ThemePref = 'auto' | 'light' | 'dark';
+/** The look of the whole app: an animal teacher's world (more animals will come) or a calm classic one. */
+export type Skin = 'leo' | 'classic';
+export const SKINS: readonly Skin[] = ['leo', 'classic'];
 
 export interface Profile {
   id: string;
@@ -21,12 +24,14 @@ interface ProfilesState {
   profiles: Profile[];
   activeId: string;
   theme: ThemePref;
+  skin: Skin;
   /** Sounds of moves and results (on by default). */
   sound: boolean;
   add(name: string, kind: ProfileKind): void;
   update(id: string, patch: Partial<Omit<Profile, 'id'>>): void;
   select(id: string): void;
   setTheme(t: ThemePref): void;
+  setSkin(s: Skin): void;
   setSound(on: boolean): void;
 }
 
@@ -48,7 +53,7 @@ function write(key: string, v: unknown): void {
   }
 }
 
-function initial(): Pick<ProfilesState, 'profiles' | 'activeId' | 'theme' | 'sound'> {
+function initial(): Pick<ProfilesState, 'profiles' | 'activeId' | 'theme' | 'skin' | 'sound'> {
   const saved = read<{ profiles: Profile[]; activeId: string }>(KEY);
   const profiles = saved.profiles?.length
     ? saved.profiles
@@ -56,8 +61,9 @@ function initial(): Pick<ProfilesState, 'profiles' | 'activeId' | 'theme' | 'sou
   const activeId = profiles.some((p) => p.id === saved.activeId)
     ? (saved.activeId as string)
     : (profiles[0] as Profile).id;
-  const ui = read<{ theme: ThemePref; sound: boolean }>(UI_KEY);
-  return { profiles, activeId, theme: ui.theme ?? 'auto', sound: ui.sound ?? true };
+  const ui = read<{ theme: ThemePref; skin: Skin; sound: boolean }>(UI_KEY);
+  const skin = SKINS.includes(ui.skin as Skin) ? (ui.skin as Skin) : 'leo';
+  return { profiles, activeId, theme: ui.theme ?? 'auto', skin, sound: ui.sound ?? true };
 }
 
 export const useProfiles = create<ProfilesState>((set, get) => ({
@@ -75,6 +81,9 @@ export const useProfiles = create<ProfilesState>((set, get) => ({
   setTheme(theme) {
     set({ theme });
   },
+  setSkin(skin) {
+    set({ skin });
+  },
   setSound(sound) {
     set({ sound });
   },
@@ -82,7 +91,7 @@ export const useProfiles = create<ProfilesState>((set, get) => ({
 
 const persist = (s: ProfilesState) => {
   write(KEY, { profiles: s.profiles, activeId: s.activeId });
-  write(UI_KEY, { theme: s.theme, sound: s.sound });
+  write(UI_KEY, { theme: s.theme, skin: s.skin, sound: s.sound });
 };
 // Saved at once too: a first-visit profile must keep its id, or its progress would be orphaned on reload.
 persist(useProfiles.getState());

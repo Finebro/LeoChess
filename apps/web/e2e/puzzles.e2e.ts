@@ -23,8 +23,8 @@ test('a puzzle with a reply: wrong move, hint, solved — not clean', async ({ p
   await mockLichess(page, 'fork');
   await page.goto('./#drills');
   await page.getByRole('button', { name: /Задачі/ }).click();
+  await page.locator('.puz-themes summary').click();
   await page.getByRole('button', { name: /Вилка/ }).click();
-  await page.getByRole('button', { name: 'Почати' }).click();
   await expect(page.getByRole('status')).toContainText('Знайди найкращий хід за білих');
   await expect(page.getByTestId('puz-info')).toContainText('Рейтинг задачі 1345');
 
@@ -53,7 +53,6 @@ test('without the internet: a clear message, «Наступна» tries again', 
   );
   await page.goto('./#drills');
   await page.getByRole('button', { name: /Задачі/ }).click();
-  await page.getByRole('button', { name: 'Почати' }).click();
   await expect(page.getByRole('status')).toContainText('потрібен інтернет');
   online = true;
   await page.getByRole('button', { name: /Наступна/ }).click();
@@ -117,7 +116,6 @@ test('promotion: the learner chooses the piece; Escape cancels; the piece must m
   await mockLichess(page, 'promo');
   await page.goto('./#drills');
   await page.getByRole('button', { name: /Задачі/ }).click();
-  await page.getByRole('button', { name: 'Почати' }).click();
   await expect(page.getByRole('status')).toContainText('Знайди найкращий хід за білих');
   const picker = page.getByRole('dialog', { name: 'Вибери фігуру' });
 

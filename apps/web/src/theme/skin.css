@@ -1,0 +1,422 @@
+/*
+  The kids' look. A skin is a whole world drawn by an animal teacher; «leo» — a sunny savanna by day and a warm
+  night by night, «classic» — the calm tokens of tokens.css. This file also lays out the shell: on a phone the
+  sections sit at the bottom, on a wide screen at the top; «Грати» puts the board first and the choice beside it.
+  Dark colours are written twice (system setting and explicit choice) — keep both in step.
+*/
+:root[data-skin="leo"] {
+  --bg: #f4ebda;
+  --surface: #fffbf3;
+  --surface-2: #f3e6cf;
+  --ink: #2a1f14;
+  --ink-2: #6a5843;
+  --line: #e6d5b8;
+  --accent: #b5560f;
+  --accent-ink: #ffffff;
+  --gold: #e9a041;
+  --soft: #fbe3b4;
+  --radius: 22px;
+  --radius-sm: 16px;
+  --font: "Nunito Variable", "Nunito", ui-rounded, system-ui, sans-serif;
+  --sun: #fde0a6;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-skin="leo"]:not([data-theme="light"]) {
+    --bg: #1b140e;
+    --surface: #271d15;
+    --surface-2: #33271c;
+    --ink: #f6eadb;
+    --ink-2: #c8b59d;
+    --line: #45362a;
+    --accent: #f0a245;
+    --accent-ink: #2a1708;
+    --soft: #3d2c1b;
+    --sun: #3a2a17;
+    color-scheme: dark;
+  }
+}
+:root[data-skin="leo"][data-theme="dark"] {
+  --bg: #1b140e;
+  --surface: #271d15;
+  --surface-2: #33271c;
+  --ink: #f6eadb;
+  --ink-2: #c8b59d;
+  --line: #45362a;
+  --accent: #f0a245;
+  --accent-ink: #2a1708;
+  --soft: #3d2c1b;
+  --sun: #3a2a17;
+  color-scheme: dark;
+}
+:root[data-skin="leo"] body {
+  /* A low sun over the savanna, behind everything. */
+  background: radial-gradient(900px 420px at 88% -8%, var(--sun) 0, transparent 62%), var(--bg);
+  background-attachment: fixed;
+}
+:root[data-skin="leo"] .sc-board {
+  --sc-light: #f1ddb8;
+  --sc-dark: #b4834f;
+}
+:root[data-skin="leo"] h1 {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+:root[data-skin="leo"] button.primary {
+  font-weight: 800;
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--accent) 60%, #000);
+}
+:root[data-skin="leo"] button.primary:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--accent) 60%, #000);
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- header: brand, sections, crystals, me ---- */
+.brand b {
+  color: var(--accent);
+}
+:root[data-skin="leo"] .brand {
+  font-weight: 800;
+  font-size: 1.25rem;
+}
+.me {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 2px 10px 2px 3px;
+  border-radius: 999px;
+  background: var(--surface);
+  max-width: 40%;
+}
+.me .who {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 700;
+}
+.top .wallet {
+  margin-left: auto;
+}
+@media (max-width: 419px) {
+  .me .who {
+    display: none;
+  }
+  .me {
+    padding: 2px;
+  }
+}
+
+/* Wide screens: the sections are pills at the top, in the middle of the header. */
+@media (min-width: 900px) {
+  .app {
+    padding-bottom: 0;
+  }
+  .top {
+    gap: 16px;
+  }
+  .top .tabs {
+    position: static;
+    display: flex;
+    gap: 4px;
+    margin: 0 auto;
+    padding: 4px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--surface-2);
+  }
+  .top .tabs button {
+    flex-direction: row;
+    gap: 8px;
+    min-height: 42px;
+    padding: 0 18px;
+    border-radius: 999px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ink-2);
+  }
+  .top .tabs button span {
+    font-size: 1.1rem;
+  }
+  .top .tabs button.on {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .top .wallet {
+    margin-left: 0;
+  }
+}
+
+/* ---- «Грати»: Leo and the choice beside a ready board ---- */
+.home {
+  display: grid;
+  gap: 12px;
+}
+.home-side {
+  display: contents;
+}
+.coach {
+  order: 3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.acts {
+  order: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.home-stage {
+  order: 2;
+  min-width: 0;
+}
+.act {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 64px;
+  padding: 6px 4px;
+  border: 2px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font-weight: 700;
+  line-height: 1.15;
+}
+.act-ic {
+  font-size: 1.6rem;
+  line-height: 1;
+}
+.act-tx {
+  display: grid;
+  min-width: 0;
+}
+.act small {
+  display: none;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+.act.on {
+  border-color: var(--accent);
+  background: var(--soft, var(--surface-2));
+  color: var(--ink);
+}
+.bubble {
+  position: relative;
+  flex: 1;
+  margin: 0;
+  padding: 10px 14px;
+  border: 2px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  font-weight: 700;
+  line-height: 1.3;
+}
+.bubble::before {
+  content: "";
+  position: absolute;
+  left: -9px;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin-top: -7px;
+  background: inherit;
+  border: inherit;
+  border-width: 0 0 2px 2px;
+  transform: rotate(45deg);
+}
+.bubble.praise {
+  border-color: var(--gold);
+  animation: bubble-pop 0.35s ease-out;
+}
+@keyframes bubble-pop {
+  from {
+    transform: scale(0.92);
+    opacity: 0.4;
+  }
+}
+
+/* Before a game, before a round: the board is set up, the choices sit in a card beside it. */
+.play-setup .side-col,
+.coords-setup .side-col {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.play-setup .side-col > h1,
+.coords-setup .side-col > h1 {
+  margin-top: 0;
+}
+
+.puz-prefs {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+fieldset.levels.compact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.puz-themes summary {
+  cursor: pointer;
+  min-height: var(--tap);
+  display: flex;
+  align-items: center;
+}
+
+@media (min-width: 1000px) {
+  .home {
+    grid-template-columns: 250px minmax(0, 1fr);
+    align-items: start;
+    gap: 20px;
+  }
+  .home-side {
+    display: grid;
+    gap: 14px;
+    position: sticky;
+    top: 76px;
+  }
+  .coach {
+    flex-direction: column;
+    text-align: center;
+  }
+  .bubble::before {
+    left: 50%;
+    top: -9px;
+    margin: 0 0 0 -7px;
+    border-width: 2px 0 0 2px;
+  }
+  .acts {
+    grid-template-columns: 1fr;
+  }
+  .act {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 10px 14px;
+    text-align: left;
+  }
+  .act small {
+    display: block;
+  }
+}
+
+/* A game or a round in progress: nothing beside the board (Leo stays mounted to cheer at the end). */
+.app.focus .coach,
+.app.focus .acts {
+  display: none;
+}
+
+/* ---- profile: Leo is the learner's own coach; skins ---- */
+.card.hero {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.hero-name {
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+.skins {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+}
+.skin-card {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  padding: 10px 12px;
+  text-align: left;
+}
+.skin-card small {
+  color: var(--ink-2);
+}
+.skin-card.on {
+  border: 2px solid var(--accent);
+}
+.swatch {
+  display: flex;
+  gap: 4px;
+}
+.swatch i {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid #0002;
+}
+.sw-leo i:nth-child(1) {
+  background: #f4ebda;
+}
+.sw-leo i:nth-child(2) {
+  background: #e9a041;
+}
+.sw-leo i:nth-child(3) {
+  background: #7a5634;
+}
+.sw-classic i:nth-child(1) {
+  background: #f6f3ec;
+}
+.sw-classic i:nth-child(2) {
+  background: #1f6f54;
+}
+.sw-classic i:nth-child(3) {
+  background: #e3a92b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble.praise {
+    animation: none;
+  }
+}
+
+/* Phone: the start button right under the board, the choices after it; the title is already on the tab. */
+@media (max-width: 899px) {
+  .play-setup .side-col,
+  .coords-setup .side-col {
+    display: flex;
+    flex-direction: column;
+  }
+  .play-setup .side-col > h1,
+  .coords-setup .side-col > h1 {
+    display: none;
+  }
+  .play-setup .side-col > button.big,
+  .coords-setup .side-col > .big-btn {
+    order: -1;
+    margin: 0 0 8px;
+  }
+  .play-setup .levels {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .play-setup .levels .chip {
+    padding: 0 6px;
+    font-size: 0.9rem;
+  }
+}
+@media (min-width: 1000px) {
+  .coach {
+    order: -1;
+  }
+}

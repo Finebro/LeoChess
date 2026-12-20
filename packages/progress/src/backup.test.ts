@@ -69,3 +69,18 @@ describe('progress file', () => {
     expect(r).toMatchObject({ skipped: 4, profile: null });
   });
 });
+
+describe('fresh events', () => {
+  it('tells listeners about new facts only, once each', async () => {
+    const svc = make('p1', new FakeClock(1_700_000_000_000));
+    await svc.load();
+    const seen: string[] = [];
+    const off = svc.onEvents((es) => seen.push(...es.map((e) => e.type)));
+    await svc.record('coords.played', { mode: 'calm', score: 20, misses: 0 });
+    const copy = svc.allEvents();
+    await svc.ingest(copy); // the same events again: nothing new
+    off();
+    await svc.record('coords.played', { mode: 'calm', score: 18, misses: 2 });
+    expect(seen).toEqual(['coords.played']);
+  });
+});
