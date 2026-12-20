@@ -1,0 +1,98 @@
+name: Phone apps
+
+# Builds the Android and iOS apps (Capacitor) from the new web version.
+# On main: an installable debug APK is attached to the run (Actions → «Phone apps» → Artifacts).
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths:
+      - apps/web/android/**
+      - apps/web/ios/**
+      - apps/web/capacitor.config.ts
+      - apps/web/package.json
+      - .github/workflows/apps.yml
+  workflow_dispatch:
+
+concurrency:
+  group: apps-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install "chess>=1.10"
+      - run: python scripts/build.py
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @sevenchess/web build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web-dist
+          path: apps/web/dist
+          retention-days: 1
+
+  android:
+    needs: web
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: web-dist
+          path: apps/web/dist
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+      - run: pnpm --filter @sevenchess/web exec cap sync android
+      - run: ./gradlew assembleDebug --no-daemon
+        working-directory: apps/web/android
+      - run: cp apps/web/android/app/build/outputs/apk/debug/app-debug.apk SevenChess-debug.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SevenChess-android-debug
+          path: SevenChess-debug.apk
+          retention-days: 30
+
+  ios:
+    needs: web
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: web-dist
+          path: apps/web/dist
+      - run: pnpm --filter @sevenchess/web exec cap sync ios
+      # A simulator build without signing: proves the project compiles (a phone build needs the author's Apple account).
+      - run: >
+          xcodebuild -project App.xcodeproj -scheme App -configuration Debug
+          -sdk iphonesimulator -destination 'generic/platform=iOS Simulator'
+          CODE_SIGNING_ALLOWED=NO build
+        working-directory: apps/web/ios/App

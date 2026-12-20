@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">SevenChess</string>
+    <string name="title_activity_main">SevenChess</string>
+    <string name="package_name">com.finebro.sevenchess</string>
+    <string name="custom_url_scheme">com.finebro.sevenchess</string>
+</resources>
