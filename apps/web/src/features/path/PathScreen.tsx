@@ -1,13 +1,18 @@
 import { allLines, findLine, KIDS_PATH, type Library } from '@sevenchess/content';
 import type { TaskSpec } from '@sevenchess/core';
-import { LEVELS } from '@sevenchess/engine';
+import { type BotLevel, LEVELS } from '@sevenchess/engine';
 import type { NodeStatus } from '@sevenchess/progress';
+import { useEffect, useRef, useState } from 'react';
 import { useContent, useProgress } from '../../app/services';
 import { t } from '../../i18n';
 import { useCoords } from '../coords/game';
 import { useHome } from '../home/activity';
 import { useLibraryNav } from '../library/nav';
+import { Leopard } from '../mascot/Leopard';
+import { usePlay } from '../play/game';
 import { usePuzzles } from '../puzzles/store';
+import { IslandArt } from './IslandArt';
+import './path.css';
 
 /** Opens puzzles of the task's theme, the easiest first, and loads the first one. */
 function solvePuzzles(task: TaskSpec) {
@@ -74,19 +79,120 @@ function howTo(task: TaskSpec, lib: Library | null): string {
   }
 }
 
+/** Opens a game against the computer at the level the task asks for. */
+function playGame(task: TaskSpec) {
+  const level = Number(task.params.minLevel ?? 1);
+  if (level >= 1 && level <= 9) usePlay.getState().setLevel(level as BotLevel);
+  useHome.getState().open('play');
+  location.hash = 'play';
+}
+
+type MapNode = NodeStatus & { index: number };
+
+/** Where each stone stands across the map, in % of the width: a winding trail. */
+const XS = [50, 70, 78, 62, 40, 24, 22, 38];
+const xOf = (i: number) => XS[i % XS.length] as number;
+/** The stone's centre from the top of its row, px; the trail is drawn through it. */
+const STONE_Y = 44;
+
+/** What to do now with a node, and the buttons that open it. */
+function NodeCard({ n, lib }: { n: MapNode; lib: Library | null }) {
+  const snap = useProgress((s) => s.snap);
+  const task = n.node.task;
+  const open = n.state !== 'locked';
+  return (
+    <div className="node-card">
+      <b>{t(n.node.title)}</b>
+      {n.state === 'locked' ? (
+        <small>{t('path.locked')}</small>
+      ) : (
+        <>
+          <small>{howTo(task, lib)}</small>
+          {n.state === 'done' ? (
+            <small className="progress">{t('path.passed')}</small>
+          ) : (
+            <small className="progress">
+              {t('path.progress', { done: n.progress.done, total: n.progress.total })}
+            </small>
+          )}
+        </>
+      )}
+      {open && (
+        <div className="node-acts">
+          {task.type === 'puzzles' && (
+            <button type="button" className="primary node-go" onClick={() => solvePuzzles(task)}>
+              🧩 {t('path.puzzles')}
+            </button>
+          )}
+          {lib && task.type === 'middlegame' && (
+            <button
+              type="button"
+              className="primary node-go"
+              onClick={() => trainLine(lib, task.params.lineId as string, 'mg')}
+            >
+              ♟ {t('path.middlegame', { name: lineName(lib, task.params.lineId as string) })}
+            </button>
+          )}
+          {task.type === 'coords' && (
+            <button type="button" className="primary node-go" onClick={() => playCoords(task)}>
+              🎯 {t('path.coords')}
+            </button>
+          )}
+          {task.type === 'game' && (
+            <button type="button" className="primary node-go" onClick={() => playGame(task)}>
+              ♞ {t('path.game')}
+            </button>
+          )}
+          {lib &&
+            linesOf(task, snap?.stats.lines)
+              .slice(0, 1)
+              .map((id) => (
+                <button type="button" key={id} className="primary node-go" onClick={() => trainLine(lib, id)}>
+                  🎯 {t('path.train', { name: lineName(lib, id) })}
+                </button>
+              ))}
+        </div>
+      )}
+      <span className="reward">💎 {n.node.reward.crystals}</span>
+    </div>
+  );
+}
+
+const ICON = (n: MapNode) =>
+  n.state === 'done' ? '✓' : n.node.chest ? '🎁' : n.state === 'locked' ? '🔒' : '★';
+
+/**
+ * «Мій шлях»: an adventure map. Islands one after another, each with its picture; on each a winding trail of
+ * stones — the tasks. Leo stands by the stone to do now, and what to do is written right under it. A tap on
+ * another stone shows what it asks (done ones can be played again).
+ */
 export function PathScreen() {
   const snap = useProgress((s) => s.snap);
   const lib = useContent((s) => s.library);
   const path = snap?.path;
+  const [sel, setSel] = useState<string | null>(null);
+  const here = useRef<HTMLLIElement>(null);
+  const scrolledTo = useRef<string | undefined>(undefined);
+  const currentId = path && path.current >= 0 ? path.nodes[path.current]?.node.id : undefined;
+  // Leo (the stone to do now) comes into view when the map opens and whenever he moves on, unless he is on screen.
+  useEffect(() => {
+    const el = here.current;
+    if (!el || scrolledTo.current === currentId) return;
+    scrolledTo.current = currentId;
+    const r = el.getBoundingClientRect();
+    if (r.top < 0 || r.bottom > window.innerHeight) {
+      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      el.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
+    }
+  }, [currentId]);
   if (!path) return <p className="card">{t('path.howto.other')}</p>;
+  const shown = sel ?? currentId;
   let i = 0;
-  const islands: { title: string; nodes: (NodeStatus & { index: number })[] }[] = [];
+  const islands: { title: string; nodes: MapNode[] }[] = [];
   for (const n of path.nodes) {
-    const id = n.node.id;
     // Islands are not in the status; group by the path definition order (nodes are flat there).
-    const island = islands.at(-1);
-    const islandTitle = islandOf(id);
-    if (!island || island.title !== islandTitle) islands.push({ title: islandTitle, nodes: [] });
+    const title = islandOf(n.node.id);
+    if (islands.at(-1)?.title !== title) islands.push({ title, nodes: [] });
     (islands.at(-1) as (typeof islands)[number]).nodes.push({ ...n, index: i++ });
   }
   return (
@@ -105,78 +211,70 @@ export function PathScreen() {
         </div>
       </header>
       {path.current === -1 && <p className="card done">{t('path.all')}</p>}
-      {islands.map((isl, k) => (
-        <div className={`island i${k % 4}`} key={isl.title}>
-          <h2>{t(isl.title)}</h2>
-          <ol className="nodes">
-            {isl.nodes.map((n) => (
-              <li
-                key={n.node.id}
-                className={`node ${n.state}${n.node.chest ? ' chest' : ''}`}
-                style={{ ['--k' as string]: n.index % 5 }}
-              >
-                <span className="bubble" aria-hidden="true">
-                  {n.state === 'done' ? '✓' : n.node.chest ? '🎁' : n.state === 'locked' ? '🔒' : '★'}
+      {islands.map((isl, k) => {
+        const done = isl.nodes.filter((n) => n.state === 'done').length;
+        return (
+          <div className={`island i${k % 8}`} key={isl.title}>
+            <div className="isl-head">
+              <IslandArt k={k} />
+              <div className="isl-title">
+                <span className="isl-no">{t('path.island', { n: k + 1 })}</span>
+                <h2>{t(isl.title)}</h2>
+                <span className={done === isl.nodes.length ? 'isl-count full' : 'isl-count'}>
+                  {done === isl.nodes.length ? '⭐ ' : ''}
+                  {t('path.progress', { done, total: isl.nodes.length })}
                 </span>
-                <div className="node-text">
-                  <b>{t(n.node.title)}</b>
-                  {n.state === 'current' && (
-                    <>
-                      <small>{howTo(n.node.task, lib)}</small>
-                      <small className="progress">
-                        {t('path.progress', { done: n.progress.done, total: n.progress.total })}
-                      </small>
-                      {n.node.task.type === 'puzzles' && (
-                        <button
-                          type="button"
-                          className="primary node-go"
-                          onClick={() => solvePuzzles(n.node.task)}
-                        >
-                          🧩 {t('path.puzzles')}
-                        </button>
+              </div>
+            </div>
+            <ol className="nodes">
+              {isl.nodes.map((n, j) => {
+                const x = xOf(n.index);
+                const from = j === 0 ? x : xOf(n.index - 1);
+                const open = shown === n.node.id;
+                const isHere = n.node.id === currentId;
+                const right = x < 50;
+                return (
+                  <li
+                    key={n.node.id}
+                    ref={isHere ? here : undefined}
+                    className={`node ${n.state}${n.node.chest ? ' chest' : ''}${open ? ' open' : ''}`}
+                  >
+                    <svg className="trail" aria-hidden="true">
+                      {(['band', 'dots'] as const).map((k) => (
+                        <g key={k} className={k}>
+                          {j > 0 && <line x1={`${from}%`} y1="0" x2={`${x}%`} y2={STONE_Y} />}
+                          {j < isl.nodes.length - 1 && (
+                            <line x1={`${x}%`} y1={STONE_Y} x2={`${x}%`} y2="100%" />
+                          )}
+                        </g>
+                      ))}
+                    </svg>
+                    <div className="stone-row" style={{ ['--x' as string]: `${x}%` }}>
+                      <button
+                        type="button"
+                        className="stone"
+                        aria-expanded={open}
+                        aria-label={`${t(n.node.title)} — ${t(`path.state.${n.state}`)}`}
+                        onClick={() => setSel(open && !isHere ? null : n.node.id)}
+                      >
+                        <span aria-hidden="true">{ICON(n)}</span>
+                      </button>
+                      {isHere ? (
+                        <span className={`stone-leo${right ? ' r' : ''}`}>
+                          <Leopard mini size={64} />
+                        </span>
+                      ) : (
+                        !open && <span className={`stone-name${right ? ' r' : ''}`}>{t(n.node.title)}</span>
                       )}
-                      {lib && n.node.task.type === 'middlegame' && (
-                        <button
-                          type="button"
-                          className="primary node-go"
-                          onClick={() => trainLine(lib, n.node.task.params.lineId as string, 'mg')}
-                        >
-                          ♟{' '}
-                          {t('path.middlegame', { name: lineName(lib, n.node.task.params.lineId as string) })}
-                        </button>
-                      )}
-                      {n.node.task.type === 'coords' && (
-                        <button
-                          type="button"
-                          className="primary node-go"
-                          onClick={() => playCoords(n.node.task)}
-                        >
-                          🎯 {t('path.coords')}
-                        </button>
-                      )}
-                      {lib &&
-                        linesOf(n.node.task, snap?.stats.lines)
-                          .slice(0, 1)
-                          .map((id) => (
-                            <button
-                              type="button"
-                              key={id}
-                              className="primary node-go"
-                              onClick={() => trainLine(lib, id)}
-                            >
-                              🎯 {t('path.train', { name: lineName(lib, id) })}
-                            </button>
-                          ))}
-                    </>
-                  )}
-                  {n.state === 'locked' && <small>{t('path.locked')}</small>}
-                </div>
-                <span className="reward">💎 {n.node.reward.crystals}</span>
-              </li>
-            ))}
-          </ol>
-        </div>
-      ))}
+                    </div>
+                    {open && <NodeCard n={n} lib={lib} />}
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+        );
+      })}
     </section>
   );
 }

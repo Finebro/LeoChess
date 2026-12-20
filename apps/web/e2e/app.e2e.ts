@@ -24,6 +24,25 @@ test('kid profile opens on the path, fits narrow screens', async ({ page }) => {
   }
 });
 
+test('the path is a map: Leo stands at the stone to do now; a tap on another stone tells what it asks', async ({
+  page,
+}) => {
+  const here = page.locator('.node.current');
+  await expect(here.getByTestId('leopard')).toBeVisible();
+  await expect(here.getByRole('button', { name: /Грати «Знайди поле»/ })).toBeVisible();
+  await expect(page.locator('.isl-art')).toHaveCount(8);
+  // A stone further on: what it is, and that it opens after the previous one.
+  const next = page.getByRole('button', { name: 'Швидкі поля — ще закрито' });
+  await next.click();
+  await expect(next).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('.node.open .node-card')).toContainText('Відкриється після попереднього');
+  // Only one card is open at a time; a second tap closes it, and the card to do now comes back.
+  await expect(page.locator('.node-card')).toHaveCount(1);
+  await next.click();
+  await expect(here.locator('.node-card')).toContainText('Знайди 15 полів');
+  await noSideScroll(page);
+});
+
 test('kids library shows 1.e4 only, and a line can be stepped through', async ({ page }) => {
   await page.getByRole('button', { name: /Дебюти/ }).click();
   await expect(page.getByText('Лише 1.e4')).toBeVisible();

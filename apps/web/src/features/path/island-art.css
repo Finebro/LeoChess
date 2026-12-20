@@ -1,0 +1,164 @@
+/* Gentle life in the island scenes: only transform and opacity, and nothing at all for less motion. */
+.ia-cloud {
+  transform-box: fill-box;
+  animation: ia-drift 9s ease-in-out infinite alternate;
+}
+.ia-waves {
+  transform-box: fill-box;
+  animation: ia-wave 3.2s ease-in-out infinite alternate;
+}
+.ia-flag {
+  transform-box: view-box;
+  animation: ia-flag 2.4s ease-in-out infinite;
+}
+.ia-sway {
+  transform-box: view-box;
+  animation: ia-sway 4s ease-in-out infinite;
+}
+.ia-bob {
+  transform-box: view-box;
+  animation: ia-bob 3s ease-in-out infinite;
+}
+.ia-beam {
+  animation: ia-glow 2.6s ease-in-out infinite;
+}
+.ia-flame {
+  transform-box: view-box;
+  animation: ia-flame 0.9s ease-in-out infinite alternate;
+}
+.ia-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ia-blink 4s infinite;
+}
+.ia-star,
+.ia-twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ia-twinkle 2.8s ease-in-out infinite;
+}
+.ia-star:nth-of-type(2n) {
+  animation-delay: 1.1s;
+}
+.ia-smoke {
+  transform-box: fill-box;
+  animation: ia-smoke 5s ease-in-out infinite;
+}
+.ia-spark {
+  transform-box: fill-box;
+  animation: ia-spark 1.8s ease-out infinite;
+}
+.ia-d2 {
+  animation-delay: 0.6s;
+}
+.ia-d3 {
+  animation-delay: 1.2s;
+}
+.ia-bird {
+  transform-box: fill-box;
+  animation: ia-bird 6s ease-in-out infinite alternate;
+}
+@keyframes ia-drift {
+  to {
+    transform: translateX(14px);
+  }
+}
+@keyframes ia-wave {
+  to {
+    transform: translateX(8px);
+    opacity: 0.25;
+  }
+}
+@keyframes ia-flag {
+  0%,
+  100% {
+    transform: skewY(0) scaleX(1);
+  }
+  50% {
+    transform: skewY(-4deg) scaleX(0.94);
+  }
+}
+@keyframes ia-sway {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+@keyframes ia-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  50% {
+    transform: translateY(3px) rotate(-2deg);
+  }
+}
+@keyframes ia-glow {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes ia-flame {
+  to {
+    transform: scale(0.9, 1.1);
+  }
+}
+@keyframes ia-blink {
+  0%,
+  90%,
+  100% {
+    transform: scaleY(1);
+  }
+  94% {
+    transform: scaleY(0.1);
+  }
+}
+@keyframes ia-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.7);
+  }
+}
+@keyframes ia-smoke {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-5px) scale(1.06);
+    opacity: 0.85;
+  }
+}
+@keyframes ia-spark {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-22px);
+    opacity: 0;
+  }
+}
+@keyframes ia-bird {
+  to {
+    transform: translate(-16px, 4px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .isl-art * {
+    animation: none;
+  }
+}

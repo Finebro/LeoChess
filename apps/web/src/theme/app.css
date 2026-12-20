@@ -216,78 +216,6 @@ input {
   transform-origin: left;
   transition: transform 0.6s;
 }
-.island {
-  margin: 18px 0;
-  padding: 4px 16px 12px;
-  border-radius: var(--radius);
-  background: var(--surface-2);
-}
-.island.i1 {
-  background: color-mix(in srgb, #4aa3d8 14%, var(--surface));
-}
-.island.i2 {
-  background: color-mix(in srgb, #8e6bd1 14%, var(--surface));
-}
-.island.i3 {
-  background: color-mix(in srgb, #3fae84 14%, var(--surface));
-}
-.nodes {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 10px;
-}
-.node {
-  display: grid;
-  grid-template-columns: 52px 1fr auto;
-  gap: 12px;
-  align-items: center;
-  background: var(--surface);
-  border-radius: var(--radius);
-  padding: 10px 12px;
-  margin-left: calc(var(--k) * 4%);
-  border: 2px solid transparent;
-}
-.node .bubble {
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-size: 1.4rem;
-  background: var(--surface-2);
-}
-.node.done .bubble {
-  background: var(--accent);
-  color: var(--accent-ink);
-}
-.node.current {
-  border-color: var(--gold);
-}
-.node.current .bubble {
-  background: var(--gold);
-  color: #fff;
-  animation: pulse 1.6s ease-in-out infinite;
-}
-.node.locked {
-  opacity: 0.6;
-}
-.node-text {
-  display: grid;
-  min-width: 0;
-}
-.node-text small {
-  color: var(--ink-2);
-}
-.node-text .progress {
-  color: var(--accent);
-  font-weight: 700;
-}
-.reward {
-  white-space: nowrap;
-  font-weight: 700;
-}
 @keyframes pulse {
   50% {
     transform: scale(1.08);
@@ -489,9 +417,6 @@ input {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .node.current .bubble {
-    animation: none;
-  }
   .meter i {
     transition: none;
   }
@@ -559,11 +484,6 @@ input {
 }
 .line-card.clean {
   border-color: var(--gold);
-}
-.node-go {
-  margin-top: 6px;
-  justify-self: start;
-  text-align: left;
 }
 
 /* A drill in progress takes the whole screen */
