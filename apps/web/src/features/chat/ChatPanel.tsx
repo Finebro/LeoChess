@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Icon } from '../../components/Icon';
 import { t } from '../../i18n';
 import { type Inline, markdownBlocks, quickQuestions } from './context';
 import { useChat, useScene, type ViewItem } from './store';
@@ -115,7 +116,8 @@ export function ChatPanel({ hidden }: { hidden?: boolean }) {
   if (!open)
     return (
       <button type="button" className="chat-fab primary" onClick={() => setOpen(true)}>
-        💬 {t('chat.ask')}
+        <Icon name="chat" />
+        {t('chat.ask')}
       </button>
     );
 
@@ -142,10 +144,17 @@ export function ChatPanel({ hidden }: { hidden?: boolean }) {
           }}
           title={arm ? t('chat.clearAgain') : t('chat.new')}
         >
-          {arm ? t('chat.clearAgain') : `🗑 ${t('chat.new')}`}
+          {arm ? (
+            t('chat.clearAgain')
+          ) : (
+            <>
+              <Icon name="trash" />
+              {t('chat.new')}
+            </>
+          )}
         </button>
         <button type="button" className="ghost" onClick={() => setOpen(false)} aria-label={t('chat.close')}>
-          ✕
+          <Icon name="x" />
         </button>
       </header>
       <p className="chat-sees muted small" data-testid="chat-sees">
@@ -181,7 +190,7 @@ export function ChatPanel({ hidden }: { hidden?: boolean }) {
           }}
         />
         <button type="submit" className="primary" aria-label={busy ? t('chat.stop') : t('chat.send')}>
-          {busy ? '■' : '➤'}
+          <Icon name={busy ? 'stop' : 'send'} />
         </button>
       </form>
     </aside>

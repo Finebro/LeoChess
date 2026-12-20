@@ -90,16 +90,16 @@ test('a game: small Leo beside it thinks while the computer picks a move', async
   expect(await page.evaluate(() => (window as unknown as { moods: string[] }).moods)).toContain('think');
 });
 
-test('themes: Leopard by default, Classic in the profile, kept after a reload', async ({ page }) => {
+test('light or dark: chosen in the profile, kept after a reload', async ({ page }) => {
   await page.goto('./#profile');
   const html = page.locator('html');
-  await expect(html).toHaveAttribute('data-skin', 'leo');
-  await page.getByRole('button', { name: /Класика/ }).click();
-  await expect(html).toHaveAttribute('data-skin', 'classic');
+  await expect(html).not.toHaveAttribute('data-theme', /./);
+  await page.getByRole('button', { name: 'Темне' }).click();
+  await expect(html).toHaveAttribute('data-theme', 'dark');
   await page.reload();
-  await expect(html).toHaveAttribute('data-skin', 'classic');
-  await page.getByRole('button', { name: /Леопард сонячна/ }).click();
-  await expect(html).toHaveAttribute('data-skin', 'leo');
+  await expect(html).toHaveAttribute('data-theme', 'dark');
+  await page.getByRole('button', { name: 'Як у системі' }).click();
+  await expect(html).not.toHaveAttribute('data-theme', /./);
 });
 
 test('«Дебюти» open with a line on the board; the list beside it; the last line is remembered', async ({

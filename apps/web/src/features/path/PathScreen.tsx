@@ -4,6 +4,7 @@ import { type BotLevel, LEVELS } from '@sevenchess/engine';
 import type { NodeStatus } from '@sevenchess/progress';
 import { useEffect, useRef, useState } from 'react';
 import { useContent, useProgress } from '../../app/services';
+import { Icon, type IconName } from '../../components/Icon';
 import { t } from '../../i18n';
 import { useCoords } from '../coords/game';
 import { useHome } from '../home/activity';
@@ -11,7 +12,6 @@ import { useLibraryNav } from '../library/nav';
 import { Leopard } from '../mascot/Leopard';
 import { usePlay } from '../play/game';
 import { usePuzzles } from '../puzzles/store';
-import { IslandArt } from './IslandArt';
 import './path.css';
 
 /** Opens puzzles of the task's theme, the easiest first, and loads the first one. */
@@ -89,12 +89,6 @@ function playGame(task: TaskSpec) {
 
 type MapNode = NodeStatus & { index: number };
 
-/** Where each stone stands across the map, in % of the width: a winding trail. */
-const XS = [50, 70, 78, 62, 40, 24, 22, 38];
-const xOf = (i: number) => XS[i % XS.length] as number;
-/** The stone's centre from the top of its row, px; the trail is drawn through it. */
-const STONE_Y = 44;
-
 /** What to do now with a node, and the buttons that open it. */
 function NodeCard({ n, lib }: { n: MapNode; lib: Library | null }) {
   const snap = useProgress((s) => s.snap);
@@ -121,7 +115,8 @@ function NodeCard({ n, lib }: { n: MapNode; lib: Library | null }) {
         <div className="node-acts">
           {task.type === 'puzzles' && (
             <button type="button" className="primary node-go" onClick={() => solvePuzzles(task)}>
-              🧩 {t('path.puzzles')}
+              <Icon name="bolt" />
+              {t('path.puzzles')}
             </button>
           )}
           {lib && task.type === 'middlegame' && (
@@ -130,17 +125,20 @@ function NodeCard({ n, lib }: { n: MapNode; lib: Library | null }) {
               className="primary node-go"
               onClick={() => trainLine(lib, task.params.lineId as string, 'mg')}
             >
-              ♟ {t('path.middlegame', { name: lineName(lib, task.params.lineId as string) })}
+              <Icon name="puzzle" />
+              {t('path.middlegame', { name: lineName(lib, task.params.lineId as string) })}
             </button>
           )}
           {task.type === 'coords' && (
             <button type="button" className="primary node-go" onClick={() => playCoords(task)}>
-              🎯 {t('path.coords')}
+              <Icon name="grid" />
+              {t('path.coords')}
             </button>
           )}
           {task.type === 'game' && (
             <button type="button" className="primary node-go" onClick={() => playGame(task)}>
-              ♞ {t('path.game')}
+              <Icon name="knight" />
+              {t('path.game')}
             </button>
           )}
           {lib &&
@@ -148,23 +146,35 @@ function NodeCard({ n, lib }: { n: MapNode; lib: Library | null }) {
               .slice(0, 1)
               .map((id) => (
                 <button type="button" key={id} className="primary node-go" onClick={() => trainLine(lib, id)}>
-                  🎯 {t('path.train', { name: lineName(lib, id) })}
+                  <Icon name="target" />
+                  {t('path.train', { name: lineName(lib, id) })}
                 </button>
               ))}
         </div>
       )}
-      <span className="reward">💎 {n.node.reward.crystals}</span>
+      <span className="reward">
+        <Icon name="gem" className="in" /> {n.node.reward.crystals}
+      </span>
     </div>
   );
 }
 
-const ICON = (n: MapNode) =>
-  n.state === 'done' ? '✓' : n.node.chest ? '🎁' : n.state === 'locked' ? '🔒' : '★';
+/** What a step asks, as one sign: the same signs as the buttons that open it. */
+const TASK_ICON: Record<string, IconName> = {
+  puzzles: 'bolt',
+  coords: 'grid',
+  line: 'target',
+  lines: 'target',
+  middlegame: 'puzzle',
+  game: 'knight',
+};
+const iconOf = (n: MapNode): IconName =>
+  n.state === 'locked' ? 'lock' : n.node.chest ? 'gift' : (TASK_ICON[n.node.task.type] ?? 'star');
 
 /**
- * «Мій шлях»: an adventure map. Islands one after another, each with its picture; on each a winding trail of
- * stones — the tasks. Leo stands by the stone to do now, and what to do is written right under it. A tap on
- * another stone shows what it asks (done ones can be played again).
+ * «Мій шлях»: islands one after another, each a card with its progress; in it the steps — the tasks — as rows.
+ * Leo stands at the step to do now, and what to do is written right under it. A tap on another step shows what
+ * it asks (done ones can be played again).
  */
 export function PathScreen() {
   const snap = useProgress((s) => s.snap);
@@ -174,7 +184,7 @@ export function PathScreen() {
   const here = useRef<HTMLLIElement>(null);
   const scrolledTo = useRef<string | undefined>(undefined);
   const currentId = path && path.current >= 0 ? path.nodes[path.current]?.node.id : undefined;
-  // Leo (the stone to do now) comes into view when the map opens and whenever he moves on, unless he is on screen.
+  // Leo (the step to do now) comes into view when the map opens and whenever he moves on, unless he is on screen.
   useEffect(() => {
     const el = here.current;
     if (!el || scrolledTo.current === currentId) return;
@@ -197,7 +207,7 @@ export function PathScreen() {
   }
   return (
     <section className="path">
-      <header className="path-head">
+      <header className="path-head card">
         <h1>{t('path.title')}</h1>
         <p>{t('path.done', { done: path.done, total: path.nodes.length })}</p>
         <div
@@ -214,59 +224,49 @@ export function PathScreen() {
       {islands.map((isl, k) => {
         const done = isl.nodes.filter((n) => n.state === 'done').length;
         return (
-          <div className={`island i${k % 8}`} key={isl.title}>
+          <div className="island card" key={isl.title}>
             <div className="isl-head">
-              <IslandArt k={k} />
+              <span className={done === isl.nodes.length ? 'isl-no full' : 'isl-no'} aria-hidden="true">
+                {done === isl.nodes.length ? <Icon name="star" /> : k + 1}
+              </span>
               <div className="isl-title">
-                <span className="isl-no">{t('path.island', { n: k + 1 })}</span>
+                <small>{t('path.island', { n: k + 1 })}</small>
                 <h2>{t(isl.title)}</h2>
-                <span className={done === isl.nodes.length ? 'isl-count full' : 'isl-count'}>
-                  {done === isl.nodes.length ? '⭐ ' : ''}
-                  {t('path.progress', { done, total: isl.nodes.length })}
-                </span>
               </div>
+              <span className="isl-count">{t('path.progress', { done, total: isl.nodes.length })}</span>
+            </div>
+            <div className="meter thin" aria-hidden="true">
+              <i style={{ transform: `scaleX(${done / Math.max(1, isl.nodes.length)})` }} />
             </div>
             <ol className="nodes">
-              {isl.nodes.map((n, j) => {
-                const x = xOf(n.index);
-                const from = j === 0 ? x : xOf(n.index - 1);
+              {isl.nodes.map((n) => {
                 const open = shown === n.node.id;
                 const isHere = n.node.id === currentId;
-                const right = x < 50;
                 return (
                   <li
                     key={n.node.id}
                     ref={isHere ? here : undefined}
                     className={`node ${n.state}${n.node.chest ? ' chest' : ''}${open ? ' open' : ''}`}
                   >
-                    <svg className="trail" aria-hidden="true">
-                      {(['band', 'dots'] as const).map((k) => (
-                        <g key={k} className={k}>
-                          {j > 0 && <line x1={`${from}%`} y1="0" x2={`${x}%`} y2={STONE_Y} />}
-                          {j < isl.nodes.length - 1 && (
-                            <line x1={`${x}%`} y1={STONE_Y} x2={`${x}%`} y2="100%" />
-                          )}
-                        </g>
-                      ))}
-                    </svg>
-                    <div className="stone-row" style={{ ['--x' as string]: `${x}%` }}>
-                      <button
-                        type="button"
-                        className="stone"
-                        aria-expanded={open}
-                        aria-label={`${t(n.node.title)} — ${t(`path.state.${n.state}`)}`}
-                        onClick={() => setSel(open && !isHere ? null : n.node.id)}
-                      >
-                        <span aria-hidden="true">{ICON(n)}</span>
-                      </button>
+                    <button
+                      type="button"
+                      className="stone"
+                      aria-expanded={open}
+                      aria-label={`${t(n.node.title)} — ${t(`path.state.${n.state}`)}`}
+                      onClick={() => setSel(open && !isHere ? null : n.node.id)}
+                    >
+                      <span className="st-ic">
+                        <Icon name={n.state === 'done' ? 'check' : iconOf(n)} />
+                      </span>
+                      <span className="st-name">{t(n.node.title)}</span>
                       {isHere ? (
-                        <span className={`stone-leo${right ? ' r' : ''}`}>
-                          <Leopard mini size={64} />
+                        <span className="stone-leo">
+                          <Leopard mini size={46} />
                         </span>
                       ) : (
-                        !open && <span className={`stone-name${right ? ' r' : ''}`}>{t(n.node.title)}</span>
+                        <span className="st-state">{t(`path.state.${n.state}`)}</span>
                       )}
-                    </div>
+                    </button>
                     {open && <NodeCard n={n} lib={lib} />}
                   </li>
                 );

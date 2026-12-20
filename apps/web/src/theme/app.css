@@ -1,4 +1,8 @@
-/* Layout of the shell. Mobile first: one column; ≥900 px the board and its panel stand side by side. */
+/*
+  The shell and the shared parts, in the look of the first SevenChess: cream page, white cards with a soft
+  shadow, pill tabs (the chosen one dark), green main buttons, line icons. Mobile first: one column; on a
+  phone the sections sit at the bottom, on a wide screen (≥900 px) in the header.
+*/
 * {
   box-sizing: border-box;
 }
@@ -7,38 +11,72 @@ body {
   margin: 0;
   height: 100%;
 }
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
 body {
   background: var(--bg);
   color: var(--ink);
-  font: 16px / 1.45 var(--font);
+  font: 15px / 1.45 var(--font);
   -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
 }
 button,
-input {
+input,
+textarea {
   font: inherit;
   color: inherit;
 }
 h1 {
-  font-size: 1.6rem;
-  line-height: 1.15;
-  margin: 0.2em 0 0.4em;
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 0.2em 0 0.5em;
   letter-spacing: -0.01em;
 }
 h2 {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
+  font-weight: 800;
   margin: 1em 0 0.5em;
 }
 a {
   color: var(--accent);
 }
+.ic {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+  flex: 0 0 auto;
+  display: block;
+}
 button {
   min-height: var(--tap);
-  padding: 0 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--line);
   background: var(--surface);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
   cursor: pointer;
   touch-action: manipulation;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    transform 0.08s,
+    filter 0.15s;
+}
+button:where(:hover:not(:disabled)) {
+  background: var(--bg);
+}
+button:where(:active:not(:disabled)) {
+  transform: translateY(1px);
 }
 .muted {
   color: var(--ink-2);
@@ -46,56 +84,125 @@ button {
 .small {
   font-size: 0.85rem;
 }
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 
 .app {
   min-height: 100%;
   display: flex;
   flex-direction: column;
-  padding-bottom: calc(68px + env(safe-area-inset-bottom));
+  padding-bottom: calc(64px + env(safe-area-inset-bottom));
 }
+
+/* ---- header: SevenChess, sections (wide screens), crystals, me ---- */
 .top {
-  position: sticky;
-  top: 0;
-  z-index: 10;
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: calc(8px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 8px
-    max(16px, env(safe-area-inset-left));
-  background: var(--bg);
-  border-bottom: 1px solid var(--line);
+  gap: 10px;
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: calc(12px + env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 6px
+    max(12px, env(safe-area-inset-left));
 }
-.brand {
-  font-weight: 600;
-  font-size: 1.15rem;
+.brand-t {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.08;
+  min-width: 0;
+  margin-right: auto;
+}
+.brand-t b {
+  font-size: 23px;
+  font-weight: 850;
+  letter-spacing: -0.03em;
   white-space: nowrap;
 }
-.brand b {
-  color: var(--accent);
+.brand-t b span {
+  color: var(--gold);
 }
-.who {
-  margin-left: auto;
+.brand-t small {
+  font-size: 12.5px;
   color: var(--ink-2);
+  white-space: nowrap;
+}
+.wallet {
+  min-height: 34px;
+  padding: 5px 11px 5px 9px;
+  gap: 5px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--gold-2);
+  color: var(--gold-ink);
+  font-size: 13.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.wallet:where(:hover:not(:disabled)) {
+  background: var(--gold-2);
+  filter: brightness(0.97);
+}
+.wallet .ic {
+  width: 17px;
+  height: 17px;
+  color: var(--gold);
+}
+.me {
+  min-height: 42px;
+  max-width: 40%;
+  gap: 8px;
+  padding: 3px 12px 3px 4px;
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+}
+.me .who {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.wallet {
-  min-height: 32px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 2px 10px;
-  white-space: nowrap;
+@media (max-width: 419px) {
+  .top {
+    gap: 7px;
+  }
+  .brand-t b {
+    font-size: 21px;
+  }
+  .brand-t small,
+  .me .who {
+    display: none;
+  }
+  .me {
+    padding: 3px;
+  }
 }
+@media (min-width: 480px) {
+  .brand-t b {
+    font-size: 26px;
+  }
+}
+
 main {
   flex: 1;
   width: 100%;
-  max-width: 1240px;
+  max-width: 1360px;
   margin: 0 auto;
-  padding: 12px max(16px, env(safe-area-inset-left));
+  padding: 6px max(12px, env(safe-area-inset-right)) 24px max(12px, env(safe-area-inset-left));
+}
+@media (min-width: 820px) {
+  main,
+  .top {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
 }
 
+/* Phone: the sections at the bottom, icon over the name, the chosen one in a soft green pill. */
 .tabs {
   position: fixed;
   left: 0;
@@ -103,46 +210,102 @@ main {
   bottom: 0;
   z-index: 10;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
   grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  padding: 4px 4px env(safe-area-inset-bottom);
   background: var(--surface);
   border-top: 1px solid var(--line);
-  padding-bottom: env(safe-area-inset-bottom);
+  box-shadow: 0 -6px 18px -12px rgba(70, 45, 10, 0.25);
 }
 .tabs button {
-  min-height: 60px;
+  min-height: 58px;
+  flex-direction: column;
+  gap: 3px;
+  padding: 4px 2px;
   border: 0;
   background: none;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  font-size: 0.8rem;
   color: var(--ink-2);
-  cursor: pointer;
+  font-size: 11.5px;
+  font-weight: 750;
 }
-.tabs button span {
-  font-size: 1.3rem;
-  line-height: 1;
+.tabs button:where(:hover:not(:disabled)) {
+  background: none;
+  color: var(--ink);
+}
+.tabs button .ic {
+  width: 54px;
+  height: 28px;
+  padding: 4px 0;
+  border-radius: 999px;
+  transition: background 0.15s;
 }
 .tabs button.on {
   color: var(--accent);
-  font-weight: 700;
 }
+.tabs button.on .ic {
+  background: var(--accent-2);
+}
+
+/* Wide screens: the sections are pills in the header, the chosen one dark (as in the old library). */
+@media (min-width: 900px) {
+  .app {
+    padding-bottom: 0;
+  }
+  .top {
+    gap: 14px;
+  }
+  .brand-t {
+    margin-right: 10px;
+  }
+  .top .tabs {
+    position: static;
+    display: flex;
+    gap: 4px;
+    margin-right: auto;
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+  }
+  .top .tabs button {
+    flex-direction: row;
+    gap: 7px;
+    min-height: 40px;
+    padding: 0 15px 0 12px;
+    border-radius: 999px;
+    font-size: 14px;
+    color: var(--ink);
+  }
+  .top .tabs button:where(:hover:not(:disabled)) {
+    background: var(--surface);
+  }
+  .top .tabs button .ic {
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    background: none;
+  }
+  .top .tabs button.on {
+    background: var(--ink);
+    color: var(--surface);
+  }
+}
+
 .foot {
   text-align: center;
   color: var(--ink-2);
-  font-size: 0.8rem;
-  padding: 12px 16px;
+  font-size: 12px;
+  padding: 12px 16px 16px;
 }
 
+/* ---- cards, buttons, choices ---- */
 .card {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 14px 16px;
+  padding: 14px;
   margin: 0 0 12px;
+  box-shadow: var(--shadow);
 }
 .card.error {
   border-color: var(--danger);
@@ -156,31 +319,40 @@ main {
   margin: 8px 0;
 }
 button:disabled {
-  opacity: 0.5;
+  opacity: 0.4;
   cursor: default;
 }
 button.primary {
   background: var(--accent);
   color: var(--accent-ink);
-  border-color: transparent;
-  font-weight: 700;
+  border-color: var(--accent);
+  box-shadow: 0 4px 12px -5px color-mix(in srgb, var(--accent) 80%, transparent);
+}
+button.primary:where(:hover:not(:disabled)) {
+  background: var(--accent);
+  filter: brightness(1.07);
 }
 button.big {
   width: 100%;
+  min-height: 52px;
   margin-top: 16px;
-  font-size: 1.1rem;
+  font-size: 16px;
 }
 button.ghost {
   background: none;
   border-color: transparent;
 }
+button.chip {
+  color: var(--ink-2);
+}
 button.chip.on {
   border-color: var(--accent);
-  box-shadow: inset 0 0 0 2px var(--accent);
-  font-weight: 700;
+  background: var(--accent-2);
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
 }
 button:focus-visible {
-  outline: 3px solid var(--gold);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 input {
@@ -196,23 +368,36 @@ input {
   display: grid;
   gap: 6px;
   margin: 10px 0;
-}
-
-/* Path */
-.path-head p {
-  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 700;
   color: var(--ink-2);
 }
+.field input {
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+/* The board: the old warm wood, a soft shadow under it. */
+.app .sc-board {
+  --sc-last: rgba(205, 210, 106, 0.55);
+  border-radius: 8px;
+  box-shadow:
+    0 8px 22px -8px rgba(60, 35, 10, 0.45),
+    0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+
 .meter {
-  height: 10px;
+  height: 8px;
   border-radius: 99px;
-  background: var(--surface-2);
+  background: var(--line);
   overflow: hidden;
 }
 .meter i {
   display: block;
   height: 100%;
-  background: var(--gold);
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--gold), #f3c060);
   transform-origin: left;
   transition: transform 0.6s;
 }

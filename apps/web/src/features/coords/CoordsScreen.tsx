@@ -3,6 +3,7 @@ import { START_FEN } from '@sevenchess/core';
 import { useEffect, useState } from 'react';
 import { useProgress } from '../../app/services';
 import { Board } from '../../components/Board';
+import { Icon } from '../../components/Icon';
 import { plural, t } from '../../i18n';
 import { recordOf, type SidePref, useCoords } from './game';
 import {
@@ -122,7 +123,10 @@ function Setup() {
         {records.length > 0 && (
           <ul className="records">
             {records.map((r) => (
-              <li key={r}>🏆 {r}</li>
+              <li key={r}>
+                <Icon name="trophy" />
+                {r}
+              </li>
             ))}
           </ul>
         )}
@@ -251,7 +255,8 @@ function Game() {
       {s.phase !== 'over' && (
         <div className="row nav">
           <button type="button" onClick={s.leave}>
-            ← {t('coords.exit')}
+            <Icon name="chev-l" />
+            {t('coords.exit')}
           </button>
         </div>
       )}
@@ -311,7 +316,8 @@ function Result() {
             {t('coords.exit')}
           </button>
           <button type="button" className="primary" onClick={() => s.start()}>
-            ↺ {t('coords.again')}
+            <Icon name="restart" />
+            {t('coords.again')}
           </button>
         </div>
       </div>

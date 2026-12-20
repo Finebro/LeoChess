@@ -5,6 +5,7 @@ import { type ReactNode, useEffect, useMemo, useState } from 'react';
 import { activeProfile, audienceOf, useProfiles } from '../../app/profiles';
 import { useContent, useProgress } from '../../app/services';
 import { Board } from '../../components/Board';
+import { Icon } from '../../components/Icon';
 import { t } from '../../i18n';
 import { AnalysisBoard } from '../analysis/AnalysisBoard';
 import { lineScene } from '../chat/scenes';
@@ -97,7 +98,7 @@ function LineBar({ shown, section, line }: { shown: Section[]; section: Section;
   return (
     <div className="lib-bar">
       <button type="button" onClick={() => step(-1)} disabled={at <= 0} aria-label={t('library.prevLine')}>
-        ‹
+        <Icon name="chev-l" />
       </button>
       <button
         type="button"
@@ -105,8 +106,14 @@ function LineBar({ shown, section, line }: { shown: Section[]; section: Section;
         aria-label={t('library.all')}
         onClick={() => document.getElementById('lib-picker')?.scrollIntoView({ behavior: 'smooth' })}
       >
-        <small>{section.name}</small>
-        <b>{line.name}</b>
+        <span className="lb-ic">
+          <Icon name="book" />
+        </span>
+        <span className="lb-t">
+          <small>{section.name}</small>
+          <b>{line.name}</b>
+        </span>
+        <Icon name="chev-d" className="lb-more" />
       </button>
       <button
         type="button"
@@ -114,7 +121,7 @@ function LineBar({ shown, section, line }: { shown: Section[]; section: Section;
         disabled={at >= all.length - 1}
         aria-label={t('library.nextLine')}
       >
-        ›
+        <Icon name="chev-r" />
       </button>
     </div>
   );
@@ -179,7 +186,12 @@ function LinePicker({
                               </small>
                             )}
                           </span>
-                          {r && <span aria-hidden="true">{r.best === 0 ? '⭐' : '✓'}</span>}
+                          {r && (
+                            <Icon
+                              name={r.best === 0 ? 'star' : 'check'}
+                              className={r.best === 0 ? 'mark gold' : 'mark'}
+                            />
+                          )}
                         </button>
                       </li>
                     );
@@ -240,10 +252,10 @@ function LineViewer({
         />
         <div className="row nav">
           <button type="button" onClick={() => go(0)} aria-label={t('library.start')}>
-            ⏮
+            <Icon name="first" />
           </button>
           <button type="button" onClick={() => go(ply - 1)} aria-label={t('library.prev')}>
-            ◀
+            <Icon name="prev" />
           </button>
           <button
             type="button"
@@ -251,7 +263,7 @@ function LineViewer({
             onClick={() => go(ply + 1)}
             aria-label={t('library.next')}
           >
-            ▶
+            <Icon name="next" />
           </button>
         </div>
       </div>
@@ -259,21 +271,25 @@ function LineViewer({
         <h1>{line.name}</h1>
         {trainable(line) && (
           <button type="button" className="primary wide" onClick={train}>
-            🎯 {t('library.train')}
+            <Icon name="target" />
+            {t('library.train')}
           </button>
         )}
         {isStudy(line) && (
           <button type="button" className="primary wide" onClick={train}>
-            🧩 {t('library.solve')}
+            <Icon name="puzzle" />
+            {t('library.solve')}
           </button>
         )}
         {hasMiddlegame(line) && (
           <button type="button" className="wide" onClick={middlegame}>
-            ♟ {t('library.mg')}: {line.mg?.goal}
+            <Icon name="puzzle" />
+            {t('library.mg')}: {line.mg?.goal}
           </button>
         )}
         <button type="button" className="wide" onClick={() => analyse(ply)}>
-          🔍 {t('library.analysis')}
+          <Icon name="search" />
+          {t('library.analysis')}
         </button>
         <div className="card comment" aria-live="polite">
           {comment ?? (ply === 0 ? line.plan[line.side] : '…')}

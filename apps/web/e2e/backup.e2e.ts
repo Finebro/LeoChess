@@ -41,7 +41,7 @@ test('progress goes to another device in a file; opening it again adds nothing',
   await expect(a.getByTestId('crystals')).toHaveText('40');
   const [download] = await Promise.all([
     a.waitForEvent('download'),
-    a.getByRole('button', { name: '💾 Зберегти у файл' }).click(),
+    a.getByRole('button', { name: /Зберегти у файл/ }).click(),
   ]);
   expect(download.suggestedFilename()).toMatch(/^sevenchess-progress-\d{4}-\d{2}-\d{2}\.json$/);
   const file = await download.path();

@@ -1,21 +1,29 @@
 /*
-  Design tokens. Every colour and radius the app uses is a token; themes only redefine tokens:
-  light (default), dark (system or chosen), and the kids profile (warmer, rounder, bigger touch targets).
-  Dark is written twice — for the system setting and for an explicit choice — keep both in step.
+  Design tokens — the same look as the first SevenChess (https://finebro.github.io/LeoChess/): a warm cream page,
+  white cards with a soft border and shadow, dark green for the main action, gold for progress, a calm blue tint.
+  Themes only redefine tokens. Dark is written twice — for the system setting and for an explicit choice — keep
+  both in step.
 */
 :root {
-  --bg: #f6f3ec;
-  --surface: #ffffff;
-  --surface-2: #efe9dd;
-  --ink: #1d2320;
-  --ink-2: #5d655f;
-  --line: #ddd5c6;
-  --accent: #1f6f54;
+  --bg: #f7f3ea;
+  --surface: #fffdf8;
+  --surface-2: #f2ecdf;
+  --ink: #2a241d;
+  --ink-2: #756b5e;
+  --line: #e7dfcf;
+  --accent: #2f6f4e;
   --accent-ink: #ffffff;
-  --gold: #e3a92b;
-  --danger: #c2412d;
-  --radius: 14px;
-  --radius-sm: 10px;
+  --accent-2: #e7f0e8;
+  --gold: #dd8f22;
+  --gold-ink: #8a5200;
+  --gold-2: #fbecd2;
+  --blue: #2f6fd0;
+  --blue-2: #e3edfb;
+  --blue-ink: #1d4f9c;
+  --danger: #c0392b;
+  --shadow: 0 1px 2px rgba(70, 45, 10, 0.05), 0 6px 18px -8px rgba(70, 45, 10, 0.18);
+  --radius: 18px;
+  --radius-sm: 13px;
   --tap: 44px;
   --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --label-book: #a07a4b;
@@ -30,39 +38,48 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #141816;
-    --surface: #1e2421;
-    --surface-2: #28302c;
-    --ink: #eef1ee;
-    --ink-2: #a5ada8;
-    --line: #333c37;
-    --accent: #3fae84;
-    --accent-ink: #08150f;
+    --bg: #191714;
+    --surface: #24211d;
+    --surface-2: #1f1c19;
+    --ink: #eee8dc;
+    --ink-2: #a99f8f;
+    --line: #38332c;
+    --accent: #74c49a;
+    --accent-ink: #0f2419;
+    --accent-2: #233429;
+    --gold: #f0b04a;
+    --gold-ink: #f6c66e;
+    --gold-2: #3a2f1c;
+    --blue: #7fb0f5;
+    --blue-2: #1d2a3d;
+    --blue-ink: #a9c9f7;
+    --danger: #ef6f5e;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 20px -10px rgba(0, 0, 0, 0.6);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #141816;
-  --surface: #1e2421;
-  --surface-2: #28302c;
-  --ink: #eef1ee;
-  --ink-2: #a5ada8;
-  --line: #333c37;
-  --accent: #3fae84;
-  --accent-ink: #08150f;
+  --bg: #191714;
+  --surface: #24211d;
+  --surface-2: #1f1c19;
+  --ink: #eee8dc;
+  --ink-2: #a99f8f;
+  --line: #38332c;
+  --accent: #74c49a;
+  --accent-ink: #0f2419;
+  --accent-2: #233429;
+  --gold: #f0b04a;
+  --gold-ink: #f6c66e;
+  --gold-2: #3a2f1c;
+  --blue: #7fb0f5;
+  --blue-2: #1d2a3d;
+  --blue-ink: #a9c9f7;
+  --danger: #ef6f5e;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 20px -10px rgba(0, 0, 0, 0.6);
   color-scheme: dark;
 }
 
-/* Kids profile: friendly, round, large. Colours stay readable in both themes. */
+/* A child's profile: the same look, only larger touch targets. */
 :root[data-profile="kid"] {
-  --accent: #f08a24;
-  --accent-ink: #ffffff;
-  --radius: 22px;
-  --radius-sm: 16px;
-  --tap: 52px;
-  --font: "Nunito", ui-rounded, system-ui, sans-serif;
-}
-:root[data-profile="kid"] .sc-board {
-  --sc-light: #fbe7c6;
-  --sc-dark: #d99a5b;
+  --tap: 48px;
 }
