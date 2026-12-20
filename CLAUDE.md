@@ -30,6 +30,9 @@
   подіями через `ProgressService` (журнал у IndexedDB, ключі `sevenchess.*` у localStorage); тексти — ключами з
   `apps/web/src/i18n/uk.ts`; нова функція — папка `apps/web/src/features/<назва>`; новий вид завдань шляху — тип у
   `progress/src/tasks/builtin.ts`; дитячий шлях — `packages/content/src/paths/kids.ts` (тест перевіряє посилання).
+- Дизайн нової версії — для дітей 6–12: перший екран «Грати» з готовою дошкою й вибором збоку (без вкладених меню),
+  розділи вгорі на широкому екрані, тренер — анімований леопард Лео (`features/mascot`, лише transform/opacity), теми —
+  `data-skin` (`src/theme/skin.css`). Опис — розділ «Дитячий дизайн» у `docs/architecture.md`.
 - Після змін у новій версії: `pnpm check`, збирання й `pnpm e2e`. Після змін у старій — `tests/run_all.sh`, як раніше.
   GitHub Actions (`ci.yml`) ганяє перевірки нової версії на кожен PR.
 

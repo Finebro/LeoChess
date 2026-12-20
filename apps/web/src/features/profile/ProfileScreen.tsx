@@ -2,10 +2,11 @@ import { look } from '@sevenchess/content';
 import { isProvisional } from '@sevenchess/core';
 import { currentStreak, localDay } from '@sevenchess/progress';
 import { useState } from 'react';
-import { activeProfile, type ProfileKind, type ThemePref, useProfiles } from '../../app/profiles';
+import { activeProfile, type ProfileKind, SKINS, type ThemePref, useProfiles } from '../../app/profiles';
 import { analyzer, importLegacy, useProgress } from '../../app/services';
 import { sound } from '../../app/sound';
 import { t } from '../../i18n';
+import { Leopard } from '../mascot/Leopard';
 import { Avatar } from '../shop/Avatar';
 import { ProgressFile } from './ProgressFile';
 
@@ -21,6 +22,13 @@ export function ProfileScreen({ openShop }: { openShop: () => void }) {
   return (
     <section className="profile">
       <h1>{t('profile.title')}</h1>
+      <div className="card hero">
+        <Leopard size={150} />
+        <div>
+          <b className="hero-name">{me.name}</b>
+          <p className="muted">{t('profile.leoSays')}</p>
+        </div>
+      </div>
       {snap && (
         <div className="card look">
           <Avatar equipped={snap.wallet.equipped} size={64} />
@@ -54,6 +62,28 @@ export function ProfileScreen({ openShop }: { openShop: () => void }) {
                 onClick={() => p.update(me.id, { kind: k })}
               >
                 {t(k === 'kid' ? 'profile.kid' : 'profile.adult')}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="field">
+          {t('profile.skin')}
+          <div className="skins">
+            {SKINS.map((k) => (
+              <button
+                type="button"
+                key={k}
+                className={p.skin === k ? 'skin-card on' : 'skin-card'}
+                aria-pressed={p.skin === k}
+                onClick={() => p.setSkin(k)}
+              >
+                <span className={`swatch sw-${k}`} aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                </span>
+                <b>{t(`profile.skin.${k}`)}</b>
+                <small>{t(`profile.skin.${k}.about`)}</small>
               </button>
             ))}
           </div>

@@ -1,5 +1,5 @@
 import type { Arrow, Square } from '@sevenchess/board';
-import { type Color, moveNumberLabel } from '@sevenchess/core';
+import { type Color, moveNumberLabel, START_FEN } from '@sevenchess/core';
 import { BOT_LEVELS, LEVELS, type PlyReview } from '@sevenchess/engine';
 import { useEffect, useMemo, useState } from 'react';
 import { activeProfile, useProfiles } from '../../app/profiles';
@@ -272,56 +272,68 @@ function Summary() {
   );
 }
 
+/** Before a game: the board is already set up; the choices sit beside it and one tap starts. */
 function Setup() {
   const s = usePlay();
   return (
-    <section className="setup card">
-      <h1>{t('play.title')}</h1>
-      <h2>{t('play.level')}</h2>
-      <div className="levels">
-        {BOT_LEVELS.map((l) => (
-          <button
-            type="button"
-            key={l}
-            className={s.level === l ? 'chip on' : 'chip'}
-            aria-pressed={s.level === l}
-            onClick={() => s.setLevel(l)}
-          >
-            <b>{l}</b> {t(LEVELS[l].name)}
-          </button>
-        ))}
+    <section className="play play-setup">
+      <div className="board-col">
+        <Board
+          fen={START_FEN}
+          orientation={s.sidePref === 'b' ? 'b' : 'w'}
+          interactive={false}
+          canDrag={() => false}
+          label={t('play.title')}
+        />
       </div>
-      <h2>{t('play.side')}</h2>
-      <div className="row">
-        {(['w', 'b', 'random'] as const).map((c) => (
-          <button
-            type="button"
-            key={c}
-            className={s.sidePref === c ? 'chip on' : 'chip'}
-            aria-pressed={s.sidePref === c}
-            onClick={() => s.setSide(c)}
-          >
-            {t(c === 'w' ? 'play.white' : c === 'b' ? 'play.black' : 'play.random')}
-          </button>
-        ))}
+      <div className="side-col setup">
+        <h1>{t('play.title')}</h1>
+        <h2>{t('play.level')}</h2>
+        <div className="levels">
+          {BOT_LEVELS.map((l) => (
+            <button
+              type="button"
+              key={l}
+              className={s.level === l ? 'chip on' : 'chip'}
+              aria-pressed={s.level === l}
+              onClick={() => s.setLevel(l)}
+            >
+              <b>{l}</b> {t(LEVELS[l].name)}
+            </button>
+          ))}
+        </div>
+        <h2>{t('play.side')}</h2>
+        <div className="row">
+          {(['w', 'b', 'random'] as const).map((c) => (
+            <button
+              type="button"
+              key={c}
+              className={s.sidePref === c ? 'chip on' : 'chip'}
+              aria-pressed={s.sidePref === c}
+              onClick={() => s.setSide(c)}
+            >
+              {t(c === 'w' ? 'play.white' : c === 'b' ? 'play.black' : 'play.random')}
+            </button>
+          ))}
+        </div>
+        <h2>{t('play.time')}</h2>
+        <div className="row">
+          {TIMES.map((m) => (
+            <button
+              type="button"
+              key={m}
+              className={s.minutes === m ? 'chip on' : 'chip'}
+              aria-pressed={s.minutes === m}
+              onClick={() => s.setMinutes(m)}
+            >
+              {m === 0 ? t('play.time.none') : m === 60 ? t('play.time.hour') : t('play.time.min', { n: m })}
+            </button>
+          ))}
+        </div>
+        <button type="button" className="primary big" onClick={s.start}>
+          {t('play.start')}
+        </button>
       </div>
-      <h2>{t('play.time')}</h2>
-      <div className="row">
-        {TIMES.map((m) => (
-          <button
-            type="button"
-            key={m}
-            className={s.minutes === m ? 'chip on' : 'chip'}
-            aria-pressed={s.minutes === m}
-            onClick={() => s.setMinutes(m)}
-          >
-            {m === 0 ? t('play.time.none') : m === 60 ? t('play.time.hour') : t('play.time.min', { n: m })}
-          </button>
-        ))}
-      </div>
-      <button type="button" className="primary big" onClick={s.start}>
-        {t('play.start')}
-      </button>
     </section>
   );
 }

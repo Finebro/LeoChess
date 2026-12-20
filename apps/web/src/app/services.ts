@@ -11,6 +11,7 @@ import {
   TaskRegistry,
 } from '@sevenchess/progress';
 import { create } from 'zustand';
+import { reactTo } from '../features/mascot/mascot';
 import type { Profile } from './profiles';
 
 /**
@@ -90,9 +91,15 @@ export async function openProfile(p: Profile): Promise<void> {
     ...(p.kind === 'kid' ? { path: KIDS_PATH } : {}),
   });
   useProgress.setState({ profileId: p.id, service, snap: service.snapshot() });
-  unsubscribe = service.subscribe((snap) => {
+  const offSnap = service.subscribe((snap) => {
     if (useProgress.getState().service === service) useProgress.setState({ snap });
   });
+  // Leo cheers when the learner finishes something well.
+  const offFresh = service.onEvents(reactTo);
+  unsubscribe = () => {
+    offSnap();
+    offFresh();
+  };
   const snap = await service.load();
   if (useProgress.getState().service === service) useProgress.setState({ snap });
 }

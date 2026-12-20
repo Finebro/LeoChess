@@ -1,0 +1,276 @@
+/* Leo the leopard: idle life (breathing, blinking, ear, tail) and the «окей» gesture. Only transform and opacity move. */
+.leo-btn {
+  display: inline-block;
+  flex: none;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: 24px;
+  cursor: pointer;
+}
+.leo {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.leo * {
+  transform-box: view-box;
+}
+.leo-body {
+  transform-origin: 130px 264px;
+  animation: leo-breath 3.2s ease-in-out infinite;
+}
+.leo-head {
+  transform-origin: 130px 150px;
+  animation: leo-nod 6s ease-in-out infinite;
+}
+.leo-tail {
+  transform-origin: 180px 262px;
+  animation: leo-tail 2.8s ease-in-out infinite;
+}
+.leo-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: leo-blink 4.6s infinite;
+}
+.leo-ear-l {
+  transform-origin: 92px 64px;
+  animation: leo-ear 7s infinite;
+}
+.leo-arm,
+.leo-grin,
+.leo-spark,
+.leo-wink {
+  opacity: 0;
+}
+.leo-arm {
+  transform-origin: 160px 182px;
+}
+.leo-spark path {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+/* The OK gesture: the right paw comes up beside the face, ring of toes, a big grin and sparkles. */
+.leo.ok .leo-paw-rest2 {
+  animation: leo-hide 2.6s both;
+}
+.leo.ok .leo-arm {
+  animation: leo-raise 2.6s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+.leo.ok .leo-smile {
+  animation: leo-hide 2.6s both;
+}
+.leo.ok .leo-grin {
+  animation: leo-show 2.6s both;
+}
+.leo.ok .leo-spark {
+  opacity: 1;
+}
+.leo-spark path {
+  opacity: 0;
+}
+.leo.ok .leo-spark path {
+  animation: leo-spark 2.6s both;
+}
+.leo.ok .leo-spark path + path {
+  animation-delay: 0.12s;
+}
+.leo.ok .leo-head {
+  animation: leo-tilt 2.6s ease-in-out both;
+}
+.leo.ok .leo-eye:last-child {
+  animation: leo-wink 2.6s both;
+}
+.leo.ok .leo-wink {
+  animation: leo-winkline 2.6s both;
+}
+@keyframes leo-breath {
+  50% {
+    transform: scale(1.015, 1.03);
+  }
+}
+@keyframes leo-nod {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  50% {
+    transform: rotate(-2deg);
+  }
+}
+@keyframes leo-tail {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  50% {
+    transform: rotate(-9deg);
+  }
+}
+@keyframes leo-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+@keyframes leo-ear {
+  0%,
+  80%,
+  100% {
+    transform: rotate(0);
+  }
+  84% {
+    transform: rotate(-10deg);
+  }
+  88% {
+    transform: rotate(4deg);
+  }
+}
+@keyframes leo-hide {
+  0%,
+  4% {
+    opacity: 1;
+  }
+  8%,
+  88% {
+    opacity: 0;
+  }
+  94%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes leo-show {
+  0%,
+  6% {
+    opacity: 0;
+  }
+  12%,
+  86% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes leo-raise {
+  0% {
+    opacity: 0;
+    transform: rotate(70deg);
+  }
+  5% {
+    opacity: 1;
+    transform: rotate(60deg);
+  }
+  22% {
+    transform: rotate(-7deg);
+  }
+  30% {
+    transform: rotate(3deg);
+  }
+  38%,
+  82% {
+    opacity: 1;
+    transform: rotate(0);
+  }
+  90% {
+    opacity: 1;
+    transform: rotate(45deg);
+  }
+  94%,
+  100% {
+    opacity: 0;
+    transform: rotate(60deg);
+  }
+}
+@keyframes leo-spark {
+  0%,
+  24% {
+    opacity: 0;
+    transform: scale(0) rotate(0);
+  }
+  34% {
+    opacity: 1;
+    transform: scale(1.2) rotate(45deg);
+  }
+  44%,
+  76% {
+    opacity: 1;
+    transform: scale(1) rotate(90deg);
+  }
+  86%,
+  100% {
+    opacity: 0;
+    transform: scale(0) rotate(180deg);
+  }
+}
+@keyframes leo-tilt {
+  0%,
+  10%,
+  90%,
+  100% {
+    transform: rotate(0);
+  }
+  30%,
+  75% {
+    transform: rotate(-6deg);
+  }
+}
+@keyframes leo-wink {
+  0%,
+  30%,
+  72%,
+  100% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  35%,
+  67% {
+    transform: scaleY(0.1);
+    opacity: 0;
+  }
+}
+@keyframes leo-winkline {
+  0%,
+  33%,
+  70%,
+  100% {
+    opacity: 0;
+  }
+  36%,
+  67% {
+    opacity: 1;
+  }
+}
+/* Less motion: Leo stands still, and «окей» is a pose, not a movement. */
+@media (prefers-reduced-motion: reduce) {
+  .leo .leo-body,
+  .leo .leo-head,
+  .leo .leo-tail,
+  .leo .leo-eye,
+  .leo .leo-ear-l {
+    animation: none;
+  }
+  .leo.ok .leo-arm,
+  .leo.ok .leo-grin,
+  .leo.ok .leo-spark path {
+    animation: none;
+    opacity: 1;
+  }
+  .leo.ok .leo-paw-rest2,
+  .leo.ok .leo-smile {
+    animation: none;
+    opacity: 0;
+  }
+  .leo.ok .leo-head,
+  .leo.ok .leo-eye:last-child,
+  .leo.ok .leo-wink {
+    animation: none;
+  }
+}

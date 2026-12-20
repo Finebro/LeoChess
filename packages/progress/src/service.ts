@@ -49,6 +49,7 @@ export class ProgressService {
   private events: ProgressEvent[] = [];
   private snap: Snapshot;
   private readonly listeners = new Set<(s: Snapshot) => void>();
+  private readonly fresh = new Set<(events: readonly ProgressEvent[]) => void>();
   private readonly clock: Clock;
   private queue: Promise<unknown> = Promise.resolve();
 
@@ -74,6 +75,12 @@ export class ProgressService {
   subscribe(fn: (s: Snapshot) => void): () => void {
     this.listeners.add(fn);
     return () => this.listeners.delete(fn);
+  }
+
+  /** New facts as they are written (not the ones loaded from storage): for reactions such as the coach's. */
+  onEvents(fn: (events: readonly ProgressEvent[]) => void): () => void {
+    this.fresh.add(fn);
+    return () => this.fresh.delete(fn);
   }
 
   /** Records one fact. Writes are serialized, so two quick calls never race. */
@@ -124,9 +131,11 @@ export class ProgressService {
     if (!events.length) return;
     await this.o.store.append(events);
     const known = new Set(this.events.map((e) => e.id));
-    this.events.push(...events.filter((e) => !known.has(e.id)));
+    const added = events.filter((e) => !known.has(e.id));
+    this.events.push(...added);
     this.events.sort((a, b) => a.at - b.at || (a.id < b.id ? -1 : 1));
     this.refresh();
+    if (added.length) for (const fn of this.fresh) fn(added);
   }
 
   private async grantRewards(): Promise<Snapshot> {
