@@ -849,3 +849,49 @@ input {
   font-size: 0.95em;
   opacity: 0.9;
 }
+
+/* Analysis: the move tree (main line inline, each variation on its own indented line) */
+.an-moves {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+.anmv {
+  min-height: 36px;
+  padding: 0 6px;
+  border: 0;
+  background: none;
+  font-weight: 600;
+}
+.anmv.alt,
+.anmv.book {
+  font-weight: 400;
+}
+.anmv.book {
+  font-style: italic;
+}
+.anmv.on {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.an-var {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--line, rgba(127, 127, 127, 0.35));
+  font-size: 0.95em;
+}
+.why {
+  margin: 0.4rem 0 0;
+}
+.why.bad {
+  color: var(--label-blunder, #c0392b);
+}
+.why.mid {
+  color: var(--label-mistake, #d35400);
+}
