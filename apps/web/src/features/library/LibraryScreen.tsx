@@ -7,6 +7,8 @@ import { useContent, useProgress } from '../../app/services';
 import { Board } from '../../components/Board';
 import { t } from '../../i18n';
 import { AnalysisBoard } from '../analysis/AnalysisBoard';
+import { lineScene } from '../chat/scenes';
+import { useChatScene } from '../chat/store';
 import { MiddlegameTrainer } from '../middlegame/MiddlegameTrainer';
 import { hasMiddlegame } from '../middlegame/session';
 import { StudySolver } from '../studies/StudySolver';
@@ -166,6 +168,12 @@ function LineViewer({
     return () => window.removeEventListener('keydown', key);
   }, [line]);
   const last = ply > 0 ? line.uci[ply - 1] : undefined;
+  useChatScene(
+    useMemo(
+      () => lineScene({ section, line, ply, fen: fens[ply] as string, mode: 'view' }),
+      [section, line, ply, fens],
+    ),
+  );
   const comment = line.com[String(ply)];
   const offset = line.fen0
     ? Number(line.fen0.split(' ')[5] ?? 1) * 2 - (line.fen0.split(' ')[1] === 'w' ? 2 : 1)

@@ -5,6 +5,8 @@ import { useProgress } from '../../app/services';
 import { Board } from '../../components/Board';
 import { checkSquare } from '../../components/check';
 import { t } from '../../i18n';
+import { puzzleScene } from '../chat/scenes';
+import { useChatScene } from '../chat/store';
 import { DIFFICULTIES, DIFFICULTY_RANGE, THEMES } from './lichess';
 import { current, hintSquares, learnersTurn, type Puzzle, type Solving } from './puzzle';
 import { usePuzzles } from './store';
@@ -127,6 +129,25 @@ function Solve() {
   const fen = p && s ? (phase === 'intro' ? p.fen0 : current(s)) : '8/8/8/8/8/8/8/8 w - - 0 1';
   const myTurn = !!p && !!s && phase === 'solve' && learnersTurn(p, s);
   const legal = useMemo(() => (myTurn ? legalUcis(fen) : []), [fen, myTurn]);
+  useChatScene(
+    useMemo(
+      () =>
+        p && s
+          ? puzzleScene({
+              rating: p.rating,
+              themes: knownThemes(p.themes),
+              side: p.side,
+              start: p.fen0,
+              ucis: phase === 'intro' ? [] : [p.lastMove, ...s.ucis],
+              fen,
+              rest: myTurn ? p.solution.slice(s.ucis.length) : null,
+              done: s.done,
+              failed: s.failed,
+            })
+          : null,
+      [p, s, phase, fen, myTurn],
+    ),
+  );
   const lastUci = p && s ? (phase === 'intro' ? null : (s.ucis.at(-1) ?? p.lastMove)) : null;
 
   const play = (from: Square, to: Square) => {

@@ -7,6 +7,8 @@ import { useProgress } from '../../app/services';
 import { sound } from '../../app/sound';
 import { Board } from '../../components/Board';
 import { t } from '../../i18n';
+import { mgScene } from '../chat/scenes';
+import { useChatScene } from '../chat/store';
 import {
   autoMove,
   hint,
@@ -52,6 +54,12 @@ export function MiddlegameTrainer({ section, line, onView, back }: Props) {
 
   const fen = fens[s.ply] as string;
   const myTurn = learnersTurn(mg, s);
+  useChatScene(
+    useMemo(
+      () => mgScene({ section, line, mg, ply: s.ply, fen, myTurn }),
+      [section, line, mg, s.ply, fen, myTurn],
+    ),
+  );
   const legal = useMemo(() => (myTurn ? legalUcis(fen) : []), [fen, myTurn]);
 
   // The opponent's answers and automatic moves, after a pause.

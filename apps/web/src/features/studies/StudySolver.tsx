@@ -9,6 +9,8 @@ import { sound } from '../../app/sound';
 import { Board } from '../../components/Board';
 import type { PromoPiece } from '../../components/Promotion';
 import { t } from '../../i18n';
+import { lineScene } from '../chat/scenes';
+import { useChatScene } from '../chat/store';
 import {
   applyVerdict,
   engineVerdict,
@@ -75,6 +77,12 @@ export function StudySolver({ section, line, onView, back }: Props) {
   const fen = fens[s.ply] as string;
   const myTurn = learnersTurn(line, s) && !checking;
   const legal = useMemo(() => (myTurn ? legalUcis(fen) : []), [fen, myTurn]);
+  useChatScene(
+    useMemo(
+      () => lineScene({ section, line, ply: s.ply, fen, mode: 'train', myTurn: learnersTurn(line, s) }),
+      [section, line, s, fen],
+    ),
+  );
 
   useEffect(() => {
     if (s.done || learnersTurn(line, s)) return;

@@ -7,6 +7,8 @@ import { analyzer } from '../../app/services';
 import { Board } from '../../components/Board';
 import { checkSquare } from '../../components/check';
 import { t } from '../../i18n';
+import { playScene } from '../chat/scenes';
+import { useChatScene } from '../chat/store';
 import { fmtClock, left, TIMES } from './clock';
 import { movesFrom, usePlay } from './game';
 import { material, type Taken } from './material';
@@ -26,6 +28,24 @@ export function PlayScreen() {
   const s = usePlay();
   const me = useProfiles(activeProfile);
   const g = s.game;
+  useChatScene(
+    useMemo(
+      () =>
+        g
+          ? playScene({
+              levelName: t(LEVELS[g.level].name),
+              level: g.level,
+              rating: LEVELS[g.level].rating,
+              side: g.side,
+              start: g.fens[0] as string,
+              ucis: g.ucis,
+              fen: g.fens.at(-1) as string,
+              over: !!g.result,
+            })
+          : null,
+      [g],
+    ),
+  );
   if (!g) return <Setup />;
   const fen = g.fens.at(-1) as string;
   const myTurn = !g.result && fen.split(' ')[1] === g.side;
