@@ -55,6 +55,10 @@ test('a game against the computer: theory label, bot answers with Stockfish 19',
   // 1.e4 is in the studied lines: «теорія».
   await expect(page.locator('.moves .mv').first()).toHaveClass(/book/, { timeout: 30_000 });
   await noSideScroll(page);
+  // The game takes the whole screen; «Вийти» puts it on hold and brings the tabs back.
+  await expect(page.locator('nav.tabs')).toBeHidden();
+  await page.getByRole('button', { name: /Вийти/ }).click();
+  await expect(page.getByRole('status')).toContainText('Партію відкладено');
   await page.getByRole('button', { name: /Профіль/ }).click();
   await expect(page.getByText('Рушій: wasm')).toBeVisible();
 });

@@ -31,11 +31,17 @@ export function App() {
   const snap = useProgress((s) => s.snap);
   const contentError = useContent((s) => s.error);
   const inGame = usePlay((s) => !!s.game);
+  const playing = usePlay((s) => !!s.game && !s.game.result && !s.paused);
   const [tab, setTab] = useState<Tab>(() => tabFromHash() ?? (profile.kind === 'kid' ? 'path' : 'play'));
   const coordsOn = useCoords((s) => s.phase !== 'setup');
   const drill = useDrills((s) => s.drill);
   // A drill in progress takes the whole screen: no header, tabs or footer to tap by mistake.
-  const focus = tab === 'drills' && drill === 'coords' && coordsOn;
+  // So does a game against the computer while it goes on; «Вийти» puts it on hold.
+  const focus = (tab === 'drills' && drill === 'coords' && coordsOn) || (tab === 'play' && playing);
+  // Leaving the game screen any other way (the back button, a link) puts the game on hold too.
+  useEffect(() => {
+    if (tab !== 'play' && playing) usePlay.getState().pause();
+  }, [tab, playing]);
 
   useEffect(() => {
     void loadContent();
