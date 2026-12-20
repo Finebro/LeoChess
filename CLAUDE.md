@@ -24,7 +24,8 @@
   потім Capacitor для iOS/Android). Публікується на `/LeoChess/next/`. Опис — `docs/architecture.md`, рішення — `docs/adr/`.
   Команди: `pnpm install`, `python3 scripts/build.py` (дає `build/data.json` і фігури й для нової), `pnpm dev`,
   `pnpm check` (Biome + типи + Vitest), `pnpm --filter @sevenchess/web build`, `pnpm e2e` (Playwright 1.63 — під
-  встановлений chromium; не оновлюй версію без потреби).
+  встановлений chromium; не оновлюй версію без потреби). Телефонні застосунки — Capacitor (`apps/web/android|ios`,
+  `pnpm --filter @sevenchess/web cap:sync`); їх збирає workflow «Phone apps», APK — в Artifacts.
 - Правила нової версії: залежності пакетів лише вниз (web → content/progress/engine/board → core); прогрес — лише
   подіями через `ProgressService` (журнал у IndexedDB, ключі `sevenchess.*` у localStorage); тексти — ключами з
   `apps/web/src/i18n/uk.ts`; нова функція — папка `apps/web/src/features/<назва>`; новий вид завдань шляху — тип у

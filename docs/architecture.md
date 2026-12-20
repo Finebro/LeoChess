@@ -196,5 +196,10 @@ pnpm e2e                              # браузерні тести Playwright
 та іконки з `assets/`; плагін `plugins/offline.ts` після збирання пише `sw.js` зі списком усіх файлів і версією-хешем,
 шаблон — `src/pwa/sw-template.js`; файли `assets/…` з хешем у назві — спершу з кешу, решта — спершу з мережі, без мережі
 з кешу; реєстрація — `src/pwa/register.ts`, лише у зібраній версії й не в Capacitor; у тестах сервіс-воркер вимкнено,
-крім `e2e/offline.e2e.ts`).
-Усі функції старої версії перенесено; далі — новий дизайн і мобільні застосунки.
+крім `e2e/offline.e2e.ts`), **застосунки для телефонів** (Capacitor 8: `apps/web/capacitor.config.ts`, нативні проєкти
+`apps/web/android` і `apps/web/ios` загортають ту саму збірку `dist/`; `pnpm --filter @sevenchess/web cap:sync` збирає й
+копіює її в обидва; іконки й заставки малює `scripts/build_native_icons.py` з `assets/icon.svg`. Workflow «Phone apps»
+(`.github/workflows/apps.yml`) на кожен main збирає Android APK (його можна завантажити з Artifacts і поставити на
+телефон) і перевіряє збирання iOS для симулятора; на справжній iPhone і в магазини — з обліковим записом Apple/Google автора.
+`appId` `com.finebro.sevenchess` — змінити можна лише до першого випуску в магазин).
+Усі функції старої версії перенесено; далі — новий дизайн і публікація в магазинах.

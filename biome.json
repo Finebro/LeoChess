@@ -12,7 +12,9 @@
       "!**/generated",
       "!apps/web/public/engine",
       "!apps/web/public/content",
-      "!apps/web/public/icon.svg"
+      "!apps/web/public/icon.svg",
+      "!apps/web/android",
+      "!apps/web/ios"
     ]
   },
   "formatter": { "enabled": true, "indentStyle": "space", "indentWidth": 2, "lineWidth": 110 },
