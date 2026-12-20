@@ -199,7 +199,10 @@ pnpm e2e                              # браузерні тести Playwright
 крім `e2e/offline.e2e.ts`), **магазин за кристали** (каталог — дані в `packages/content/src/shop.ts`: тваринки, рамки, звання, ціна 0 — безкоштовно;
 `look()` — що вдягнуто з урахуванням типових речей; купівля й «вдягнути» — події `shop.bought` / `item.equipped` через
 `ProgressService.buy/equip`; екран `features/shop` відкривають кристали в шапці (`#shop`) і кнопка в профілі; аватар з рамкою —
-`features/shop/Avatar.tsx`, у шапці й профілі), **застосунки для телефонів** (Capacitor 8: `apps/web/capacitor.config.ts`, нативні проєкти
+`features/shop/Avatar.tsx`, у шапці й профілі), **перенесення прогресу файлом** (без сервера: `packages/progress/src/backup.ts` — `makeBackup`/`readBackup`, кожна подія
+перевіряється й отримує id профілю цього пристрою, `ingest` зливає за id, тож повторне відкриття нічого не задвоює; кнопки — картка
+«Перенести на інший пристрій» у профілі, `features/profile/ProgressFile.tsx`; у застосунку на телефоні збереження файлу ще
+потребуватиме плагіна «Поділитися»), **застосунки для телефонів** (Capacitor 8: `apps/web/capacitor.config.ts`, нативні проєкти
 `apps/web/android` і `apps/web/ios` загортають ту саму збірку `dist/`; `pnpm --filter @sevenchess/web cap:sync` збирає й
 копіює її в обидва; іконки й заставки малює `scripts/build_native_icons.py` з `assets/icon.svg`. Workflow «Phone apps»
 (`.github/workflows/apps.yml`) на кожен main збирає Android APK (його можна завантажити з Artifacts і поставити на

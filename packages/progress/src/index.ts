@@ -1,3 +1,4 @@
+export * from './backup';
 export * from './events';
 export * from './legacy/import';
 export * from './projections/projection';
